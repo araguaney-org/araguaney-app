@@ -432,6 +432,15 @@
   "@termsSheetTitle": {
     "description": "Screen: profile_view, terms sheet. Heading of the sheet shown before accepting the legal documents."
   },
+  "termsVersionLabel": "Versión {version}",
+  "@termsVersionLabel": {
+    "description": "Screen: profile_view, terms sheet. The version of the legal documents being accepted, as the server publishes it.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "termsSheetBody": "Antes de aceptar, lee los Términos y Condiciones y el Aviso de privacidad vigentes.",
   "@termsSheetBody": {
     "description": "Screen: profile_view, terms sheet. Asks the person to read the documents before accepting them."
@@ -2124,7 +2133,7 @@
   "@refusalCenterRequired": {
     "description": "The server refuses a create because the session belongs to no centre and named none (CENTER_REQUIRED). Only a national administrator can see this."
   },
-  "refusalTermsVersionMismatch": "Los términos cambiaron mientras los leías. Ábrelos de nuevo para ver la versión vigente.",
+  "refusalTermsVersionMismatch": "Los términos se actualizaron. Ábrelos de nuevo para leer la versión vigente y aceptarla.",
   "@refusalTermsVersionMismatch": {
     "description": "The server refuses an acceptance because the terms version sent is not the current one (TERMS_VERSION_MISMATCH). The account is refreshed right after."
   },

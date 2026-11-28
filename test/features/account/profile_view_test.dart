@@ -169,6 +169,8 @@ void main() {
     await openTerms(tester);
 
     expect(acceptances(http), isEmpty);
+    // What gets recorded is named, so it can be matched to what was read.
+    expect(find.text('Versión 1.3'), findsOneWidget);
     await tester.tap(find.text('Términos y Condiciones'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Aviso de privacidad'));
@@ -246,8 +248,30 @@ void main() {
     await tester.tap(find.text('Los leí y los acepto'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('cambiaron mientras los leías'), findsOneWidget);
+    expect(find.textContaining('Los términos se actualizaron'), findsOneWidget);
     expect(find.textContaining('Recarga la página'), findsNothing);
     expect(meReads(http), greaterThan(readsBefore));
+  });
+
+  testWidgets('a server failure keeps the profile on screen', (tester) async {
+    // Only a version mismatch is worth reading the account again; anything
+    // else would fail the same way and replace the profile with an error.
+    final (:http, opened: _) = await pumpProfile(
+      tester,
+      totp: false,
+      terms: true,
+      onOther: (_) => const FakeResponse(503, {
+        'error': {'code': 'UNAVAILABLE', 'message': 'down', 'field': null},
+      }),
+    );
+    final readsBefore = meReads(http);
+
+    await openTerms(tester);
+    await tester.tap(find.text('Los leí y los acepto'));
+    await tester.pumpAndSettle();
+
+    expect(meReads(http), readsBefore);
+    expect(find.text('Quien Sea'), findsOneWidget);
+    expect(find.text('Términos pendientes de aceptar'), findsOneWidget);
   });
 }

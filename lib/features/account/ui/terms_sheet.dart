@@ -13,18 +13,26 @@ import '../../../core/ui/sheet_insets.dart';
 /// same two links the panel's `/accept-terms` page offers. The sheet decides
 /// nothing — it answers whether the person chose to accept, and the caller
 /// sends it.
-class TermsSheet extends ConsumerWidget {
-  const TermsSheet({super.key});
+///
+/// It names the version being accepted, so what the person reads on the web
+/// can be matched to what gets recorded.
+class TermsSheet extends StatelessWidget {
+  const TermsSheet({super.key, required this.version});
+
+  final String version;
 
   /// Resolves to `true` only when the person taps accept. Dismissing the sheet
   /// is not an answer, and the server does not block over it either.
-  static Future<bool> show(BuildContext context) async =>
+  static Future<bool> show(
+    BuildContext context, {
+    required String version,
+  }) async =>
       await showModalBottomSheet<bool>(
         context: context,
         useSafeArea: true,
         showDragHandle: true,
         isScrollControlled: true,
-        builder: (_) => const TermsSheet(),
+        builder: (_) => TermsSheet(version: version),
       ) ??
       false;
 
@@ -43,7 +51,7 @@ class TermsSheet extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final urls = urlsFor(Localizations.localeOf(context).languageCode);
 
@@ -54,6 +62,10 @@ class TermsSheet extends ConsumerWidget {
         Text(
           l10n.termsSheetTitle,
           style: Theme.of(context).textTheme.titleLarge,
+        ),
+        Text(
+          l10n.termsVersionLabel(version),
+          style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: 8),
         Text(l10n.termsSheetBody),
