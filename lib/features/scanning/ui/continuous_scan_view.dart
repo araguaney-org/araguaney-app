@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../core/i18n/l10n_extension.dart';
+import '../domain/camera_read.dart';
 import '../domain/scan_throttle.dart';
 import 'scanner_camera.dart';
 
@@ -62,13 +62,10 @@ class _ContinuousScanViewState extends State<ContinuousScanView> {
     super.dispose();
   }
 
-  Future<void> _onDetect(BarcodeCapture capture) async {
+  Future<void> _onDetect(List<CameraRead> codes) async {
     if (_busy) return;
 
-    final payload = capture.barcodes
-        .map((Barcode barcode) => barcode.rawValue)
-        .whereType<String>()
-        .firstOrNull;
+    final payload = codes.firstOrNull?.value;
     if (payload == null || !_throttle.accepts(payload)) return;
 
     _busy = true;

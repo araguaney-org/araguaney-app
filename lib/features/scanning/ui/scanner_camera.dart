@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
-
 import '../../../core/i18n/generated/app_localizations.dart';
 import '../../../core/i18n/l10n_extension.dart';
+import '../domain/camera_read.dart';
+import 'scanner_engine.dart';
 
 /// The camera, with its permission handling and its torch.
 ///
@@ -18,8 +18,8 @@ class ScannerCamera extends StatelessWidget {
     this.overlay,
   });
 
-  final MobileScannerController controller;
-  final void Function(BarcodeCapture capture) onDetect;
+  final ScannerController controller;
+  final void Function(List<CameraRead> codes) onDetect;
 
   /// What is painted over the image: a hint, a log of reads.
   final Widget? overlay;
@@ -33,14 +33,9 @@ class ScannerCamera extends StatelessWidget {
   /// at our label could return the laboratory's — a false hit, which is worse
   /// than a clear failure.
   ///
-  /// `noDuplicates` avoids repeating the same read while the phone is still
-  /// over the label.
-  static MobileScannerController buildController({
-    List<BarcodeFormat> formats = const [BarcodeFormat.qrCode],
-  }) => MobileScannerController(
-    formats: formats,
-    detectionSpeed: DetectionSpeed.noDuplicates,
-  );
+  static ScannerController buildController({
+    Set<ScanFormat> formats = const {ScanFormat.qrCode},
+  }) => ScannerController(formats: formats);
 
   /// What is read on a product's package.
   ///
@@ -63,23 +58,23 @@ class ScannerCamera extends StatelessWidget {
   /// a label of ours. Without reading it, pointing there would do nothing, and
   /// doing nothing is the worst possible answer when you cannot tell whether
   /// the camera or your aim is at fault.
-  static const productFormats = [
-    BarcodeFormat.ean13,
-    BarcodeFormat.ean8,
-    BarcodeFormat.upcA,
-    BarcodeFormat.upcE,
-    BarcodeFormat.qrCode,
-  ];
+  static const productFormats = {
+    ScanFormat.ean13,
+    ScanFormat.ean8,
+    ScanFormat.upcA,
+    ScanFormat.upcE,
+    ScanFormat.qrCode,
+  };
 
   @override
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      MobileScanner(
+      ScannerPreview(
         controller: controller,
         onDetect: onDetect,
-        errorBuilder: (context, error) =>
-            ScannerError(error: error, onRetry: controller.start),
+        errorBuilder: (context, failure) =>
+            ScannerError(failure: failure, onRetry: controller.start),
       ),
       ?overlay,
     ],
@@ -89,9 +84,9 @@ class ScannerCamera extends StatelessWidget {
 /// With no camera there is no screen worth having: instead of a black
 /// rectangle, what is missing is said and a retry is offered.
 class ScannerError extends StatelessWidget {
-  const ScannerError({super.key, required this.error, required this.onRetry});
+  const ScannerError({super.key, required this.failure, required this.onRetry});
 
-  final MobileScannerException error;
+  final ScannerFailure failure;
   final Future<void> Function() onRetry;
 
   @override
@@ -118,10 +113,10 @@ class ScannerError extends StatelessWidget {
     ),
   );
 
-  String _message(AppLocalizations l10n) => switch (error.errorCode) {
-    MobileScannerErrorCode.permissionDenied => l10n.cameraPermissionDenied,
-    MobileScannerErrorCode.unsupported => l10n.cameraUnsupported,
-    _ => l10n.cameraFailed,
+  String _message(AppLocalizations l10n) => switch (failure) {
+    ScannerFailure.permissionDenied => l10n.cameraPermissionDenied,
+    ScannerFailure.unsupported => l10n.cameraUnsupported,
+    ScannerFailure.other => l10n.cameraFailed,
   };
 }
 

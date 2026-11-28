@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../core/i18n/l10n_extension.dart';
 import '../../boxes/ui/box_detail_view.dart';
@@ -9,6 +8,7 @@ import '../../catalog/data/catalog_providers.dart';
 import '../../donations/ui/donation_record_view.dart';
 import '../data/scan_resolution.dart';
 import '../data/scanning_providers.dart';
+import '../domain/camera_read.dart';
 import '../domain/scan_throttle.dart';
 import '../domain/scanned_code.dart';
 import 'scan_result_sheet.dart';
@@ -47,13 +47,10 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
     super.dispose();
   }
 
-  Future<void> _onDetect(BarcodeCapture capture) async {
+  Future<void> _onDetect(List<CameraRead> codes) async {
     if (_resolving) return;
 
-    final payload = capture.barcodes
-        .map((barcode) => barcode.rawValue)
-        .whereType<String>()
-        .firstOrNull;
+    final payload = codes.firstOrNull?.value;
     if (payload == null || !_throttle.accepts(payload)) return;
 
     _resolving = true;

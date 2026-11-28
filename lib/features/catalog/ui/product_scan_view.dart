@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../core/api/generated/models/barcode_prefill.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/i18n/l10n_extension.dart';
+import '../../scanning/domain/camera_read.dart';
 import '../../scanning/domain/scan_throttle.dart';
 import '../../scanning/domain/scanned_code.dart';
 import '../../scanning/ui/scanner_camera.dart';
@@ -49,13 +49,11 @@ class _ProductScanViewState extends ConsumerState<ProductScanView> {
     super.dispose();
   }
 
-  Future<void> _onDetect(BarcodeCapture capture) async {
+  Future<void> _onDetect(List<CameraRead> codes) async {
     if (_resolving) return;
 
-    final barcode = capture.barcodes
-        .where((code) => code.rawValue != null)
-        .firstOrNull;
-    if (barcode == null || !_throttle.accepts(barcode.rawValue!)) return;
+    final barcode = codes.firstOrNull;
+    if (barcode == null || !_throttle.accepts(barcode.value)) return;
 
     _resolving = true;
     await HapticFeedback.mediumImpact();
@@ -63,17 +61,14 @@ class _ProductScanViewState extends ConsumerState<ProductScanView> {
     // A QR is never looked up: on a package it is usually the laboratory's and
     // does not identify the product, and it may also be a label of ours. It is
     // read so we can say what it is, which is better than answering nothing.
-    if (barcode.format == BarcodeFormat.qrCode) {
-      _explainQr(barcode.rawValue!);
+    if (barcode.format == ScanFormat.qrCode) {
+      _explainQr(barcode.value);
       return;
     }
 
     final outcome = await ref
         .read(barcodeLookupProvider)
-        .byGtin(
-          barcode.rawValue!,
-          compressed: barcode.format == BarcodeFormat.upcE,
-        );
+        .byGtin(barcode.value, compressed: barcode.format == ScanFormat.upcE);
     if (!mounted) return;
 
     switch (outcome) {
@@ -88,10 +83,10 @@ class _ProductScanViewState extends ConsumerState<ProductScanView> {
           when failure.code == BarcodeLookup.notFoundCode:
         await _offerToAdd(
           gtinFromScan(
-                barcode.rawValue!,
-                compressed: barcode.format == BarcodeFormat.upcE,
+                barcode.value,
+                compressed: barcode.format == ScanFormat.upcE,
               ) ??
-              barcode.rawValue!,
+              barcode.value,
         );
       case BarcodeUnresolved(:final failure):
         _say(failure.operatorMessage(context.l10n));

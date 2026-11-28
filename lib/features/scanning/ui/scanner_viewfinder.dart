@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 /// The frame the label has to be placed in.
 ///
-/// It crops nothing: `mobile_scanner` reads the whole frame and a code outside
-/// the box is detected too. It is an instruction, not a restriction — it is
-/// there so somebody knows how far away to stand and where to look, which is
-/// what is missing when the screen is a camera image with nothing on it.
+/// It crops nothing: the decoder reads the whole frame, in both engines (see
+/// `scanner_engine.dart`), and a code outside the box is detected too. It is
+/// an instruction, not a restriction — it is there so somebody knows how far
+/// away to stand and where to look, which is what is missing when the screen
+/// is a camera image with nothing on it.
 ///
 /// Darkening around it serves the same purpose and has an extra effect: with
 /// the screen full of camera, the white text at the top and the bottom reads
