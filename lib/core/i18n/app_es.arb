@@ -3489,9 +3489,9 @@
       }
     }
   },
-  "emailResolved": "Reenviado {age}",
+  "emailResolved": "Resuelto {age}",
   "@emailResolved": {
-    "description": "Screen: email_failures_view. {age} is a relative time such as «hace 2 h».",
+    "description": "Screen: email_failures_view. {age} is a relative time such as «hace 2 h». «Resolved», because the server also closes a failure when a late delivery arrives.",
     "placeholders": {
       "age": {
         "type": "String"

@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/generated/models/email_failure_out.dart';
 import '../../../core/i18n/generated/app_localizations.dart';
 import '../../../core/i18n/l10n_extension.dart';
@@ -25,9 +28,14 @@ class EmailFailuresView extends ConsumerStatefulWidget {
 }
 
 class _EmailFailuresViewState extends ConsumerState<EmailFailuresView> {
-  String? _resending;
+  /// The failures being resent right now. A set, not one slot: when two are
+  /// in flight, the first to finish must not clear the other's spinner and
+  /// offer its button again — a second resend of an invitation would reset
+  /// that person's password twice.
+  final Set<String> _resending = {};
 
   Future<void> _resend(EmailFailureOut failure) async {
+    if (_resending.contains(failure.id)) return;
     final l10n = context.l10n;
     // Resending an invitation does more than send an email: the server issues
     // a new temporary password and the old one stops working. That is said
@@ -51,18 +59,20 @@ class _EmailFailuresViewState extends ConsumerState<EmailFailuresView> {
     );
     if (confirmed != true || !mounted) return;
 
-    setState(() => _resending = failure.id);
+    setState(() => _resending.add(failure.id));
     final outcome = await ref
         .read(emailFailuresRepositoryProvider)
         .resend(failure.id);
     if (!mounted) return;
-    setState(() => _resending = null);
+    setState(() => _resending.remove(failure.id));
 
     final message = switch (outcome) {
       EmailFailuresRead() => l10n.emailResent(failure.toEmail),
       EmailFailuresRefused(:final failure) => failure.operatorMessage(l10n),
     };
-    if (outcome is EmailFailuresRead) ref.invalidate(emailFailuresProvider);
+    if (outcome is EmailFailuresRead) {
+      unawaited(ref.refresh(emailFailuresProvider.future));
+    }
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
@@ -81,31 +91,37 @@ class _EmailFailuresViewState extends ConsumerState<EmailFailuresView> {
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.emailFailuresTitle)),
       body: RefreshIndicator(
-        onRefresh: () async => ref.invalidate(emailFailuresProvider),
-        child: switch (failures) {
-          AsyncData(value: EmailFailuresRead(:final value))
-              when value.isEmpty =>
-            _Message(context.l10n.emailFailuresEmpty),
-          AsyncData(value: EmailFailuresRead(:final value)) => ListView(
+        // Awaited, so the indicator stays until the list arrives; and the
+        // switch reads the last value, so a refresh keeps the list on screen
+        // instead of swapping it for a spinner.
+        onRefresh: () => ref.refresh(emailFailuresProvider.future),
+        child: switch (failures.valueOrNull) {
+          EmailFailuresRead(:final value) when value.isEmpty => _Message(
+            context.l10n.emailFailuresEmpty,
+          ),
+          EmailFailuresRead(:final value) => ListView(
             children: [
               for (final failure in value)
                 _FailureCard(
                   failure: failure,
-                  busy: _resending == failure.id,
+                  busy: _resending.contains(failure.id),
                   onResend: () => _resend(failure),
                 ),
             ],
           ),
-          AsyncData(
-            value: EmailFailuresRefused(:final isForbidden, :final failure),
-          ) =>
-            _Message(
-              isForbidden
-                  ? context.l10n.emailFailuresForbidden
-                  : failure.operatorMessage(context.l10n),
-            ),
-          AsyncError(:final error) => _Message('$error'),
-          _ => const Center(child: CircularProgressIndicator()),
+          EmailFailuresRefused(:final isForbidden, :final failure) => _Message(
+            isForbidden
+                ? context.l10n.emailFailuresForbidden
+                : failure.operatorMessage(context.l10n),
+          ),
+          // Generic to the operator: the detail of an unexpected error is for
+          // diagnosis, not for the screen.
+          null when failures.hasError => _Message(
+            ApiErrorMapper.fromAny(
+              failures.error!,
+            ).operatorMessage(context.l10n),
+          ),
+          null => const Center(child: CircularProgressIndicator()),
         },
       ),
     );
@@ -160,6 +176,8 @@ class _FailureCard extends StatelessWidget {
             if (failure.reason case final reason? when reason.isNotEmpty)
               RecordField(label: l10n.emailReasonLabel, value: reason),
             const SizedBox(height: 12),
+            // «Resolved», not «resent»: the server also closes a failure when
+            // a late delivery arrives, with nobody having resent anything.
             if (resolved != null)
               Text(
                 l10n.emailResolved(describeAge(l10n, resolved, DateTime.now())),

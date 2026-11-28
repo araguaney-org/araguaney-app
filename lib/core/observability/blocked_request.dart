@@ -71,22 +71,29 @@ final class BlockedRequest {
   String get key => '$status:$method:$path';
 }
 
-final _uuid = RegExp(
-  r'[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}',
-  caseSensitive: false,
-);
-// Box, pallet, shipment or donation codes ("BX-AB12CD", "DN-7K2Q9").
-final _entityCode = RegExp(r'/[A-Z]{2,3}-[A-Z0-9-]{3,}');
-final _longSegment = RegExp(r'/[A-Za-z0-9_-]{20,}(?=/|$)');
-
-/// The path as a template: no query string, ids, codes or tokens.
+/// The path as a template: no query string and no segment that could name a
+/// record.
 ///
-/// It groups every block of the same operation into one Sentry issue, and it
-/// does not hand a third party an identifier it has no use for.
+/// The API's own route words are lowercase and never carry a digit, while
+/// ids, barcodes and tokens carry digits and box or donation codes carry
+/// capitals. So every segment with a digit or a capital is replaced, except the
+/// version prefix, and so is any segment of 20 characters or more, for tokens
+/// made only of lowercase letters. It groups every block of the same
+/// operation into one Sentry issue, and it does not hand a third party an
+/// identifier, a barcode or a code it has no use for.
 String pathTemplate(String path) {
   final withoutQuery = path.split('?').first.split('#').first;
   return withoutQuery
-      .replaceAll(_uuid, ':id')
-      .replaceAllMapped(_entityCode, (_) => '/:code')
-      .replaceAllMapped(_longSegment, (_) => '/:token');
+      .split('/')
+      .map((segment) {
+        if (_version.hasMatch(segment)) return segment;
+        if (_identifying.hasMatch(segment) || segment.length >= 20) {
+          return ':id';
+        }
+        return segment;
+      })
+      .join('/');
 }
+
+final _version = RegExp(r'^v\d+$');
+final _identifying = RegExp(r'[0-9A-Z]');

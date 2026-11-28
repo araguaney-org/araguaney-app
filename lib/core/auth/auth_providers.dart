@@ -92,6 +92,13 @@ final myCenterIdProvider = Provider<String?>((ref) {
   return state is SessionActive ? state.session.centerId : null;
 });
 
+/// Whether the session belongs to the platform's superadministration: the
+/// boilerplate's `role`, not the centre's `center_role`.
+final isSuperadminProvider = Provider<bool>((ref) {
+  final state = ref.watch(sessionControllerProvider);
+  return state is SessionActive && state.session.role == 'superadmin';
+});
+
 /// Whether whoever has the session is national administration.
 ///
 /// It changes what the aggregates mean — their centre, or all of them — and

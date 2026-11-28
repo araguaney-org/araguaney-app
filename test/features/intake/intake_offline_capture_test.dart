@@ -168,6 +168,24 @@ void main() {
     expect(queue.enqueued, hasLength(1));
   });
 
+  testWidgets('a block at the edge is said, not queued', (tester) async {
+    // The phone has signal, so the queue would not send it by itself when
+    // «the signal comes back», and its screen would promise exactly that.
+    final adapter = FakeHttpAdapter(
+      (_) => const FakeResponse.html(403, '<html>Cloudflare</html>'),
+    );
+    await pumpForm(tester, adapter, offline: false);
+    await addBox(tester);
+
+    await submit(tester);
+
+    expect(queue.enqueued, isEmpty);
+    expect(
+      find.textContaining('La red de protección del servidor'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('with signal nothing is queued: the capture travels now', (
     tester,
   ) async {

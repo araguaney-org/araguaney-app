@@ -28,9 +28,11 @@ class FakeHttpAdapter implements HttpClientAdapter {
     if (response.delay case final delay?) {
       await Future<void>.delayed(delay);
     }
-    final html = response.contentType != null;
+    // Only a non-JSON type sends the body as it is; a JSON variant such as
+    // `application/problem+json` is still encoded.
+    final raw = !(response.contentType ?? 'json').contains('json');
     return ResponseBody.fromString(
-      html ? '${response.body}' : jsonEncode(response.body),
+      raw ? '${response.body}' : jsonEncode(response.body),
       response.statusCode,
       headers: {
         Headers.contentTypeHeader: [
@@ -62,7 +64,7 @@ class FakeResponse {
   final int statusCode;
   final Object? body;
 
-  /// Overrides the JSON content type, and sends [body] as it is.
+  /// Overrides the JSON content type. A non-JSON type sends [body] as it is.
   final String? contentType;
 
   /// Allows concurrent requests to overlap in the single-renewal tests.

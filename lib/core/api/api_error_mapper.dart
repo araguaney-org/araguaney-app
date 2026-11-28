@@ -36,7 +36,11 @@ abstract final class ApiErrorMapper {
           error.response?.statusCode,
           error.response?.data,
           fallbackMessage: error.message,
-          contentType: error.response?.headers.value(Headers.contentTypeHeader),
+          // Joined rather than `value()`, which throws when a proxy sends the
+          // header twice; that would break the translation it belongs to.
+          contentType: error.response?.headers[Headers.contentTypeHeader]?.join(
+            ',',
+          ),
         );
     }
   }

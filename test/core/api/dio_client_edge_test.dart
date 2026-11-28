@@ -28,7 +28,7 @@ void main() {
 
     expect(failure, isA<EdgeBlockedFailure>());
     expect(sent.single.method, 'POST');
-    expect(sent.single.path, '/v1/intakes/:code');
+    expect(sent.single.path, '/v1/intakes/:id');
     expect(sent.single.status, 403);
   });
 

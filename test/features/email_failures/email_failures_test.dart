@@ -102,7 +102,7 @@ void main() {
     );
 
     expect(find.text('Reenviar'), findsNothing);
-    expect(find.textContaining('Reenviado'), findsOneWidget);
+    expect(find.textContaining('Resuelto'), findsOneWidget);
   });
 
   testWidgets('resending an invitation warns about the password first', (

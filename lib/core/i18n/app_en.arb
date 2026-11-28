@@ -780,6 +780,6 @@
   "emailResendInvitationExplanation": "A new invitation will be sent to {email} with a different temporary password. The previous invitation's password will stop working.",
   "emailResendExplanation": "This email will be sent to {email} again.",
   "emailResent": "Resent to {email}.",
-  "emailResolved": "Resent {age}",
+  "emailResolved": "Resolved {age}",
   "refusalNotResendable": "This type of email cannot be resent from here."
 }

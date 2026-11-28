@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_failure.dart';
 import '../../../core/api/generated/models/campaign_out.dart';
 import '../../../core/center/center_providers.dart';
 import '../../../core/connectivity/connectivity_controller.dart';
@@ -145,8 +146,15 @@ class _IntakeFormViewState extends ConsumerState<IntakeFormView> {
       // The network went down mid-submission. Losing what was captured would
       // be the worst possible outcome, so the capture moves to the queue with
       // its same key: when the signal returns it will be sent once, not twice.
+      //
+      // Not a block at the edge, though: the phone has signal, so the queue
+      // would not send it by itself when «the signal comes back», and the
+      // screen would promise exactly that. The capture stays on the form,
+      // with what happened said, for another try.
       case IntakeRejected(:final failure)
-          when failure.isRetryable && userId != null:
+          when failure.isRetryable &&
+              failure is! EdgeBlockedFailure &&
+              userId != null:
         await _enqueue(userId);
       case IntakeRejected(:final failure):
         _showFailure(failure.operatorMessage(context.l10n));
