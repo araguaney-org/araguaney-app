@@ -148,11 +148,14 @@ parity blocks (10) follow.
 keystore exist, and an AAB has been installed from the internal track on a real
 phone. Push (07) followed and is closed, the `foss` variant included.
 
-**The build on the internal track is `1.3.0+7`** (tag `v1.3.0`, 2026-11-28). It
-talks to `api.araguaney.org`, carries the terms acceptance fix, and passed a
-device check on a real phone. The backend's version gate publishes
-`min_supported=1.3.0`, so every older binary, all of which talk to `.lat`, is
-asked to update.
+**The build on the internal track is `1.4.0+8`** (tag `v1.4.0`, 2026-11-28).
+It replaces `1.3.0+7`, the first build that talked to `api.araguaney.org` and
+carried the terms acceptance fix, which passed a device check on a real phone.
+`1.4.0+8` adds the Riverpod 3 migration, reporting of requests blocked at
+Cloudflare's edge, sessions that survive a renewal failed on the road, the
+undelivered-emails screen and the scanner fixes; its own device pass is still
+to do. The backend's version gate publishes `min_supported=1.3.0`, so every
+older binary, all of which talk to `.lat`, is asked to update.
 
 What stands between the current state and a wider release is of two kinds, and
 only one is code. **Phase 12 is the only unstarted body of work**, and it is
