@@ -96,7 +96,7 @@ class _PendingCaptures extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pending = ref.watch(pendingCaptureCountProvider).valueOrNull ?? 0;
+    final pending = ref.watch(pendingCaptureCountProvider).value ?? 0;
     if (pending == 0) return const SizedBox.shrink();
 
     return Card(
@@ -195,7 +195,7 @@ class _CenterWeight extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final totals = ref.watch(centerAggregatesProvider).valueOrNull?.totals;
+    final totals = ref.watch(centerAggregatesProvider).value?.totals;
     if (totals == null) return const SizedBox.shrink();
 
     return Card(

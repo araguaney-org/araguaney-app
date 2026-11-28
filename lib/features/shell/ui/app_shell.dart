@@ -75,7 +75,7 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   Widget build(BuildContext context) {
     final coordinates = ref.watch(isCenterCoordinatorProvider);
-    final unread = ref.watch(unreadMessagesProvider).valueOrNull ?? 0;
+    final unread = ref.watch(unreadMessagesProvider).value ?? 0;
     final center = centerActionFor(context.l10n, coordinates: coordinates);
 
     return Scaffold(

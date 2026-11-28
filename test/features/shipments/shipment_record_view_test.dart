@@ -3,6 +3,7 @@ import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/auth/auth_providers.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/core/platform/open_link.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/shipments/ui/shipment_record_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -69,6 +70,7 @@ void main() {
     });
 
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
         isCenterCoordinatorProvider.overrideWithValue(coordinator),

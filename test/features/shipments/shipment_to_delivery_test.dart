@@ -9,6 +9,7 @@ import 'package:araguaney_app/core/api/generated/models/shipment_detail_out.dart
 import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/auth/auth_providers.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/shipments/data/shipments_repository.dart';
 import 'package:araguaney_app/features/shipments/ui/register_reception_view.dart';
 import 'package:araguaney_app/features/shipments/ui/shipment_record_view.dart';
@@ -191,6 +192,7 @@ void main() {
       });
 
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
           isCenterCoordinatorProvider.overrideWithValue(true),
@@ -284,6 +286,7 @@ void main() {
         (_) => FakeResponse(200, shipmentDetail()),
       );
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
         ],

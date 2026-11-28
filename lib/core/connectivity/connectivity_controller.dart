@@ -40,7 +40,9 @@ class ConnectivityController extends Notifier<ConnectivityStatus> {
     // got through.
     unawaited(
       probe.hasInterface().then((hasInterface) {
-        if (!hasInterface) state = ConnectivityStatus.offline;
+        // The provider may be gone by the time the probe answers; since
+        // Riverpod 3 setting its state then throws.
+        if (!hasInterface && ref.mounted) state = ConnectivityStatus.offline;
       }),
     );
 

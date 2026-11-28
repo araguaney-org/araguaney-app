@@ -95,7 +95,7 @@ class _EmailFailuresViewState extends ConsumerState<EmailFailuresView> {
         // switch reads the last value, so a refresh keeps the list on screen
         // instead of swapping it for a spinner.
         onRefresh: () => ref.refresh(emailFailuresProvider.future),
-        child: switch (failures.valueOrNull) {
+        child: switch (failures.value) {
           EmailFailuresRead(:final value) when value.isEmpty => _Message(
             context.l10n.emailFailuresEmpty,
           ),

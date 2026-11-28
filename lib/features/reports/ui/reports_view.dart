@@ -76,7 +76,7 @@ class ReportsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final campaigns = ref.watch(myCampaignsProvider).valueOrNull ?? const [];
+    final campaigns = ref.watch(myCampaignsProvider).value ?? const [];
     final selected =
         ref.watch(selectedCampaignProvider) ??
         campaignId ??
@@ -145,7 +145,7 @@ class _CampaignPicker extends ConsumerWidget {
             DropdownMenuItem(value: campaign.id, child: Text(campaign.name)),
         ],
         onChanged: (value) =>
-            ref.read(selectedCampaignProvider.notifier).state = value,
+            ref.read(selectedCampaignProvider.notifier).choose(value),
       );
 }
 

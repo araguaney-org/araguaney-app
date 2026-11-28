@@ -1,6 +1,7 @@
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/core/push/push_providers.dart';
 import 'package:araguaney_app/core/push/push_service.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/home/ui/push_permission_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,7 @@ void main() {
   Future<int> pumpCard(WidgetTester tester) async {
     var registered = 0;
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         pushServiceProvider.overrideWithValue(push),
         pushPromptMemoryProvider.overrideWithValue(memory),
@@ -62,6 +64,7 @@ void main() {
     // registration at sign-in found none.
     var registered = 0;
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         pushServiceProvider.overrideWithValue(push),
         pushPromptMemoryProvider.overrideWithValue(memory),

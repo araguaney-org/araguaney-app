@@ -52,8 +52,11 @@ class SyncCoordinator {
   /// belongs to one specific person, and without knowing which there is nothing
   /// to send.
   Future<void> _flushQueue() async {
+    // Checked before any read: since Riverpod 3 a `Ref` used after its
+    // provider is gone throws, and this runs at the end of an unawaited sync.
+    if (_disposed || !_ref.mounted) return;
     final userId = _ref.read(currentUserIdProvider);
-    if (userId == null || _disposed) return;
+    if (userId == null) return;
     await _ref.read(captureQueueSyncProvider).flush(userId);
   }
 
@@ -63,7 +66,7 @@ class SyncCoordinator {
   /// is reported as online even though the operation failed. Only a network
   /// failure marks it as having no signal.
   void report(List<SyncOutcome> outcomes) {
-    if (outcomes.isEmpty || _disposed) return;
+    if (outcomes.isEmpty || _disposed || !_ref.mounted) return;
 
     final connectivity = _ref.read(connectivityControllerProvider.notifier);
     final reachable = outcomes.any(

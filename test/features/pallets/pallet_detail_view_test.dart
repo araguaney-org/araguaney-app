@@ -2,6 +2,7 @@ import 'package:araguaney_app/core/api/api_providers.dart';
 import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/connectivity/connectivity_controller.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/pallets/data/pallets_providers.dart';
 import 'package:araguaney_app/features/pallets/ui/pallet_detail_view.dart';
 import 'package:flutter/material.dart';
@@ -29,6 +30,7 @@ void main() {
       (_) => FakeResponse(200, pallet ?? palletDetailJson()),
     );
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         connectivityProbeProvider.overrideWithValue(probe),
         restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),

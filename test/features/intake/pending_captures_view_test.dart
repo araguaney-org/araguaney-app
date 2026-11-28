@@ -4,6 +4,7 @@ import 'package:araguaney_app/core/db/app_database.dart';
 import 'package:araguaney_app/core/db/db_providers.dart';
 import 'package:araguaney_app/core/db/tables/queued_captures_table.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/catalog/data/catalog_providers.dart';
 import 'package:araguaney_app/features/catalog/data/catalog_repository.dart';
 import 'package:araguaney_app/features/intake/data/capture_queue_repository.dart';
@@ -54,6 +55,7 @@ void main() {
       adapter ?? FakeHttpAdapter((_) => FakeResponse(201, intakeJson())),
     );
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         // The database has to be the test's: `boxCodeRepositoryProvider` is not
         // replaced here — the reserved codes are part of what the screen counts

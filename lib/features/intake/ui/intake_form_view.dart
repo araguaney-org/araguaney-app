@@ -229,10 +229,10 @@ class _IntakeFormViewState extends ConsumerState<IntakeFormView> {
         title: _CampaignHeader(
           label: _campaignLabel(
             context.l10n,
-            campaigns.valueOrNull,
+            campaigns.value,
             draft.campaignId,
           ),
-          onTap: () => _pickCampaign(campaigns.valueOrNull ?? const []),
+          onTap: () => _pickCampaign(campaigns.value ?? const []),
         ),
       ),
       body: Column(

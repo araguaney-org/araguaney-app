@@ -135,7 +135,7 @@ class ShipmentRecordView extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(
-          shipment.valueOrNull?.reference ?? context.l10n.shipmentRecordTitle,
+          shipment.value?.reference ?? context.l10n.shipmentRecordTitle,
         ),
         actions: [
           // Recording a milestone requires national administration, like
@@ -424,7 +424,7 @@ class _AdvanceState extends ConsumerState<_Advance> {
     final national = ref.watch(isNationalAdminProvider);
     final reception = ref
         .watch(shipmentReceptionProvider(widget.shipment.id))
-        .valueOrNull;
+        .value;
 
     final label = switch (widget.shipment.status) {
       'OPEN' => context.l10n.shipmentCloseAction,

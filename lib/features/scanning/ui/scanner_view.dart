@@ -83,7 +83,7 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
   /// shown rather than an identifier.
   String? _productNameFor(ScanResolution resolution) {
     if (resolution case CachedBoxFound(:final box)) {
-      final catalog = ref.read(productTypesProvider(null)).valueOrNull ?? [];
+      final catalog = ref.read(productTypesProvider(null)).value ?? [];
       for (final product in catalog) {
         if (product.id == box.productTypeId) return product.displayName;
       }

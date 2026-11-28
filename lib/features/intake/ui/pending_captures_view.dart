@@ -107,9 +107,9 @@ class _PendingCapturesViewState extends ConsumerState<PendingCapturesView> {
   @override
   Widget build(BuildContext context) {
     final captures = ref.watch(queuedCapturesProvider);
-    final products = ref.watch(productTypesProvider(null)).valueOrNull ?? [];
-    final codes = ref.watch(availableBoxCodesProvider).valueOrNull ?? 0;
-    final queued = captures.valueOrNull?.length ?? 0;
+    final products = ref.watch(productTypesProvider(null)).value ?? [];
+    final codes = ref.watch(availableBoxCodesProvider).value ?? 0;
+    final queued = captures.value?.length ?? 0;
 
     final names = {
       for (final product in products) product.id: product.displayName,

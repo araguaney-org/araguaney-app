@@ -24,7 +24,16 @@ final reportsRepositoryProvider = Provider<ReportsRepository>((ref) {
 /// It lives outside the screen because the seven reports hang from it: with
 /// none chosen there is nothing to ask for, and with another chosen everything
 /// changes at once.
-final selectedCampaignProvider = StateProvider<String?>((ref) => null);
+final selectedCampaignProvider = NotifierProvider<SelectedCampaign, String?>(
+  SelectedCampaign.new,
+);
+
+class SelectedCampaign extends Notifier<String?> {
+  @override
+  String? build() => null;
+
+  void choose(String? campaignId) => state = campaignId;
+}
 
 final reportSummaryProvider =
     FutureProvider.family<ReportOutcome<ReportSummary>, String>(

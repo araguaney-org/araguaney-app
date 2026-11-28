@@ -6,6 +6,7 @@ import 'package:araguaney_app/core/db/db_providers.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/core/platform/open_link.dart';
 import 'package:araguaney_app/core/push/push_providers.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/core/routing/session_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +29,7 @@ void main() {
     bool snoozed = false,
   }) async {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         appVersionProvider.overrideWithValue('1.0.0'),
         appBuildNumberProvider.overrideWithValue('3'),
@@ -137,6 +139,7 @@ void main() {
     ) async {
       final memory = FakeUpdatePromptMemory();
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           appVersionProvider.overrideWithValue('1.0.0'),
           appBuildNumberProvider.overrideWithValue('3'),

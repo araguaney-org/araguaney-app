@@ -5,6 +5,7 @@ import 'package:araguaney_app/core/auth/session.dart';
 import 'package:araguaney_app/core/auth/session_controller.dart';
 import 'package:araguaney_app/core/db/db_providers.dart';
 import 'package:araguaney_app/core/push/push_providers.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/session/domain/login_failure_message.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +21,7 @@ import '../../support/l10n.dart';
   SessionPushHook? onEnding,
 }) {
   final container = ProviderContainer(
+    retry: noRetry,
     overrides: [
       authRepositoryProvider.overrideWithValue(repository),
       tokenStorageProvider.overrideWithValue(storage),

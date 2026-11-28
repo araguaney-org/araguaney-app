@@ -56,7 +56,7 @@ class _PushPermissionCardState extends ConsumerState<PushPermissionCard> {
 
   @override
   Widget build(BuildContext context) {
-    final offer = ref.watch(shouldOfferPushProvider).valueOrNull ?? false;
+    final offer = ref.watch(shouldOfferPushProvider).value ?? false;
     if (!offer) return const SizedBox.shrink();
 
     return Card(

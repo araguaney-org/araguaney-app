@@ -2,6 +2,7 @@ import 'package:araguaney_app/core/auth/auth_providers.dart';
 import 'package:araguaney_app/core/center/center_providers.dart';
 import 'package:araguaney_app/core/center/working_center.dart';
 import 'package:araguaney_app/core/center/working_center_memory.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,6 +17,7 @@ void main() {
     WorkingCenterMemory? memory,
   }) {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         isNationalAdminProvider.overrideWithValue(national),
         myCenterIdProvider.overrideWithValue(tokenCenterId),

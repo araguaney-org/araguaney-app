@@ -40,7 +40,7 @@ class _ProductPickerSheetState extends ConsumerState<ProductPickerSheet> {
     final results = ref.watch(
       catalogSearchProvider((category: _category, search: _search)),
     );
-    final categories = ref.watch(catalogCategoriesProvider).valueOrNull ?? [];
+    final categories = ref.watch(catalogCategoriesProvider).value ?? [];
 
     return FractionallySizedBox(
       heightFactor: 0.9,

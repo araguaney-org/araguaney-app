@@ -52,7 +52,7 @@ class _TransfersListViewState extends ConsumerState<TransfersListView> {
     return Scaffold(
       appBar: AppBar(
         title: _Header(
-          transfers: transfers.valueOrNull ?? const [],
+          transfers: transfers.value ?? const [],
           myCenterId: myCenterId,
         ),
       ),

@@ -6,6 +6,7 @@ import 'package:sentry_flutter/sentry_flutter.dart';
 import 'app.dart';
 import 'core/auth/auth_providers.dart';
 import 'core/config/app_config.dart';
+import 'core/riverpod/no_retry.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +17,7 @@ Future<void> main() async {
   final packageInfo = await PackageInfo.fromPlatform();
 
   Widget buildApp() => ProviderScope(
+    retry: noRetry,
     overrides: [
       appVersionProvider.overrideWithValue(packageInfo.version),
       appBuildNumberProvider.overrideWithValue(packageInfo.buildNumber),

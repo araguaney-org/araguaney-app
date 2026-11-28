@@ -30,11 +30,11 @@ class AppVersionFooter extends ConsumerWidget {
     // there is a new one, nothing happens by carrying on, and an interruption
     // would be out of proportion. The wall is another thing and has its own
     // screen.
-    // `valueOrNull`, for the same reason as in `SessionGate`: `value` rethrows
-    // on an `AsyncError` and would take the whole sign-in down for failing to
-    // look up a version.
+    // `value` does not throw on an `AsyncError` (the last good answer, or
+    // null), for the same reason as in `SessionGate`: failing to look up a
+    // version must not take the whole sign-in down.
     final outdated =
-        ref.watch(clientVersionStatusProvider).valueOrNull?.status ==
+        ref.watch(clientVersionStatusProvider).value?.status ==
         ClientVersionStatus.updateAvailable;
 
     return Column(

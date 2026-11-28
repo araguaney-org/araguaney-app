@@ -5,6 +5,7 @@ import 'package:araguaney_app/core/connectivity/connectivity_controller.dart';
 import 'package:araguaney_app/core/db/app_database.dart';
 import 'package:araguaney_app/core/db/daos/sync_markers_dao.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/boxes/data/boxes_providers.dart';
 import 'package:araguaney_app/features/boxes/data/boxes_repository.dart';
 import 'package:araguaney_app/features/boxes/ui/boxes_list_view.dart';
@@ -41,6 +42,7 @@ void main() {
   }) async {
     final http = adapter ?? OfflineHttpAdapter();
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         writeCenterIdProvider.overrideWithValue(null),
         connectivityProbeProvider.overrideWithValue(probe),

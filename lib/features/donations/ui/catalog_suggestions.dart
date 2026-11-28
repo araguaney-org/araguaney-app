@@ -23,9 +23,7 @@ class CatalogSuggestions extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final suggestions =
-        ref
-            .watch(catalogSuggestionsProvider((code: code, text: text)))
-            .valueOrNull ??
+        ref.watch(catalogSuggestionsProvider((code: code, text: text))).value ??
         const [];
     if (suggestions.isEmpty) return const SizedBox.shrink();
 

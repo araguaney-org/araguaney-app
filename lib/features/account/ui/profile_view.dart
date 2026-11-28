@@ -172,7 +172,7 @@ class _LanguageTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final chosen = ref.watch(languageProvider).valueOrNull?.languageCode;
+    final chosen = ref.watch(languageProvider).value?.languageCode;
 
     return ListTile(
       leading: const Icon(Icons.translate),

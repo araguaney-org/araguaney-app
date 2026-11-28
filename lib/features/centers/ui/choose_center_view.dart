@@ -42,7 +42,7 @@ class ChooseCenterView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final centers = ref.watch(centersProvider);
-    final current = ref.watch(workingCenterProvider).valueOrNull;
+    final current = ref.watch(workingCenterProvider).value;
 
     return Scaffold(
       appBar: AppBar(

@@ -61,7 +61,7 @@ class _UsersListViewState extends ConsumerState<UsersListView> {
       isActive: _isActive,
     );
     final users = ref.watch(usersPageProvider(filter));
-    final centers = switch (ref.watch(centersProvider).valueOrNull) {
+    final centers = switch (ref.watch(centersProvider).value) {
       CentersRead(:final value) => value,
       _ => const <CenterOut>[],
     };
