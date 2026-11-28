@@ -37,5 +37,6 @@ String? refusalCopyFor(AppLocalizations l10n, String code) => switch (code) {
   // The server's own words tell a browser to reload the page, which means
   // nothing on a phone.
   'TERMS_VERSION_MISMATCH' => l10n.refusalTermsVersionMismatch,
+  'NOT_RESENDABLE' => l10n.refusalNotResendable,
   _ => null,
 };

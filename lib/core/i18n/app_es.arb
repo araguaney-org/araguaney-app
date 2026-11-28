@@ -3404,5 +3404,102 @@
   "requestStatusOpen": "Abierta",
   "requestStatusInProgress": "En curso",
   "requestStatusResolved": "Resuelta",
-  "requestStatusClosed": "Cerrada"
+  "requestStatusClosed": "Cerrada",
+  "emailFailuresTitle": "Correos no entregados",
+  "@emailFailuresTitle": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailFailuresEmpty": "No hay correos sin entregar.",
+  "@emailFailuresEmpty": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailFailuresForbidden": "Solo la superadministración de la plataforma puede ver los correos no entregados.",
+  "@emailFailuresForbidden": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailTypeLabel": "Correo",
+  "@emailTypeLabel": {
+    "description": "Screen: email_failures_view. Which email it was."
+  },
+  "emailEventLabel": "Qué pasó",
+  "@emailEventLabel": {
+    "description": "Screen: email_failures_view. What the provider reported."
+  },
+  "emailReasonLabel": "Motivo",
+  "@emailReasonLabel": {
+    "description": "Screen: email_failures_view. The provider's own reason, shown unedited."
+  },
+  "emailTypeInvitation": "Invitación",
+  "@emailTypeInvitation": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailTypeApplicationConfirm": "Confirmación de solicitud de centro",
+  "@emailTypeApplicationConfirm": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailEventBounced": "Rebotó",
+  "@emailEventBounced": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailEventComplained": "Lo marcaron como spam",
+  "@emailEventComplained": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailEventDelayed": "Entrega retrasada",
+  "@emailEventDelayed": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailResendAction": "Reenviar",
+  "@emailResendAction": {
+    "description": "Screen: email_failures_view."
+  },
+  "emailResendConfirmTitle": "¿Reenviar a {email}?",
+  "@emailResendConfirmTitle": {
+    "description": "Screen: email_failures_view.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailResendInvitationExplanation": "Se enviará una invitación nueva a {email} con otra contraseña temporal. La contraseña de la invitación anterior dejará de funcionar.",
+  "@emailResendInvitationExplanation": {
+    "description": "Screen: email_failures_view. Resending an invitation replaces the temporary password on the server.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailResendExplanation": "Se volverá a enviar este correo a {email}.",
+  "@emailResendExplanation": {
+    "description": "Screen: email_failures_view.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailResent": "Reenviado a {email}.",
+  "@emailResent": {
+    "description": "Screen: email_failures_view.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "emailResolved": "Reenviado {age}",
+  "@emailResolved": {
+    "description": "Screen: email_failures_view. {age} is a relative time such as «hace 2 h».",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalNotResendable": "Este tipo de correo no se puede reenviar desde aquí.",
+  "@refusalNotResendable": {
+    "description": "The server refuses to resend an email type it does not resend (NOT_RESENDABLE)."
+  }
 }

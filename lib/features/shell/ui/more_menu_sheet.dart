@@ -16,6 +16,8 @@ import '../../centers/ui/centers_list_view.dart';
 import '../../centers/ui/choose_center_view.dart';
 import '../../dashboard/ui/stock_by_category_view.dart';
 import '../../donations/ui/donations_list_view.dart';
+import '../../email_failures/data/email_failures_providers.dart';
+import '../../email_failures/ui/email_failures_view.dart';
 import '../../incidents/ui/incidents_list_view.dart';
 import '../../intake/data/intake_providers.dart';
 import '../../intake/ui/intake_list_view.dart';
@@ -214,6 +216,12 @@ class MoreMenuSheet extends ConsumerWidget {
                 leading: const Icon(Icons.manage_accounts_outlined),
                 title: Text(context.l10n.usersTitle),
                 onTap: () => _go(context, UsersListView.route()),
+              ),
+            if (ref.watch(canSeeEmailFailuresProvider))
+              ListTile(
+                leading: const Icon(Icons.mark_email_unread_outlined),
+                title: Text(context.l10n.emailFailuresTitle),
+                onTap: () => _go(context, EmailFailuresView.route()),
               ),
           ],
         ),
