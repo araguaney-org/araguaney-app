@@ -21,7 +21,7 @@ class WorkingCenterBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final center = ref.watch(workingCenterProvider).valueOrNull;
+    final center = ref.watch(workingCenterProvider).value;
     if (center == null || ref.watch(writeCenterIdProvider) == null) {
       return const SizedBox.shrink();
     }

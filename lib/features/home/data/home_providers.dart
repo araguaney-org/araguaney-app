@@ -11,13 +11,13 @@ import '../../risk_reviews/data/risk_reviews_providers.dart';
 /// The server returns the centre's; only the ones still pending are counted
 /// here, because a resolved one asks nothing of anybody.
 final pendingReviewCountProvider = Provider<int>((ref) {
-  final reviews = ref.watch(riskReviewsProvider).valueOrNull ?? const [];
+  final reviews = ref.watch(riskReviewsProvider).value ?? const [];
   return reviews.where((review) => review.status == 'PENDING').length;
 });
 
 /// Open pallets: the ones that still take boxes.
 final openPalletCountProvider = Provider<int>((ref) {
-  final pallets = ref.watch(palletsProvider).valueOrNull ?? const [];
+  final pallets = ref.watch(palletsProvider).value ?? const [];
   return pallets.where((pallet) => pallet.closedAt == null).length;
 });
 
@@ -27,7 +27,7 @@ final openPalletCountProvider = Provider<int>((ref) {
 /// far today» is thinking of their shift, which starts when the sun comes up
 /// where they are.
 final todaysIntakeCountProvider = Provider<int>((ref) {
-  final intakes = ref.watch(intakesProvider).valueOrNull ?? const <IntakeOut>[];
+  final intakes = ref.watch(intakesProvider).value ?? const <IntakeOut>[];
   final now = DateTime.now();
   return intakes.where((intake) {
     final at = intake.createdAt.toLocal();
@@ -43,8 +43,7 @@ final todaysIntakeCountProvider = Provider<int>((ref) {
 /// anything.
 final offlineReadinessProvider = Provider<({int products, int codes})>((ref) {
   // With no category: the whole catalogue, which is what was downloaded.
-  final products =
-      ref.watch(productTypesProvider(null)).valueOrNull?.length ?? 0;
-  final codes = ref.watch(availableBoxCodesProvider).valueOrNull ?? 0;
+  final products = ref.watch(productTypesProvider(null)).value?.length ?? 0;
+  final codes = ref.watch(availableBoxCodesProvider).value ?? 0;
   return (products: products, codes: codes);
 });

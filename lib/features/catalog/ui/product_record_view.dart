@@ -109,7 +109,7 @@ class ProductRecordView extends ConsumerWidget {
         title: Text(context.l10n.productRecordTitle),
         actions: [
           if (canEdit)
-            if (record.valueOrNull case CatalogDone(:final value))
+            if (record.value case CatalogDone(:final value))
               IconButton(
                 tooltip: context.l10n.productEditTitle,
                 icon: const Icon(Icons.edit_outlined),

@@ -37,7 +37,7 @@ class IntakeDetailView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = ref.watch(intakeDetailProvider(intakeId));
-    final intake = detail.valueOrNull ?? summary;
+    final intake = detail.value ?? summary;
 
     if (intake == null) {
       return Scaffold(

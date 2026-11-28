@@ -24,7 +24,7 @@ class AraguaneyApp extends ConsumerWidget {
       // Null while none has been chosen, which is the normal case: the phone
       // decides. Choosing by hand exists for the shared centre device, where
       // whoever set it up and whoever uses it are not the same person.
-      locale: ref.watch(languageProvider).valueOrNull,
+      locale: ref.watch(languageProvider).value,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,

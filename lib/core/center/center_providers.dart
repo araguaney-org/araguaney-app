@@ -51,7 +51,7 @@ final workingCenterProvider =
 /// country would be two different places on the same screen.
 final writeCenterIdProvider = Provider<String?>((ref) {
   if (!ref.watch(isNationalAdminProvider)) return null;
-  return ref.watch(workingCenterProvider).valueOrNull?.id;
+  return ref.watch(workingCenterProvider).value?.id;
 });
 
 /// The centre this session acts as, however it got one.
@@ -64,7 +64,7 @@ final writeCenterIdProvider = Provider<String?>((ref) {
 final actingCenterIdProvider = Provider<String?>(
   (ref) =>
       ref.watch(myCenterIdProvider) ??
-      ref.watch(workingCenterProvider).valueOrNull?.id,
+      ref.watch(workingCenterProvider).value?.id,
 );
 
 /// Whether the chosen centre is still being read from the device.
@@ -87,5 +87,5 @@ final workingCenterPendingProvider = Provider<bool>((ref) {
 final needsWorkingCenterProvider = Provider<bool>((ref) {
   if (!ref.watch(isNationalAdminProvider)) return false;
   if (ref.watch(workingCenterPendingProvider)) return false;
-  return ref.watch(workingCenterProvider).valueOrNull == null;
+  return ref.watch(workingCenterProvider).value == null;
 });

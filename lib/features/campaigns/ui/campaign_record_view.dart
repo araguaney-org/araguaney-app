@@ -33,7 +33,7 @@ class CampaignRecordView extends ConsumerWidget {
         title: Text(context.l10n.campaignRecordTitle),
         actions: [
           if (ref.watch(canManageCampaignsProvider))
-            if (record.valueOrNull case CampaignRead(:final value))
+            if (record.value case CampaignRead(:final value))
               IconButton(
                 tooltip: context.l10n.campaignEditTitle,
                 icon: const Icon(Icons.edit_outlined),

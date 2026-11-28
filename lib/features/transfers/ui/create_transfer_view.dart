@@ -144,7 +144,7 @@ class _CreateTransferViewState extends ConsumerState<CreateTransferView> {
   @override
   Widget build(BuildContext context) {
     final origin = ref.watch(actingCenterIdProvider);
-    final centers = switch (ref.watch(centersProvider).valueOrNull) {
+    final centers = switch (ref.watch(centersProvider).value) {
       CentersRead(:final value) =>
         value
             .where((center) => center.isActive && center.id != origin)

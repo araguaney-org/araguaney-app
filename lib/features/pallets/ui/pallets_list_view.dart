@@ -129,7 +129,7 @@ class _Header extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pallets = ref.watch(palletsProvider).valueOrNull ?? const [];
+    final pallets = ref.watch(palletsProvider).value ?? const [];
     final open = pallets.where((p) => p.status == 'OPEN').length;
     final closed = pallets.where((p) => p.status == 'CLOSED').length;
 

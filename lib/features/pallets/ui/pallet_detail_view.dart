@@ -123,12 +123,12 @@ class PalletDetailView extends ConsumerWidget {
     final offline =
         ref.watch(connectivityControllerProvider) == ConnectivityStatus.offline;
 
-    final open = pallet.valueOrNull?.closedAt == null;
+    final open = pallet.value?.closedAt == null;
     final actionable = canOperate && open && !offline;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(pallet.valueOrNull?.code ?? context.l10n.palletTitle),
+        title: Text(pallet.value?.code ?? context.l10n.palletTitle),
       ),
       body: switch (pallet) {
         AsyncData(:final value) => _Fields(

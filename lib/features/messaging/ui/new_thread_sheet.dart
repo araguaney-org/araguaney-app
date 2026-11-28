@@ -69,7 +69,7 @@ class _NewThreadSheetState extends ConsumerState<NewThreadSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final campaigns = ref.watch(myCampaignsProvider).valueOrNull ?? [];
+    final campaigns = ref.watch(myCampaignsProvider).value ?? [];
 
     return Padding(
       padding: EdgeInsets.only(

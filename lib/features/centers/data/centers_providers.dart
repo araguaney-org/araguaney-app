@@ -26,7 +26,7 @@ final centersProvider = FutureProvider<CentersOutcome<List<CenterOut>>>(
 /// 3 asks to fix properly, by adding the names to the transfer's contract; this
 /// only stops staying quiet for whoever can look them up.
 final centerNamesProvider = Provider<Map<String, String>>((ref) {
-  final centers = ref.watch(centersProvider).valueOrNull;
+  final centers = ref.watch(centersProvider).value;
   return switch (centers) {
     CentersRead(:final value) => {
       for (final center in value) center.id: center.name,

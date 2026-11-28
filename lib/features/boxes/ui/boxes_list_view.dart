@@ -55,8 +55,8 @@ class _BoxesListViewState extends ConsumerState<BoxesListView> {
   @override
   Widget build(BuildContext context) {
     final boxes = ref.watch(boxesProvider);
-    final marker = ref.watch(boxesSyncMarkerProvider).valueOrNull;
-    final all = boxes.valueOrNull ?? const <BoxWithProduct>[];
+    final marker = ref.watch(boxesSyncMarkerProvider).value;
+    final all = boxes.value ?? const <BoxWithProduct>[];
     final shown = _status == null
         ? all
         : all.where((item) => item.box.status == _status).toList();

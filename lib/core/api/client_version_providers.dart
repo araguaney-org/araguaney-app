@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
 import '../auth/auth_providers.dart';
 import 'client_version_gate.dart';
@@ -70,7 +71,7 @@ final updatePromptDismissedProvider = StateProvider<bool>((ref) => false);
 /// It starts as «yes, stay quiet» while it resolves: a notice that flashes on
 /// opening and vanishes is worse than one that never shows.
 final updateSnoozedProvider = FutureProvider<bool>((ref) async {
-  final latest = ref.watch(clientVersionStatusProvider).valueOrNull?.latest;
+  final latest = ref.watch(clientVersionStatusProvider).value?.latest;
   if (latest == null) return true;
   return ref
       .watch(updatePromptMemoryProvider)

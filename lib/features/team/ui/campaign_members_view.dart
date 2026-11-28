@@ -40,7 +40,7 @@ class _CampaignMembersViewState extends ConsumerState<CampaignMembersView> {
 
   Future<void> _add(String campaignId) async {
     final members =
-        ref.read(campaignMembersProvider(campaignId)).valueOrNull ??
+        ref.read(campaignMembersProvider(campaignId)).value ??
         const <CampaignMemberOut>[];
     // Asked for here and not in `build`: the directory is only needed when
     // somebody is about to add, and fetching it beforehand is a request that is
@@ -122,7 +122,7 @@ class _CampaignMembersViewState extends ConsumerState<CampaignMembersView> {
 
   @override
   Widget build(BuildContext context) {
-    final campaigns = ref.watch(myCampaignsProvider).valueOrNull ?? const [];
+    final campaigns = ref.watch(myCampaignsProvider).value ?? const [];
     final canManage = ref.watch(isCenterCoordinatorProvider);
     final campaign = _selected(campaigns);
 

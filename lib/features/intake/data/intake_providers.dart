@@ -115,7 +115,7 @@ final intakeDetailProvider = FutureProvider.autoDispose
 /// next capture is another capture. While the screen lives, that key changes
 /// for nothing — not on an edit, not on a failure, not on a retry — which is
 /// the offline queue's first invariant.
-class IntakeDraftController extends AutoDisposeNotifier<IntakeDraft> {
+class IntakeDraftController extends Notifier<IntakeDraft> {
   /// The working centre is read **once, here**, with the same `read` and for
   /// the same reason as the idempotency key: both identify what this capture
   /// is, and neither may change while it is being written or waiting to be
@@ -187,6 +187,6 @@ class IntakeDraftController extends AutoDisposeNotifier<IntakeDraft> {
 }
 
 final intakeDraftControllerProvider =
-    AutoDisposeNotifierProvider<IntakeDraftController, IntakeDraft>(
+    NotifierProvider.autoDispose<IntakeDraftController, IntakeDraft>(
       IntakeDraftController.new,
     );

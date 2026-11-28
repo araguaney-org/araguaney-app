@@ -74,7 +74,7 @@ class MoreMenuSheet extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final coordinates = ref.watch(isCenterCoordinatorProvider);
-    final pending = ref.watch(pendingCaptureCountProvider).valueOrNull ?? 0;
+    final pending = ref.watch(pendingCaptureCountProvider).value ?? 0;
     final reviewsApplications = ref.watch(canReviewApplicationsProvider);
     final listsCenters = ref.watch(canListCentersProvider);
 
@@ -85,7 +85,7 @@ class MoreMenuSheet extends ConsumerWidget {
         // The working centre goes before any group and with no header: it is
         // not a destination, it is where whoever is looking at the menu is
         // writing.
-        if (ref.watch(workingCenterProvider).valueOrNull case final center?)
+        if (ref.watch(workingCenterProvider).value case final center?)
           if (ref.watch(writeCenterIdProvider) != null)
             ListTile(
               leading: const Icon(Icons.apartment_outlined),

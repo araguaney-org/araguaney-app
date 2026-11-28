@@ -77,7 +77,7 @@ class _ThreadViewState extends ConsumerState<ThreadView> {
     final thread = ref.watch(threadProvider(widget.threadId));
 
     return Scaffold(
-      appBar: AppBar(title: Text(thread.valueOrNull?.title ?? 'Hilo')),
+      appBar: AppBar(title: Text(thread.value?.title ?? 'Hilo')),
       body: Column(
         children: [
           Expanded(

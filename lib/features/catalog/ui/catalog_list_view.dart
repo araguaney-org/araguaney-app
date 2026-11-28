@@ -46,7 +46,7 @@ class _CatalogListViewState extends ConsumerState<CatalogListView> {
   @override
   Widget build(BuildContext context) {
     final query = (category: null, search: _query.isEmpty ? null : _query);
-    final cached = ref.watch(catalogSearchProvider(query)).valueOrNull ?? [];
+    final cached = ref.watch(catalogSearchProvider(query)).value ?? [];
 
     return Scaffold(
       appBar: AppBar(title: Text(context.l10n.catalogTitle)),

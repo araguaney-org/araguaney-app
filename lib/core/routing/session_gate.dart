@@ -30,10 +30,10 @@ class SessionGate extends ConsumerWidget {
     // the check is in flight, or if it failed, this is not `updateRequired` and
     // nothing looks different. Nobody is locked out by a request that never
     // arrived.
-    // `valueOrNull` and not `value`: on an `AsyncError` the second one
-    // **rethrows**, which would turn a failed check into an error screen —
-    // exactly what this gate promises not to do.
-    final version = ref.watch(clientVersionStatusProvider).valueOrNull;
+    // `value` returns null on an `AsyncError` since Riverpod 3 (it used to
+    // rethrow, which is why this read `valueOrNull`): a failed check must not
+    // become an error screen, exactly what this gate promises not to do.
+    final version = ref.watch(clientVersionStatusProvider).value;
 
     // The wall goes first and takes nothing ahead of it: below the minimum,
     // the contract no longer guarantees this build is understood.
@@ -47,7 +47,7 @@ class SessionGate extends ConsumerWidget {
     // halfway through a shift.
     if (version?.status == ClientVersionStatus.updateAvailable &&
         !ref.watch(updatePromptDismissedProvider) &&
-        !(ref.watch(updateSnoozedProvider).valueOrNull ?? true)) {
+        !(ref.watch(updateSnoozedProvider).value ?? true)) {
       return UpdateAvailableView(latest: version?.latest);
     }
 

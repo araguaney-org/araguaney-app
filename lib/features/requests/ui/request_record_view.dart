@@ -203,7 +203,7 @@ class _Matches extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final matches = ref.watch(requestMatchesProvider(requestId)).valueOrNull;
+    final matches = ref.watch(requestMatchesProvider(requestId)).value;
     if (matches == null || matches.isEmpty) return const SizedBox.shrink();
 
     final text = Theme.of(context).textTheme;
