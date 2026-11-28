@@ -15,6 +15,7 @@ class Token {
     this.tokenType = 'bearer',
     this.centerId,
     this.centerRole,
+    this.currentTermsVersion,
     this.refreshToken,
     this.role,
   });
@@ -27,6 +28,8 @@ class Token {
   final String? centerId;
   @JsonKey(name: 'center_role')
   final String? centerRole;
+  @JsonKey(name: 'current_terms_version')
+  final String? currentTermsVersion;
   @JsonKey(name: 'must_accept_terms')
   final bool mustAcceptTerms;
   @JsonKey(name: 'must_change_password')

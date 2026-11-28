@@ -13,6 +13,7 @@ Token _$TokenFromJson(Map<String, dynamic> json) => Token(
   tokenType: json['token_type'] as String? ?? 'bearer',
   centerId: json['center_id'] as String?,
   centerRole: json['center_role'] as String?,
+  currentTermsVersion: json['current_terms_version'] as String?,
   refreshToken: json['refresh_token'] as String?,
   role: json['role'] as String?,
 );
@@ -21,6 +22,7 @@ Map<String, dynamic> _$TokenToJson(Token instance) => <String, dynamic>{
   'access_token': instance.accessToken,
   'center_id': instance.centerId,
   'center_role': instance.centerRole,
+  'current_terms_version': instance.currentTermsVersion,
   'must_accept_terms': instance.mustAcceptTerms,
   'must_change_password': instance.mustChangePassword,
   'refresh_token': instance.refreshToken,

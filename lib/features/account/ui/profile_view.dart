@@ -12,6 +12,7 @@ import '../../../core/ui/record_field.dart';
 import '../../session/ui/change_password_view.dart';
 import '../data/account_providers.dart';
 import '../data/account_repository.dart';
+import 'terms_sheet.dart';
 import 'totp_setup_view.dart';
 
 /// Who you are and how your account is protected.
@@ -90,7 +91,8 @@ class _Loaded extends ConsumerWidget {
         ),
       ),
       _TotpTile(enabled: account.totpEnabled),
-      if (account.mustAcceptTerms) const _TermsTile(),
+      if (account.mustAcceptTerms)
+        _TermsTile(version: account.currentTermsVersion),
       const Divider(height: 32),
       const _LanguageTile(),
     ],
@@ -289,25 +291,59 @@ class _TotpTile extends ConsumerWidget {
 
 /// The server asks for the terms to be accepted and **does not block** over it,
 /// so neither does this: it is offered, not interposed.
-class _TermsTile extends ConsumerWidget {
-  const _TermsTile();
+///
+/// The version sent is the one the server publishes, never one written here:
+/// it changes with every legal update, and a binary carrying its own would be
+/// refused from that day on.
+class _TermsTile extends ConsumerStatefulWidget {
+  const _TermsTile({required this.version});
+
+  final String version;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ListTile(
+  ConsumerState<_TermsTile> createState() => _TermsTileState();
+}
+
+class _TermsTileState extends ConsumerState<_TermsTile> {
+  /// Set from the moment the sheet opens until the server answers, so a second
+  /// tap neither stacks another sheet nor records the acceptance twice.
+  bool _busy = false;
+
+  Future<void> _offer() async {
+    setState(() => _busy = true);
+    try {
+      if (!await TermsSheet.show(context, version: widget.version)) return;
+      if (!mounted) return;
+      final outcome = await ref
+          .read(accountRepositoryProvider)
+          .acceptTerms(widget.version);
+      if (!mounted) return;
+      switch (outcome) {
+        case AccountDone():
+          _say(context, context.l10n.termsAccepted);
+          ref.invalidate(myAccountProvider);
+        // A version mismatch means the documents changed after this screen
+        // read the account: reading it again brings the version that now has
+        // to be read. Any other refusal — no signal, a server failure — keeps
+        // the profile on screen, since a re-read would only fail the same way.
+        case AccountRefused(:final failure):
+          _say(context, failure.operatorMessage(context.l10n));
+          if (failure.code == 'TERMS_VERSION_MISMATCH') {
+            ref.invalidate(myAccountProvider);
+          }
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ListTile(
     leading: const Icon(Icons.assignment_outlined),
     title: Text(context.l10n.pendingTermsTitle),
     trailing: const Icon(Icons.chevron_right),
-    onTap: () async {
-      final outcome = await ref
-          .read(accountRepositoryProvider)
-          .acceptTerms('current');
-      if (!context.mounted) return;
-      if (outcome case AccountRefused(:final failure)) {
-        _say(context, failure.operatorMessage(context.l10n));
-        return;
-      }
-      ref.invalidate(myAccountProvider);
-    },
+    enabled: !_busy,
+    onTap: _offer,
   );
 }
 

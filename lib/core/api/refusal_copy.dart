@@ -34,5 +34,8 @@ String? refusalCopyFor(AppLocalizations l10n, String code) => switch (code) {
   // forgot to name the working centre. It says what to do rather than what
   // happened: the server's own words are about a field nobody filled in.
   'CENTER_REQUIRED' => l10n.refusalCenterRequired,
+  // The server's own words tell a browser to reload the page, which means
+  // nothing on a phone.
+  'TERMS_VERSION_MISMATCH' => l10n.refusalTermsVersionMismatch,
   _ => null,
 };

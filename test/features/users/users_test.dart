@@ -40,6 +40,7 @@ void main() {
     'is_active': isActive,
     'totp_enabled': totpEnabled,
     'must_accept_terms': false,
+    'current_terms_version': '1.3',
   };
 
   group('asking the server', () {

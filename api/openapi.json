@@ -156,6 +156,10 @@
             "title": "Accepted Terms Version",
             "type": "string"
           },
+          "current_terms_version": {
+            "title": "Current Terms Version",
+            "type": "string"
+          },
           "must_accept_terms": {
             "title": "Must Accept Terms",
             "type": "boolean"
@@ -163,7 +167,8 @@
         },
         "required": [
           "accepted_terms_version",
-          "must_accept_terms"
+          "must_accept_terms",
+          "current_terms_version"
         ],
         "title": "AcceptTermsOut",
         "type": "object"
@@ -6812,6 +6817,17 @@
             ],
             "title": "Center Role"
           },
+          "current_terms_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Terms Version"
+          },
           "must_accept_terms": {
             "default": false,
             "title": "Must Accept Terms",
@@ -7417,6 +7433,10 @@
             ],
             "title": "Country Code"
           },
+          "current_terms_version": {
+            "title": "Current Terms Version",
+            "type": "string"
+          },
           "email": {
             "title": "Email",
             "type": "string"
@@ -7470,7 +7490,8 @@
           "country_code",
           "is_active",
           "totp_enabled",
-          "must_accept_terms"
+          "must_accept_terms",
+          "current_terms_version"
         ],
         "title": "UserOut",
         "type": "object"

@@ -129,6 +129,7 @@ void main() async {
                 'role': 'user',
                 'is_active': true,
                 'must_accept_terms': false,
+                'current_terms_version': '1.3',
                 'totp_enabled': true,
                 'avatar_url': null,
                 'center_id': 'c-1',

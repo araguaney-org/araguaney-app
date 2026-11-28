@@ -104,6 +104,18 @@ cannot be changed offline in any case.
 | 5 | Profile screen | Identity, role in Spanish, the three security actions and pending terms, reached from the menu. | 🟠 Medium | ✅ Done |
 | 6 | Verify on a real phone | The second factor needs a real authenticator app and a real login round trip. | 🟠 Medium | ⬜ Pending |
 
+**Task 5 shipped with accepting the terms broken, fixed on 2026-11-28.** The
+tile sent the literal `"current"` as the version, and the backend accepts only
+the exact current one, answering anything else with 409
+`TERMS_VERSION_MISMATCH`; nobody could accept the terms from the application.
+It went unnoticed because the server does not block over pending terms, until
+terms 1.3 asked every account to accept them again. The backend now publishes
+`current_terms_version` in `UserOut`, `Token` and `AcceptTermsOut`, and the
+tile sends that value, never one written in the application. It also opens a
+sheet with the terms and the privacy notice before accepting, as the panel's
+`/accept-terms` page does, and explains a version mismatch before reading the
+account again.
+
 ## Recorded for the other repository
 
 Finishing a password reset inside the application needs Android App Links, which
