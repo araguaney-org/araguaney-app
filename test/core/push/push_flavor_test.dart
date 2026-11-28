@@ -15,10 +15,11 @@ void main() {
     if (AppConfig.pushEnabled) {
       expect(service, isNot(isA<NoopPushService>()));
     } else {
-      // Built with `APP_FLAVOR=foss`. This branch does carry Firebase inside,
-      // and that is why what is checked here is that it is not used. That it is
-      // not even present can only be proved by the `foss` branch, which drops
-      // the dependency — see `docs/release/foss.md`.
+      // Built with `APP_FLAVOR=foss`. `main` does carry Firebase inside, and
+      // that is why what is checked here is that it is not used. That it is not
+      // even present is proved by the `foss` workflow, which builds the variant
+      // with `tool/foss/apply.sh` and inspects the APK — see
+      // `docs/release/foss.md`.
       expect(service, isA<NoopPushService>());
     }
   });

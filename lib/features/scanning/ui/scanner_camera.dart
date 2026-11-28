@@ -24,19 +24,6 @@ class ScannerCamera extends StatelessWidget {
   /// What is painted over the image: a hint, a log of reads.
   final Widget? overlay;
 
-  /// Each screen declares what it expects to read, and the decoder tries
-  /// nothing else. It is not a check made afterwards: a format that is not on
-  /// the list does not produce a wrong read, it produces none.
-  ///
-  /// That is why the box and pallet scanner stays on QR. A cardboard box also
-  /// carries the manufacturer's barcode, and accepting it would mean pointing
-  /// at our label could return the laboratory's — a false hit, which is worse
-  /// than a clear failure.
-  ///
-  static ScannerController buildController({
-    Set<ScanFormat> formats = const {ScanFormat.qrCode},
-  }) => ScannerController(formats: formats);
-
   /// What is read on a product's package.
   ///
   /// The four linear ones cover the world's two systems: EAN-13 and EAN-8

@@ -4,22 +4,20 @@ import '../api/api_providers.dart';
 import '../auth/auth_providers.dart';
 import '../config/app_config.dart';
 import 'device_registrar.dart';
-import 'fcm_push_service.dart';
+import 'push_engine.dart';
 import 'push_prompt_memory.dart';
 import 'push_service.dart';
 import 'push_session_binder.dart';
 
 /// The active notice service.
 ///
-/// This line and the file `fcm_push_service.dart` are everything the `foss`
-/// variant removes for notifications: `tool/foss/apply.sh` makes it return
-/// [NoopPushService] unconditionally, and fails if this code stops matching
-/// what it looks for. The [AppConfig.pushEnabled] check stays anyway, because
-/// a binary built with `APP_FLAVOR=foss` from `main` must not initialise
-/// Firebase either.
+/// [createPushService] is the only thing the `foss` variant swaps here: its
+/// `push_engine.dart` returns [NoopPushService]. The [AppConfig.pushEnabled]
+/// check stays anyway, because a binary built with `APP_FLAVOR=foss` from
+/// `main` must not initialise Firebase either.
 final pushServiceProvider = Provider<PushService>((ref) {
   if (!AppConfig.pushEnabled) return const NoopPushService();
-  return FcmPushService();
+  return createPushService();
 });
 
 /// What has already been decided about receiving notices. It is invalidated

@@ -34,18 +34,24 @@ flutter build apk --release --dart-define=APP_FLAVOR=foss \
 tool/foss/check_apk.sh build/app/outputs/flutter-apk/app-release.apk
 ```
 
-The script makes two changes, and fails if either finds nothing to change:
+The script swaps whole files rather than editing code, so it does not depend
+on how the rest of the application is written. It makes two changes, and fails
+if either finds nothing to change:
 
 1. **Notifications.** It removes `firebase_core` and `firebase_messaging`,
    deletes `lib/core/push/fcm_push_service.dart` (the only file that imports
-   Firebase) and makes `push_providers.dart` return `NoopPushService`. Gradle
-   needs no edit: the Google Services plugin is applied only when
+   Firebase) and copies `tool/foss/push_engine.dart` over
+   `lib/core/push/push_engine.dart`, so the application gets `NoopPushService`.
+   Gradle needs no edit: the Google Services plugin is applied only when
    `android/app/google-services.json` exists.
 2. **Scanning.** It replaces `mobile_scanner` with `flutter_zxing`, which
    decodes with zxing-cpp, and copies `tool/foss/scanner_engine.dart` over
-   `lib/features/scanning/ui/scanner_engine.dart`. That file is the only one
+   `lib/features/scanning/ui/scanner_engine.dart` and its test over
+   `test/features/scanning/scanner_engine_test.dart`. That file is the only one
    that knows which library decodes: the screens read `CameraRead` values and
-   never see the library's types, so nothing else changes.
+   never see the library's types, so nothing else changes. The zxing engine
+   counts every QR variant as QR, and reports a code again only after a
+   different one was read, as `noDuplicates` does with ML Kit.
 
 There is no `foss` branch to rebase. An earlier version of this document
 described one; it never existed. A script applied to `main` cannot drift from
@@ -53,13 +59,29 @@ it the way a branch can.
 
 ## How it is checked
 
-The `foss` workflow (`.github/workflows/foss.yml`) applies the script, checks
-that no Firebase, `mobile_scanner` or ML Kit package is in the dependency tree,
-analyses the result, builds a release APK and runs `tool/foss/check_apk.sh` on
-it. That script fails if any dex file references `com.google.firebase`,
-`com.google.mlkit` or `com.google.android.gms`. The workflow builds an APK, so
-it runs only when a pull request touches something the variant depends on —
-`pubspec.yaml`, `android/`, push, scanning or `tool/foss/` — or by hand.
+Two checks, one cheap and one thorough:
+
+- **On every pull request**, `test/core/foss_boundary_test.dart` fails if any
+  file in `lib/` other than the two engine files imports `mobile_scanner` or
+  Firebase. Swapping those files only removes Google's code if nothing else
+  imports it, and this catches a stray import next to the change that made it.
+- **The `foss` workflow** (`.github/workflows/foss.yml`) applies the script,
+  checks that no Firebase, `mobile_scanner` or ML Kit package is in the Dart
+  dependency tree, analyses the result, runs the zxing engine's test, builds a
+  release APK and checks it two ways. `tool/foss/check_apk.sh` fails if any dex
+  file references Firebase, ML Kit, Play services, Play Core, Google's data
+  transport or on-device ML. And because R8 can rename a class nothing keeps,
+  the workflow also reads Gradle's resolved release dependencies, where every
+  artifact appears under its name.
+
+  **One known reference stays.** Flutter's engine names eleven Play Core
+  classes (`com.google.android.play.core.splitinstall` and friends) in its
+  deferred-components manager, in every Flutter app. They are references to a
+  library that is not packaged — no Play artifact resolves — so the APK check
+  lets that family through and the Gradle check stands behind it. A scanner
+  that flags names rather than code, such as F-Droid's, may still report them. It builds an APK, so it runs only when a
+  pull request touches what the variant swaps or depends on — `pubspec.yaml`,
+  `android/`, push, scanning or `tool/foss/` — or by hand.
 
 **Keeping the two engines in step.** `tool/foss/scanner_engine.dart` is
 excluded from analysis on `main`, where its package is not a dependency. A

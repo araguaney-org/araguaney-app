@@ -13,6 +13,7 @@ import '../domain/scan_throttle.dart';
 import '../domain/scanned_code.dart';
 import 'scan_result_sheet.dart';
 import 'scanner_camera.dart';
+import 'scanner_engine.dart';
 import 'scanner_viewfinder.dart';
 
 /// The camera, full screen.
@@ -32,7 +33,7 @@ class ScannerView extends ConsumerStatefulWidget {
 }
 
 class _ScannerViewState extends ConsumerState<ScannerView> {
-  final _controller = ScannerCamera.buildController();
+  final _controller = ScannerController();
   final _throttle = ScanThrottle();
 
   /// While one read is being resolved, the rest are ignored: the camera goes on
@@ -49,6 +50,9 @@ class _ScannerViewState extends ConsumerState<ScannerView> {
 
   Future<void> _onDetect(List<CameraRead> codes) async {
     if (_resolving) return;
+    // A camera under another screen can go on decoding: a label read while
+    // somebody looks at a box's record must not open anything over it.
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
 
     final payload = codes.firstOrNull?.value;
     if (payload == null || !_throttle.accepts(payload)) return;

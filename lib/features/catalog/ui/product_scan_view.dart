@@ -9,6 +9,7 @@ import '../../scanning/domain/camera_read.dart';
 import '../../scanning/domain/scan_throttle.dart';
 import '../../scanning/domain/scanned_code.dart';
 import '../../scanning/ui/scanner_camera.dart';
+import '../../scanning/ui/scanner_engine.dart';
 import '../../scanning/ui/scanner_viewfinder.dart';
 import '../data/barcode_lookup.dart';
 import '../data/catalog_providers.dart';
@@ -36,9 +37,7 @@ class ProductScanView extends ConsumerStatefulWidget {
 }
 
 class _ProductScanViewState extends ConsumerState<ProductScanView> {
-  final _controller = ScannerCamera.buildController(
-    formats: ScannerCamera.productFormats,
-  );
+  final _controller = ScannerController(formats: ScannerCamera.productFormats);
   final _throttle = ScanThrottle();
 
   bool _resolving = false;
@@ -51,6 +50,9 @@ class _ProductScanViewState extends ConsumerState<ProductScanView> {
 
   Future<void> _onDetect(List<CameraRead> codes) async {
     if (_resolving) return;
+    // A camera under another screen can go on decoding: a label read while
+    // somebody looks at a box's record must not open anything over it.
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
 
     final barcode = codes.firstOrNull;
     if (barcode == null || !_throttle.accepts(barcode.value)) return;

@@ -2,7 +2,9 @@ name: foss
 
 # Proves the `foss` variant builds and carries no Google code: Firebase, ML Kit
 # or Play services. It builds a release APK, so it only runs when something
-# that variant depends on changes, or by hand. See docs/release/foss.md.
+# that variant swaps or depends on changes, or by hand. A Google import added
+# anywhere else in lib/ is caught on every pull request by
+# test/core/foss_boundary_test.dart instead. See docs/release/foss.md.
 on:
   pull_request:
     paths:
@@ -60,6 +62,9 @@ jobs:
       - name: Analyze
         run: flutter analyze
 
+      - name: The zxing engine's format mapping
+        run: flutter test test/features/scanning/scanner_engine_test.dart
+
       # The suite stays on main's own CI; here the question is only whether
       # this variant compiles and what ends up inside it.
       - name: Build a release APK
@@ -71,3 +76,15 @@ jobs:
 
       - name: No Google classes in the APK
         run: tool/foss/check_apk.sh build/app/outputs/flutter-apk/app-release.apk
+
+      # R8 can rename a class nothing keeps, so a name check on the dex is not
+      # enough alone. Gradle's resolved dependencies name every artifact that
+      # went into the build, renamed or not.
+      - name: No Google artifact in the Android dependencies
+        working-directory: android
+        run: |
+          ./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath > "$RUNNER_TEMP/deps.txt"
+          if grep -E 'com\.google\.(firebase|mlkit|android\.gms|android\.play|android\.datatransport|android\.odml)' "$RUNNER_TEMP/deps.txt"; then
+            echo "::error::The foss build resolves a proprietary Google artifact."
+            exit 1
+          fi

@@ -10,10 +10,20 @@ import '../domain/camera_read.dart';
 
 /// The camera behind a scanning screen: which formats it decodes, and its
 /// torch.
+///
+/// Each screen declares what it expects to read, and the decoder tries nothing
+/// else. It is not a check made afterwards: a format that is not on the list
+/// does not produce a wrong read, it produces none. That is why the box and
+/// pallet scanner stays on QR. A cardboard box also carries the manufacturer's
+/// barcode, and accepting it would mean pointing at our label could return the
+/// laboratory's — a false hit, which is worse than a clear failure.
+///
+/// A code is reported once while the phone stays over it, and again only after
+/// a different code was read.
 class ScannerController {
   ScannerController({Set<ScanFormat> formats = const {ScanFormat.qrCode}})
     : _inner = MobileScannerController(
-        formats: [for (final format in formats) ?_toLibrary(format)],
+        formats: [for (final format in formats) ?engineFormatOf(format)],
         // The same code is not repeated while the phone stays over it.
         detectionSpeed: DetectionSpeed.noDuplicates,
       );
@@ -47,7 +57,7 @@ class ScannerPreview extends StatelessWidget {
     onDetect: (capture) => onDetect([
       for (final barcode in capture.barcodes)
         if (barcode.rawValue case final value?)
-          CameraRead(value, _fromLibrary(barcode.format)),
+          CameraRead(value, scanFormatOf(barcode.format)),
     ]),
     errorBuilder: (context, error) =>
         errorBuilder(context, switch (error.errorCode) {
@@ -59,7 +69,9 @@ class ScannerPreview extends StatelessWidget {
   );
 }
 
-BarcodeFormat? _toLibrary(ScanFormat format) => switch (format) {
+/// The engine's format for one of ours; null for [ScanFormat.other].
+@visibleForTesting
+BarcodeFormat? engineFormatOf(ScanFormat format) => switch (format) {
   ScanFormat.qrCode => BarcodeFormat.qrCode,
   ScanFormat.ean13 => BarcodeFormat.ean13,
   ScanFormat.ean8 => BarcodeFormat.ean8,
@@ -68,7 +80,9 @@ BarcodeFormat? _toLibrary(ScanFormat format) => switch (format) {
   ScanFormat.other => null,
 };
 
-ScanFormat _fromLibrary(BarcodeFormat format) => switch (format) {
+/// Our format for one the engine reported.
+@visibleForTesting
+ScanFormat scanFormatOf(BarcodeFormat format) => switch (format) {
   BarcodeFormat.qrCode => ScanFormat.qrCode,
   BarcodeFormat.ean13 => ScanFormat.ean13,
   BarcodeFormat.ean8 => ScanFormat.ean8,
