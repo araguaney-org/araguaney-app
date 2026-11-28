@@ -11,6 +11,7 @@ part 'accept_terms_out.g.dart';
 class AcceptTermsOut {
   const AcceptTermsOut({
     required this.acceptedTermsVersion,
+    required this.currentTermsVersion,
     required this.mustAcceptTerms,
   });
 
@@ -19,6 +20,8 @@ class AcceptTermsOut {
 
   @JsonKey(name: 'accepted_terms_version')
   final String acceptedTermsVersion;
+  @JsonKey(name: 'current_terms_version')
+  final String currentTermsVersion;
   @JsonKey(name: 'must_accept_terms')
   final bool mustAcceptTerms;
 

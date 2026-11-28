@@ -13,6 +13,7 @@ class UserOut {
     required this.centerId,
     required this.centerRole,
     required this.countryCode,
+    required this.currentTermsVersion,
     required this.email,
     required this.fullName,
     required this.id,
@@ -34,6 +35,8 @@ class UserOut {
   final String? centerRole;
   @JsonKey(name: 'country_code')
   final String? countryCode;
+  @JsonKey(name: 'current_terms_version')
+  final String currentTermsVersion;
   final String email;
   @JsonKey(name: 'full_name')
   final String? fullName;
