@@ -16,6 +16,9 @@ analyzer:
     - "**/*.g.dart"
     - "**/*.drift.dart"
     - "lib/core/i18n/generated/**"
+    # The foss variant's scanner engine imports flutter_zxing, which only
+    # tool/foss/apply.sh adds; the foss workflow analyses it after applying.
+    - "tool/foss/**"
 
 linter:
   rules:

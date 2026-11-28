@@ -1,0 +1,73 @@
+name: foss
+
+# Proves the `foss` variant builds and carries no Google code: Firebase, ML Kit
+# or Play services. It builds a release APK, so it only runs when something
+# that variant depends on changes, or by hand. See docs/release/foss.md.
+on:
+  pull_request:
+    paths:
+      - pubspec.yaml
+      - pubspec.lock
+      - android/**
+      - lib/core/push/**
+      - lib/features/scanning/**
+      - tool/foss/**
+      - .github/workflows/foss.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  foss:
+    name: foss variant builds without Google code
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          # The same version as CI and the release build.
+          flutter-version: 3.44.9
+          channel: stable
+          cache: true
+
+      - name: Apply the foss variant
+        run: tool/foss/apply.sh
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: No Google package in the dependency tree
+        run: |
+          if flutter pub deps --style=compact | grep -iE 'firebase|mobile_scanner|mlkit'; then
+            echo "::error::The foss dependency tree still has a Google package."
+            exit 1
+          fi
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Analyze
+        run: flutter analyze
+
+      # The suite stays on main's own CI; here the question is only whether
+      # this variant compiles and what ends up inside it.
+      - name: Build a release APK
+        run: >-
+          flutter build apk --release
+          --dart-define=APP_FLAVOR=foss
+          --dart-define=API_BASE_URL=https://api.example.invalid
+          --dart-define=WEB_BASE_URL=https://www.example.invalid
+
+      - name: No Google classes in the APK
+        run: tool/foss/check_apk.sh build/app/outputs/flutter-apk/app-release.apk

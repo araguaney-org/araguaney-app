@@ -12,9 +12,11 @@ import 'push_session_binder.dart';
 /// The active notice service.
 ///
 /// This line and the file `fcm_push_service.dart` are everything the `foss`
-/// flavour has to remove: its branch always returns [NoopPushService]. The
-/// [AppConfig.pushEnabled] check stays anyway, because a binary built with
-/// `APP_FLAVOR=foss` from this branch must not initialise Firebase either.
+/// variant removes for notifications: `tool/foss/apply.sh` makes it return
+/// [NoopPushService] unconditionally, and fails if this code stops matching
+/// what it looks for. The [AppConfig.pushEnabled] check stays anyway, because
+/// a binary built with `APP_FLAVOR=foss` from `main` must not initialise
+/// Firebase either.
 final pushServiceProvider = Provider<PushService>((ref) {
   if (!AppConfig.pushEnabled) return const NoopPushService();
   return FcmPushService();
