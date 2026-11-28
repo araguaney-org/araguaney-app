@@ -42,8 +42,8 @@ divides by.
 
 ```mermaid
 pie title Tasks completed (258 tasks, backlog aside)
-    "Done" : 216
-    "Pending" : 38
+    "Done" : 220
+    "Pending" : 34
     "Partial" : 3
     "Blocked or external" : 1
 ```
@@ -79,13 +79,13 @@ pie title Tasks completed (258 tasks, backlog aside)
 | 26 | [The shipment, from dispatch to delivery](phase-26-shipment-to-delivery.md) | 5 | 1 | 🟨 83% |
 | 27 | [Creating a transfer](phase-27-create-a-transfer.md) | 4 | 1 | 🟨 80% |
 | 28 | [The requests board](phase-28-the-requests-board.md) | 4 | 1 | 🟨 80% |
-| 29 | [The minimum version gate](phase-29-the-version-gate.md) | 7 | 2 | 🟨 78% |
+| 29 | [The minimum version gate](phase-29-the-version-gate.md) | 8 | 1 | 🟨 89% |
 | 30 | [Writing as a national administrator](phase-30-writing-as-national-admin.md) | 8 | 1 | 🟨 89% |
 | 31 | [Speaking more than one language](phase-31-internationalisation.md) | 9 | 1 | 🟨 90% |
 | 32 | [The commentary in English](phase-32-comments-in-english.md) | 6 | 0 | ✅ 100% |
-| 33 | [Moving the client to araguaney.org](phase-33-domain-migration.md) | 3 | 4 | 🟨 43% |
-| 34 | [Catching up with the contract](phase-34-contract-catch-up.md) | 7 | 1 | 🟨 88% |
-| **Total** (Phase 10 aside) | | **216** | **42** | **🟨 83%** |
+| 33 | [Moving the client to araguaney.org](phase-33-domain-migration.md) | 5 | 2 | 🟨 71% |
+| 34 | [Catching up with the contract](phase-34-contract-catch-up.md) | 8 | 0 | ✅ 100% |
+| **Total** (Phase 10 aside) | | **220** | **38** | **🟨 85%** |
 
 ## What is missing, and how that is kept honest
 
