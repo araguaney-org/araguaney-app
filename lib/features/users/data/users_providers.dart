@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/api/api_providers.dart';
 import '../../../core/api/generated/models/user_out.dart';
 import '../../../core/auth/auth_providers.dart';
-import '../../../core/auth/session.dart';
 import 'users_repository.dart';
 
 final usersRepositoryProvider = Provider<UsersRepository>(
@@ -16,9 +15,7 @@ final usersRepositoryProvider = Provider<UsersRepository>(
 /// platform **or** the national operation. A centre invites its own people
 /// through another route, and that has worked since phase 14.
 final canManageUsersProvider = Provider<bool>((ref) {
-  if (ref.watch(isNationalAdminProvider)) return true;
-  final state = ref.watch(sessionControllerProvider);
-  return state is SessionActive && state.session.role == 'superadmin';
+  return ref.watch(isNationalAdminProvider) || ref.watch(isSuperadminProvider);
 });
 
 /// What is asked of the server: what it knows how to filter by.

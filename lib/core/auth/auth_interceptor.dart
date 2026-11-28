@@ -1,5 +1,7 @@
 import 'package:dio/dio.dart';
 
+import '../api/api_error_mapper.dart';
+
 /// Puts the access token on every request and renews the session when the
 /// server answers 401.
 ///
@@ -81,8 +83,13 @@ class AuthInterceptor extends Interceptor {
     final String accessToken;
     try {
       accessToken = await (_inFlightRefresh ??= _refreshOnce());
-    } on Object {
-      await onSessionExpired();
+    } on Object catch (error) {
+      // Only a refusal ends the session. A renewal that never reached the API
+      // — no signal, a server down, Cloudflare answering instead — says
+      // nothing about the credential, and clearing it would sign somebody out
+      // mid-shift over the road. The request fails as it came and the next
+      // one tries the renewal again.
+      if (!ApiErrorMapper.fromAny(error).isRetryable) await onSessionExpired();
       handler.next(err);
       return;
     }

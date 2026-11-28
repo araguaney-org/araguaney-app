@@ -1,3 +1,4 @@
+import 'package:araguaney_app/core/api/api_failure.dart';
 import 'package:araguaney_app/core/auth/auth_interceptor.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -203,6 +204,52 @@ void main() {
         }),
         accessToken: 'access-1',
         refreshSession: () async => throw Exception('refresh revocado'),
+        onSessionExpired: () async => expired = true,
+      );
+
+      await expectLater(
+        client.dio.get<dynamic>('/v1/boxes'),
+        throwsA(isA<DioException>()),
+      );
+      expect(expired, isTrue);
+    });
+
+    test('a renewal that never reached the API keeps the session', () async {
+      // No signal, or Cloudflare answering instead of the API, says nothing
+      // about the credential. Clearing it would sign somebody out mid-shift.
+      for (final failure in const <ApiFailure>[
+        NetworkFailure(message: 'sin conexión'),
+        EdgeBlockedFailure(code: 'EDGE_BLOCKED', message: 'edge'),
+      ]) {
+        var expired = false;
+        final client = _buildClient(
+          handler: (_) => const FakeResponse(401, {
+            'error': {'code': 'UNAUTHORIZED', 'message': 'expirado'},
+          }),
+          accessToken: 'access-1',
+          refreshSession: () async => throw failure,
+          onSessionExpired: () async => expired = true,
+        );
+
+        await expectLater(
+          client.dio.get<dynamic>('/v1/boxes'),
+          throwsA(isA<DioException>()),
+        );
+        expect(expired, isFalse, reason: failure.code);
+      }
+    });
+
+    test('a renewal the server refuses ends the session', () async {
+      var expired = false;
+      final client = _buildClient(
+        handler: (_) => const FakeResponse(401, {
+          'error': {'code': 'UNAUTHORIZED', 'message': 'expirado'},
+        }),
+        accessToken: 'access-1',
+        refreshSession: () async => throw const UnauthorizedFailure(
+          code: 'INVALID_REFRESH',
+          message: 'revocado',
+        ),
         onSessionExpired: () async => expired = true,
       );
 

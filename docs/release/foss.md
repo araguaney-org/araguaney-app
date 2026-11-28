@@ -54,6 +54,36 @@ paths — none of them touches `PushService`. What is missing is that nobody
 tells the device when a risk review opens or a shipment arrives; the same
 information is in the application, one refresh away.
 
+## What was verified, and what it found (2026-11-28)
+
+The three-step patch above was applied to `main` (`83ea4c8`) in a throwaway
+worktree and built as a release APK with Flutter 3.44.9, the version CI pins.
+
+- `flutter pub deps` lists no Firebase package, and `flutter analyze` is clean.
+- The APK carries no Firebase Messaging and its manifest declares no Firebase
+  or C2DM service. **The notification half of the promise holds.**
+- **The APK is still not free of proprietary code.** `mobile_scanner` scans
+  through Google ML Kit, which brings Google Play services
+  (`com.google.android.gms`, about 900 class references), ML Kit itself
+  (`com.google.mlkit`) and, as ML Kit's own dependency, `firebase-components`.
+  None of it comes from push notifications, so removing push cannot remove it.
+
+So the promise at the top of this file is not kept yet, and saying so is the
+point of having checked. Keeping it means scanning without ML Kit, either a
+scanner plugin built on an open decoder such as ZXing for this flavor, or a
+fork of `mobile_scanner` with such a backend, and repeating this check on the
+resulting APK. That is a decision about the scanner, not about push, and it is
+recorded in Phase 07, task 4.
+
+The check itself, for the next time:
+
+```bash
+unzip -q app-release.apk -d apk
+find apk | grep -iE 'firebase|gms'                      # property files
+for d in apk/classes*.dex; do strings "$d"; done \
+  | grep -oE 'Lcom/google/(firebase|mlkit|android/gms)/[a-z]+' | sort | uniq -c
+```
+
 ## The honest cost
 
 Two artifacts built from two branches are not the same artifact. A change that

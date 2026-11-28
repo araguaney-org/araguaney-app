@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/dio_client.dart';
+import '../observability/blocked_request.dart';
 import 'auth_interceptor.dart';
 import 'auth_repository.dart';
 import 'session.dart';
@@ -40,7 +41,15 @@ final tokenStorageProvider = Provider<TokenStorage>(
 /// travelled through the same client that carries the interceptor, a 401 during
 /// a renewal would fire another renewal.
 final authDioProvider = Provider<Dio>(
-  (ref) => DioClient.create(appVersion: ref.watch(appVersionProvider)),
+  (ref) => DioClient.create(
+    appVersion: ref.watch(appVersionProvider),
+    blockedRequests: ref.watch(blockedRequestReporterProvider),
+  ),
+);
+
+/// One reporter for both clients, so a block seen by either is reported once.
+final blockedRequestReporterProvider = Provider<BlockedRequestReporter>(
+  (ref) => BlockedRequestReporter(),
 );
 
 final authRepositoryProvider = Provider<AuthRepository>(
@@ -83,6 +92,13 @@ final myCenterIdProvider = Provider<String?>((ref) {
   return state is SessionActive ? state.session.centerId : null;
 });
 
+/// Whether the session belongs to the platform's superadministration: the
+/// boilerplate's `role`, not the centre's `center_role`.
+final isSuperadminProvider = Provider<bool>((ref) {
+  final state = ref.watch(sessionControllerProvider);
+  return state is SessionActive && state.session.role == 'superadmin';
+});
+
 /// Whether whoever has the session is national administration.
 ///
 /// It changes what the aggregates mean — their centre, or all of them — and
@@ -100,6 +116,7 @@ final apiDioProvider = Provider<Dio>((ref) {
   final controller = ref.read(sessionControllerProvider.notifier);
   return DioClient.create(
     appVersion: ref.watch(appVersionProvider),
+    blockedRequests: ref.watch(blockedRequestReporterProvider),
     interceptors: [
       AuthInterceptor(
         readAccessToken: () => controller.accessToken,

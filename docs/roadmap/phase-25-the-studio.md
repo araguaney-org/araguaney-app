@@ -62,5 +62,5 @@ the rest.
 | # | Task | Description | Complexity | Status |
 |---|------|-------------|------------|--------|
 | 1 | Decide the shape | This file. Three studio screens belong to other phases, three have no mobile case, one does. | 🟢 Low | ✅ Done |
-| 2 | Email failures | `GET /v1/email-failures` and `POST /v1/email-failures/{id}/resend`: who did not receive what, and one tap to try again. | 🟠 Medium | ⬜ Pending |
+| 2 | Email failures | `GET /v1/email-failures` and `POST /v1/email-failures/{id}/resend`: who did not receive what, and one tap to try again. Done 2026-11-28: «Correos no entregados» in the menu's admin section, for the superadministration only. Before resending an invitation it says that the server issues a new temporary password and the old one stops working. | 🟠 Medium | ✅ Done |
 | 3 | Verify on a device | Against a failure that a resend actually fixes. | 🟢 Low | ⬜ Pending |
