@@ -92,7 +92,8 @@ pie title Tasks completed (258 tasks, backlog aside)
 [`parity-with-the-panel.md`](parity-with-the-panel.md) compares the panel's
 navigation, its routes and the vendored contract against what this application
 calls, and carries the command that regenerates the number. On 2026-08-24: 161
-generated operations, 69 used, 92 unused.
+generated operations, 69 used, 92 unused. On 2026-11-28, run again against the
+snapshot refreshed that day: 168 generated, 122 used, 46 unused.
 
 Phases 17 to 30 come from that file. Several of them graduate blocks out of
 Phase 10, which is what that backlog says should happen to a block when it is
@@ -148,6 +149,12 @@ parity blocks (10) follow.
 keystore exist, and an AAB has been installed from the internal track on a real
 phone. Push (07) followed and is all but closed — what is left there is the
 `foss` packaging, a release concern rather than a feature.
+
+**The build on the internal track is `1.3.0+7`** (tag `v1.3.0`, 2026-11-28). It
+talks to `api.araguaney.org`, carries the terms acceptance fix, and passed a
+device check on a real phone. The backend's version gate publishes
+`min_supported=1.3.0`, so every older binary, all of which talk to `.lat`, is
+asked to update.
 
 What stands between the current state and a wider release is of two kinds, and
 only one is code. **Phase 12 is the only unstarted body of work**, and it is
