@@ -65,10 +65,11 @@ api/
 - State management with **Riverpod**: testable and without the ceremony of
   heavier alternatives. Bloc with strict hexagonal architecture was evaluated and
   discarded: for the team size, the boilerplate costs more than it protects.
-  Providers are hand-written (`Notifier` classes) on the stable 2.6 line for now;
-  the migration to Riverpod 3.x and its code generation is deferred until
-  `riverpod`/`riverpod_generator` are compatible with the `flutter_test` version
-  pins of the current stable Flutter SDK.
+  Providers are hand-written (`Notifier` classes) on the 3.x line since
+  2026-11-28. Code generation was left out of that migration on purpose: it
+  would rewrite every provider with no change anyone using the application could
+  see. Automatic retries are off (`lib/core/riverpod/no_retry.dart`), because a
+  failure here is already decided where it happens.
 - Language conventions identical to the backend: identifiers in English, product
   prose in Spanish, contributor-facing prose in English.
 

@@ -60,7 +60,7 @@ pie title Tasks completed (258 tasks, backlog aside)
 | 7 | [Push notifications](phase-07-push-notifications.md) | 11 | 1 | 🟨 92% (1 partial) |
 | 8 | [Android release and distribution](phase-08-android-release.md) | 9 | 0 | ✅ 100% |
 | 9 | [iOS enablement](phase-09-ios-enablement.md) | 0 | 6 | ⬜ 0% |
-| 10 | [Operational parity backlog](phase-10-operational-parity.md) *(backlog, not counted)* | 10 | 5 | 🟨 67% (3 partial) |
+| 10 | [Operational parity backlog](phase-10-operational-parity.md) *(backlog, not counted)* | 11 | 4 | 🟨 73% (3 partial) |
 | 11 | [Design system](phase-11-design-system.md) | 14 | 0 | ✅ 100% |
 | 12 | [Measuring a pallet with the camera](phase-12-pallet-height.md) | 0 | 6 | ⬜ 0% |
 | 13 | [Finding a product by its barcode](phase-13-product-barcode.md) | 4 | 1 | 🟨 80% |
@@ -117,10 +117,9 @@ the ones that block roadmap tasks.
 - **Phase 03 is complete.** Its last task was recorded as blocked on a missing
   endpoint; the endpoint existed. The screen ships as «Capturado por categoría»,
   which is what the number means. Reading it as stock needs request 1.
-- **Phase 10, block 8 (Riverpod 3.x) is no longer blocked.** It waited on the
-  package ecosystem, and on 2026-11-28 the solver resolved `flutter_riverpod`
-  3.5 with `riverpod_generator` 4.0 on the Flutter version CI pins. The
-  migration is now ordinary pending work.
+- **Phase 10, block 8 (Riverpod 3.x) is done.** It waited on the package
+  ecosystem until 2026-11-28, when the solver resolved `flutter_riverpod` 3.5
+  on the Flutter version CI pins, and the migration followed the same day.
 
 ## Dependencies worth naming
 
