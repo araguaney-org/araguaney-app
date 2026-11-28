@@ -88,7 +88,7 @@ class UpdateAvailableView extends ConsumerWidget {
     // comes after. If writing to the preferences failed, the worst that happens
     // is the notice coming back at the next launch — not the person left
     // staring at a screen that will not close.
-    ref.read(updatePromptDismissedProvider.notifier).state = true;
+    ref.read(updatePromptDismissedProvider.notifier).dismiss();
     if (latest == null) return;
     await ref.read(updatePromptMemoryProvider).snooze(latest!, DateTime.now());
   }

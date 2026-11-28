@@ -48,7 +48,7 @@
 | 5 | Coordinator views | Resolving a risk review, the center's team directory, adding somebody to the center, resending an access, and moving people in and out of a campaign — everything scoped to the caller's own center, which the server enforces. **Reading the directory is open to the whole center**; managing it is not. | 🔴 High | ✅ Done |
 | 6 | Aggregates for the home screen | `GET /v1/dashboard/national` needs only a center role and scopes itself to the caller's center; `GET /v1/dashboard/weight` is session-scoped too. **Unblocked on 2026-08-20**: the backend gave the untypeable QR route its own tag, and both are generated now. What remains is building the screen. **Done on 2026-08-20**: the home screen reads `centerAggregatesProvider` for the day's counts and the sealed weight, and «Stock por categoría» is its own screen. | 🟠 Medium | ✅ Done |
 | 7 | Messaging / notification center | Threads, replies, marking read on open, and the unread counter on the home screen. Opening a campaign thread is included; **private threads and attachments are not** — see below. | 🟠 Medium | 🟨 Partial |
-| 8 | Riverpod 3.x + codegen migration | Done 2026-11-28: `flutter_riverpod` 3.5 with hand-written providers. Code generation was left out on purpose, since it rewrites every provider with no visible change; new providers may use it. Automatic retries are off (`noRetry`), as under 2.x. | 🟠 Medium | ✅ Done |
+| 8 | Riverpod 3.x + codegen migration | Done 2026-11-28: `flutter_riverpod` 3.5 with hand-written providers. Code generation was left out on purpose, since it rewrites every provider with no visible change; adopting it would need `riverpod_annotation` and `riverpod_generator` 4.x, which the project does not depend on. Automatic retries are off (`noRetry`), as under 2.x. | 🟠 Medium | ✅ Done |
 | 9 | Pre-registered donations | A donor registers online and arrives with a code. **Done on 2026-08-25** by [Phase 18](phase-18-preregistered-donations.md): the list, the record, receiving, the catalogue suggestions and the photos with their label reader. | 🔴 High | ✅ Done |
 | 10 | Shipment workflow | The application reads a shipment and asks for its manifest; it cannot list shipments, create one, add or remove pallets, close, dispatch, or export the customs declaration. All of it is coordinator-level and already in the client.  **Promoted on 2026-08-22** to [Phase 15](phase-15-shipment-workflow.md), where its tasks live. | 🔴 High | ✅ Done |
 | 11 | Profile and account security | Reading and editing the profile, changing the password on purpose rather than because the server forces it, enabling or disabling the second factor, accepting terms, the avatar, and recovering a forgotten password. Fifteen endpoints, none reached from the application. The design has the screen (Ajustes / Perfil).  **Promoted on 2026-08-21** to [Phase 14](phase-14-account-and-security.md), which is where its tasks live. | 🟠 Medium | ✅ Done |
@@ -269,8 +269,7 @@ pins: `flutter_riverpod` 3.5.0, `riverpod_annotation` 4.0.8 and
 `riverpod_generator` 4.0.10 resolve alongside `drift_dev` 2.35.3 and
 `json_serializable` 6.15.2, on the same `analyzer` 13 the project already uses.
 `riverpod_generator` 3.x still does not resolve, because it caps `analyzer`
-below 9, so the target is the 4.x generator. The block is now ordinary pending
-work.
+below 9, so the target is the 4.x generator.
 
 ---
 

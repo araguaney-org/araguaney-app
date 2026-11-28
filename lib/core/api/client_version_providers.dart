@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
 
 import '../auth/auth_providers.dart';
 import 'client_version_gate.dart';
@@ -64,7 +63,15 @@ final updatePromptMemoryProvider = Provider<UpdatePromptMemory>(
 /// the notice would come back the moment the session changed state — signing
 /// in, changing a forced password — which are exactly the moments when somebody
 /// is in the middle of something.
-final updatePromptDismissedProvider = StateProvider<bool>((ref) => false);
+final updatePromptDismissedProvider =
+    NotifierProvider<UpdatePromptDismissed, bool>(UpdatePromptDismissed.new);
+
+class UpdatePromptDismissed extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void dismiss() => state = true;
+}
 
 /// Whether the notice about the latest published version is snoozed.
 ///

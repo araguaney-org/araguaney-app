@@ -46,7 +46,7 @@ class SessionController extends Notifier<SessionState> {
   Future<void> restore() async {
     final refreshToken = await _storage.readRefreshToken();
     if (refreshToken == null) {
-      state = const SessionAbsent();
+      _set(const SessionAbsent());
       return;
     }
 
@@ -61,7 +61,7 @@ class SessionController extends Notifier<SessionState> {
         // nobody can sign in again, so deleting it would make the device
         // useless in the very basement where it is needed most. When the
         // connection comes back, restoring tries again.
-        state = SessionAbsent(failure: failure);
+        _set(SessionAbsent(failure: failure));
         return;
       }
       // The server did say it is no good: expired, revoked or reused.
@@ -82,10 +82,10 @@ class SessionController extends Notifier<SessionState> {
         case LoginSucceeded(:final token):
           await _adopt(token, identifyUser: true);
         case LoginNeedsTotp(:final partialToken):
-          state = SessionAwaitingTotp(partialToken: partialToken);
+          _set(SessionAwaitingTotp(partialToken: partialToken));
       }
     } on Object catch (error) {
-      state = SessionAbsent(failure: _failureFor(error));
+      _set(SessionAbsent(failure: _failureFor(error)));
     }
   }
 
@@ -105,11 +105,13 @@ class SessionController extends Notifier<SessionState> {
       // rather than leave somebody typing codes at a door that already
       // closed.
       if (failure is UnauthorizedFailure) {
-        state = SessionAbsent(failure: failure);
+        _set(SessionAbsent(failure: failure));
       } else {
-        state = SessionAwaitingTotp(
-          partialToken: current.partialToken,
-          failure: failure,
+        _set(
+          SessionAwaitingTotp(
+            partialToken: current.partialToken,
+            failure: failure,
+          ),
         );
       }
     }
@@ -216,8 +218,10 @@ class SessionController extends Notifier<SessionState> {
         ? await _identity(token.accessToken)
         : null;
 
-    state = SessionActive(
-      Session.fromToken(token, userId: userId, identity: identity),
+    _set(
+      SessionActive(
+        Session.fromToken(token, userId: userId, identity: identity),
+      ),
     );
 
     // Registering the notice destination goes **after** the session is
@@ -226,7 +230,7 @@ class SessionController extends Notifier<SessionState> {
     // renewal — because registering is idempotent and whoever reopens the
     // application is still the destination they registered when they signed
     // in.
-    if (identifyUser) {
+    if (identifyUser && ref.mounted) {
       // Wrapped because **nothing about notices may stop somebody signing
       // in**. The registrar already swallows its own network failures; this
       // covers the rest — the service not starting, no Google services — and
@@ -273,7 +277,7 @@ class SessionController extends Notifier<SessionState> {
       current = null;
     }
 
-    if (current == null || current != previous) {
+    if ((current == null || current != previous) && ref.mounted) {
       await ref.read(readModelResetProvider)();
     }
     await _storage.writeUserId(current);
@@ -283,7 +287,17 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> _clear({ApiFailure? failure}) async {
     await _storage.clear();
-    state = SessionAbsent(failure: failure);
+    _set(SessionAbsent(failure: failure));
+  }
+
+  /// Sets the state unless the provider is already gone.
+  ///
+  /// Every assignment here lands after an await — storage, the network — and
+  /// since Riverpod 3 setting the state of a disposed provider throws instead
+  /// of doing nothing. A sign-in that finishes after the application tore
+  /// its container down has nobody left to tell.
+  void _set(SessionState next) {
+    if (ref.mounted) state = next;
   }
 
   ApiFailure _failureFor(Object error) => ApiErrorMapper.fromAny(error);

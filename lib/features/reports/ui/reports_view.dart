@@ -145,7 +145,7 @@ class _CampaignPicker extends ConsumerWidget {
             DropdownMenuItem(value: campaign.id, child: Text(campaign.name)),
         ],
         onChanged: (value) =>
-            ref.read(selectedCampaignProvider.notifier).state = value,
+            ref.read(selectedCampaignProvider.notifier).choose(value),
       );
 }
 
