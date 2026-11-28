@@ -22,7 +22,7 @@ void main() {
     String id = 'user-1',
     String username = 'ana',
     String? fullName = 'Ana Pérez',
-    String email = 'ana@araguaney.lat',
+    String email = 'ana@araguaney.org',
     String? centerRole = 'volunteer',
     String? centerId = 'center-1',
     bool isActive = true,
@@ -65,7 +65,7 @@ void main() {
 
       await UsersRepository(StudioApi(fakeDio(adapter))).invite(
         const StudioUserCreate(
-          email: 'nueva@araguaney.lat',
+          email: 'nueva@araguaney.org',
           username: 'nueva',
           centerRole: 'volunteer',
         ),
@@ -75,7 +75,7 @@ void main() {
       // fills it in, never asks for it and never shows it.
       final body = adapter.requests.single.data as Map<String, Object?>;
       expect(body['password'], isNull);
-      expect(body['email'], 'nueva@araguaney.lat');
+      expect(body['email'], 'nueva@araguaney.org');
     });
 
     test('resending an access is refused with the server reason', () async {

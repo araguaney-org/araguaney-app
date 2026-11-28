@@ -179,7 +179,7 @@ void main() {
           return FakeResponse(200, [
             {
               'id': 'user-1',
-              'email': 'ana@araguaney.lat',
+              'email': 'ana@araguaney.org',
               'username': 'ana',
               'full_name': 'Ana Pérez',
               'center_role': 'coordinator',
