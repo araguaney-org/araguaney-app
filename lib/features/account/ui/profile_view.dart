@@ -12,6 +12,7 @@ import '../../../core/ui/record_field.dart';
 import '../../session/ui/change_password_view.dart';
 import '../data/account_providers.dart';
 import '../data/account_repository.dart';
+import 'terms_sheet.dart';
 import 'totp_setup_view.dart';
 
 /// Who you are and how your account is protected.
@@ -90,7 +91,8 @@ class _Loaded extends ConsumerWidget {
         ),
       ),
       _TotpTile(enabled: account.totpEnabled),
-      if (account.mustAcceptTerms) const _TermsTile(),
+      if (account.mustAcceptTerms)
+        _TermsTile(version: account.currentTermsVersion),
       const Divider(height: 32),
       const _LanguageTile(),
     ],
@@ -289,8 +291,14 @@ class _TotpTile extends ConsumerWidget {
 
 /// The server asks for the terms to be accepted and **does not block** over it,
 /// so neither does this: it is offered, not interposed.
+///
+/// The version sent is the one the server publishes, never one written here:
+/// it changes with every legal update, and a binary carrying its own would be
+/// refused from that day on.
 class _TermsTile extends ConsumerWidget {
-  const _TermsTile();
+  const _TermsTile({required this.version});
+
+  final String version;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => ListTile(
@@ -298,15 +306,19 @@ class _TermsTile extends ConsumerWidget {
     title: Text(context.l10n.pendingTermsTitle),
     trailing: const Icon(Icons.chevron_right),
     onTap: () async {
+      if (!await TermsSheet.show(context)) return;
       final outcome = await ref
           .read(accountRepositoryProvider)
-          .acceptTerms('current');
+          .acceptTerms(version);
       if (!context.mounted) return;
-      if (outcome case AccountRefused(:final failure)) {
-        _say(context, failure.operatorMessage(context.l10n));
-        return;
-      }
+      // Refusal or not, the account is read again: a version mismatch means the
+      // documents changed under the person, and the refreshed account carries
+      // the version they now have to read.
       ref.invalidate(myAccountProvider);
+      _say(context, switch (outcome) {
+        AccountRefused(:final failure) => failure.operatorMessage(context.l10n),
+        AccountDone() => context.l10n.termsAccepted,
+      });
     },
   );
 }

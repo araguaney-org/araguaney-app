@@ -435,6 +435,7 @@ Map<String, Object?> userJson({
   'is_active': isActive,
   'totp_enabled': false,
   'must_accept_terms': false,
+  'current_terms_version': '1.3',
 };
 
 Map<String, Object?> campaignMemberJson({

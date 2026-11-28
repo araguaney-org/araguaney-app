@@ -428,6 +428,34 @@
   "@pendingTermsTitle": {
     "description": "Screen: profile_view."
   },
+  "termsSheetTitle": "Términos actualizados",
+  "@termsSheetTitle": {
+    "description": "Screen: profile_view, terms sheet. Heading of the sheet shown before accepting the legal documents."
+  },
+  "termsSheetBody": "Antes de aceptar, lee los Términos y Condiciones y el Aviso de privacidad vigentes.",
+  "@termsSheetBody": {
+    "description": "Screen: profile_view, terms sheet. Asks the person to read the documents before accepting them."
+  },
+  "termsLinkTerms": "Términos y Condiciones",
+  "@termsLinkTerms": {
+    "description": "Screen: profile_view, terms sheet. Link to the public terms page."
+  },
+  "termsLinkPrivacy": "Aviso de privacidad",
+  "@termsLinkPrivacy": {
+    "description": "Screen: profile_view, terms sheet. Link to the public privacy notice."
+  },
+  "termsAccept": "Los leí y los acepto",
+  "@termsAccept": {
+    "description": "Screen: profile_view, terms sheet. Button that records the acceptance."
+  },
+  "termsNotNow": "Ahora no",
+  "@termsNotNow": {
+    "description": "Screen: profile_view, terms sheet. Closes the sheet without accepting; the server does not block over it."
+  },
+  "termsAccepted": "Listo, aceptaste los términos vigentes.",
+  "@termsAccepted": {
+    "description": "Screen: profile_view. Confirmation after the server records the acceptance."
+  },
   "totpSetupInstruction": "Escanea este código con tu aplicación de verificación y escribe el número de seis dígitos que te muestre.",
   "@totpSetupInstruction": {
     "description": "Screen: totp_setup_view."
@@ -2095,6 +2123,10 @@
   "refusalCenterRequired": "Elige primero el centro en el que vas a registrar. Se cambia desde el menú.",
   "@refusalCenterRequired": {
     "description": "The server refuses a create because the session belongs to no centre and named none (CENTER_REQUIRED). Only a national administrator can see this."
+  },
+  "refusalTermsVersionMismatch": "Los términos cambiaron mientras los leías. Ábrelos de nuevo para ver la versión vigente.",
+  "@refusalTermsVersionMismatch": {
+    "description": "The server refuses an acceptance because the terms version sent is not the current one (TERMS_VERSION_MISMATCH). The account is refreshed right after."
   },
   "boxCount": "{count, plural, =1{1 caja} other{{count} cajas}}",
   "@boxCount": {

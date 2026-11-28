@@ -1,7 +1,9 @@
 import 'package:araguaney_app/core/api/api_providers.dart';
 import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/platform/open_link.dart';
 import 'package:araguaney_app/features/account/ui/profile_view.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,6 +32,7 @@ void main() {
     'role': 'user',
     'is_active': true,
     'must_accept_terms': terms,
+    'current_terms_version': '1.3',
     'totp_enabled': totp,
     'avatar_url': null,
     'center_id': 'c-1',
@@ -37,23 +40,36 @@ void main() {
     'country_code': null,
   };
 
-  Future<void> pumpProfile(
+  /// Mounts the profile and answers `/me` and `/me/profile`. Anything else —
+  /// the acceptance — goes to [onOther]. Returns the adapter and the links
+  /// opened, so a test can check what was sent and where it led.
+  Future<({FakeHttpAdapter http, List<String> opened})> pumpProfile(
     WidgetTester tester, {
     required bool totp,
     bool terms = false,
+    FakeResponse Function(RequestOptions options)? onOther,
   }) async {
-    final dio = fakeDio(
-      FakeHttpAdapter(
-        (options) => FakeResponse(
-          200,
-          options.path.endsWith('/profile')
-              ? profileJson()
-              : meJson(totp: totp, terms: terms),
-        ),
-      ),
-    );
+    final http = FakeHttpAdapter((options) {
+      if (options.path.endsWith('/profile')) {
+        return FakeResponse(200, profileJson());
+      }
+      if (options.path.endsWith('/me')) {
+        return FakeResponse(200, meJson(totp: totp, terms: terms));
+      }
+      return onOther?.call(options) ?? const FakeResponse(404, null);
+    });
+    final opened = <String>[];
     final container = ProviderContainer(
-      overrides: [restClientProvider.overrideWithValue(RestClient(dio))],
+      overrides: [
+        restClientProvider.overrideWithValue(RestClient(fakeDio(http))),
+        openLinkProvider.overrideWithValue((
+          url, {
+          target = LinkTarget.systemApp,
+        }) async {
+          opened.add(url);
+          return true;
+        }),
+      ],
     );
     addTearDown(container.dispose);
 
@@ -68,7 +84,26 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    return (http: http, opened: opened);
   }
+
+  /// The tile sits below the fold of the default 800×600 test screen, so the
+  /// screen is made as tall as a phone's.
+  Future<void> openTerms(WidgetTester tester) async {
+    tester.view
+      ..physicalSize = const Size(800, 1600)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Términos pendientes de aceptar'));
+    await tester.pumpAndSettle();
+  }
+
+  int meReads(FakeHttpAdapter http) =>
+      http.requests.where((r) => r.path.endsWith('/me')).length;
+
+  Iterable<RequestOptions> acceptances(FakeHttpAdapter http) =>
+      http.requests.where((r) => r.path.endsWith('/accept-terms'));
 
   testWidgets('it says who you are, with the centre named', (tester) async {
     await pumpProfile(tester, totp: false);
@@ -120,5 +155,99 @@ void main() {
     await pumpProfile(tester, totp: false);
 
     expect(find.text('Términos pendientes de aceptar'), findsNothing);
+  });
+
+  testWidgets('the terms are shown before anything is accepted', (
+    tester,
+  ) async {
+    final (:http, :opened) = await pumpProfile(
+      tester,
+      totp: false,
+      terms: true,
+    );
+
+    await openTerms(tester);
+
+    expect(acceptances(http), isEmpty);
+    await tester.tap(find.text('Términos y Condiciones'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aviso de privacidad'));
+    await tester.pumpAndSettle();
+    expect(opened, hasLength(2));
+    expect(opened[0], endsWith('/terminos'));
+    expect(opened[1], endsWith('/aviso-de-privacidad'));
+  });
+
+  testWidgets('declining leaves the terms pending and sends nothing', (
+    tester,
+  ) async {
+    final (:http, opened: _) = await pumpProfile(
+      tester,
+      totp: false,
+      terms: true,
+    );
+
+    await openTerms(tester);
+    await tester.tap(find.text('Ahora no'));
+    await tester.pumpAndSettle();
+
+    expect(acceptances(http), isEmpty);
+  });
+
+  testWidgets('accepting sends the version the server published', (
+    tester,
+  ) async {
+    // Never a version written in the application: the server's own is the only
+    // one it will take.
+    final (:http, opened: _) = await pumpProfile(
+      tester,
+      totp: false,
+      terms: true,
+      onOther: (_) => const FakeResponse(200, {
+        'accepted_terms_version': '1.3',
+        'must_accept_terms': false,
+        'current_terms_version': '1.3',
+      }),
+    );
+    final readsBefore = meReads(http);
+
+    await openTerms(tester);
+    await tester.tap(find.text('Los leí y los acepto'));
+    await tester.pumpAndSettle();
+
+    expect(acceptances(http).single.data, {'version': '1.3'});
+    expect(
+      find.text('Listo, aceptaste los términos vigentes.'),
+      findsOneWidget,
+    );
+    expect(meReads(http), greaterThan(readsBefore));
+  });
+
+  testWidgets('a version mismatch is explained and the account read again', (
+    tester,
+  ) async {
+    final (:http, opened: _) = await pumpProfile(
+      tester,
+      totp: false,
+      terms: true,
+      onOther: (_) => const FakeResponse(409, {
+        'error': {
+          'code': 'TERMS_VERSION_MISMATCH',
+          'message':
+              'Los documentos legales se actualizaron. Recarga la '
+              'página e intenta de nuevo.',
+          'field': null,
+        },
+      }),
+    );
+    final readsBefore = meReads(http);
+
+    await openTerms(tester);
+    await tester.tap(find.text('Los leí y los acepto'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('cambiaron mientras los leías'), findsOneWidget);
+    expect(find.textContaining('Recarga la página'), findsNothing);
+    expect(meReads(http), greaterThan(readsBefore));
   });
 }

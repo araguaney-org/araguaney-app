@@ -50,6 +50,20 @@ void main() {
   });
 
   group('a refusal the backend named', () {
+    test('a terms version mismatch does not tell a phone to reload', () async {
+      final l10n = await spanish();
+      // The server's words are written for a browser tab.
+      final message = messageFor(
+        l10n,
+        409,
+        'TERMS_VERSION_MISMATCH',
+        'Los documentos legales se actualizaron. Recarga la página e intenta '
+            'de nuevo.',
+      );
+      expect(message, contains('Ábrelos de nuevo'));
+      expect(message, isNot(contains('Recarga la página')));
+    });
+
     test('resolving your own review explains what to do instead', () async {
       final l10n = await spanish();
       // It is the only way out left to that person, and staying quiet about it

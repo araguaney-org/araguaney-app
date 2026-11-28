@@ -111,6 +111,7 @@ class FakeAuthRepository extends AuthRepository {
       username: 'persona',
       isActive: true,
       mustAcceptTerms: false,
+      currentTermsVersion: '1.3',
       totpEnabled: false,
       avatarUrl: null,
       centerId: 'center-1',
