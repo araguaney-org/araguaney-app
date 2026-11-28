@@ -4,6 +4,7 @@ import 'package:araguaney_app/core/api/generated/models/campaign_create.dart';
 import 'package:araguaney_app/core/api/generated/models/campaign_out.dart';
 import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/campaigns/data/campaigns_providers.dart';
 import 'package:araguaney_app/features/campaigns/data/campaigns_repository.dart';
 import 'package:araguaney_app/features/campaigns/ui/campaign_record_view.dart';
@@ -75,6 +76,7 @@ void main() {
       bool national = false,
     }) async {
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
           canBrowseCampaignsProvider.overrideWithValue(coordinates),

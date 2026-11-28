@@ -2,6 +2,7 @@ import 'package:araguaney_app/app.dart';
 import 'package:araguaney_app/core/auth/auth_providers.dart';
 import 'package:araguaney_app/core/auth/auth_repository.dart';
 import 'package:araguaney_app/core/push/push_providers.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +14,7 @@ Widget _appWith({
   required FakeAuthRepository repository,
   required FakeTokenStorage storage,
 }) => ProviderScope(
+  retry: noRetry,
   overrides: [
     appVersionProvider.overrideWithValue('1.0.0-test'),
     // With a session, the gate builds the notice router and the permission

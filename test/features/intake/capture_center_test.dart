@@ -6,6 +6,7 @@ import 'package:araguaney_app/core/center/working_center.dart';
 import 'package:araguaney_app/core/center/working_center_memory.dart';
 import 'package:araguaney_app/core/db/app_database.dart';
 import 'package:araguaney_app/core/db/db_providers.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/intake/data/intake_providers.dart';
 import 'package:araguaney_app/features/intake/domain/box_draft_input.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +29,7 @@ void main() {
     String? tokenCenterId,
   }) {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         isNationalAdminProvider.overrideWithValue(national),
         myCenterIdProvider.overrideWithValue(tokenCenterId),

@@ -4,6 +4,7 @@ import 'package:araguaney_app/core/api/generated/models/studio_user_create.dart'
 import 'package:araguaney_app/core/api/generated/models/user_out.dart';
 import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/centers/data/centers_providers.dart';
 import 'package:araguaney_app/features/centers/data/centers_repository.dart';
 import 'package:araguaney_app/features/users/data/users_repository.dart';
@@ -103,6 +104,7 @@ void main() {
       required FakeHttpAdapter adapter,
     }) async {
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
           centersProvider.overrideWith(

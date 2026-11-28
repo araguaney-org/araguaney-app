@@ -4,6 +4,7 @@ import 'package:araguaney_app/core/auth/auth_providers.dart';
 import 'package:araguaney_app/core/db/app_database.dart';
 import 'package:araguaney_app/core/db/db_providers.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/catalog/ui/catalog_list_view.dart';
 import 'package:araguaney_app/features/catalog/ui/missing_product_sheet.dart';
 import 'package:araguaney_app/features/catalog/ui/product_record_view.dart';
@@ -39,6 +40,7 @@ void main() {
     bool national = false,
   }) async {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
         appDatabaseProvider.overrideWithValue(db),

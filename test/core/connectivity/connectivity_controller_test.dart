@@ -1,4 +1,5 @@
 import 'package:araguaney_app/core/connectivity/connectivity_controller.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,6 +11,7 @@ void main() {
 
   ProviderContainer containerWith(FakeConnectivityProbe probe) =>
       ProviderContainer(
+        retry: noRetry,
         overrides: [connectivityProbeProvider.overrideWithValue(probe)],
       );
 

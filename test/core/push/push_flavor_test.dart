@@ -1,12 +1,13 @@
 import 'package:araguaney_app/core/config/app_config.dart';
 import 'package:araguaney_app/core/push/push_providers.dart';
 import 'package:araguaney_app/core/push/push_service.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('the flavor decides which push service the application gets', () {
-    final container = ProviderContainer();
+    final container = ProviderContainer(retry: noRetry);
     addTearDown(container.dispose);
 
     final service = container.read(pushServiceProvider);

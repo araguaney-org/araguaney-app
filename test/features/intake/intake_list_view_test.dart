@@ -1,5 +1,6 @@
 import 'package:araguaney_app/core/api/generated/models/intake_out.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/intake/data/intake_providers.dart';
 import 'package:araguaney_app/features/intake/ui/intake_detail_view.dart';
 import 'package:araguaney_app/features/intake/ui/intake_list_view.dart';
@@ -17,6 +18,7 @@ void main() {
   }) async {
     await tester.pumpWidget(
       ProviderScope(
+        retry: noRetry,
         overrides: [
           intakesProvider.overrideWith((ref) async => intakes),
           intakeDetailProvider.overrideWith(

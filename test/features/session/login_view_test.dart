@@ -5,6 +5,7 @@ import 'package:araguaney_app/core/db/db_providers.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/core/platform/open_link.dart';
 import 'package:araguaney_app/core/push/push_providers.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/session/ui/login_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -22,6 +23,7 @@ void main() {
     ClientVersionStatus versionStatus = ClientVersionStatus.current,
   }) async {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         appVersionProvider.overrideWithValue('1.2.3'),
         appBuildNumberProvider.overrideWithValue('7'),

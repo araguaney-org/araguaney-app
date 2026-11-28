@@ -3,6 +3,7 @@ import 'package:araguaney_app/core/auth/auth_providers.dart';
 import 'package:araguaney_app/core/center/center_providers.dart';
 import 'package:araguaney_app/core/center/working_center_memory.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/centers/data/centers_providers.dart';
 import 'package:araguaney_app/features/centers/data/centers_repository.dart';
 import 'package:araguaney_app/features/centers/ui/choose_center_view.dart';
@@ -35,6 +36,7 @@ void main() {
     required List<CenterOut> centers,
   }) async {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         isNationalAdminProvider.overrideWithValue(true),
         myCenterIdProvider.overrideWithValue(null),

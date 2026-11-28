@@ -3,6 +3,7 @@ import 'package:araguaney_app/core/api/generated/clients/intakes_api.dart';
 import 'package:araguaney_app/core/api/generated/clients/product_types_api.dart';
 import 'package:araguaney_app/core/connectivity/connectivity_controller.dart';
 import 'package:araguaney_app/core/db/app_database.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/core/sync/sync_coordinator.dart';
 import 'package:araguaney_app/features/boxes/data/boxes_providers.dart';
 import 'package:araguaney_app/features/boxes/data/boxes_repository.dart';
@@ -38,6 +39,7 @@ void main() {
 
   ProviderContainer containerWith(FakeHttpAdapter adapter, {String? userId}) {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         connectivityProbeProvider.overrideWithValue(probe),
         // With no session there is no queue to flush, which is the case in most

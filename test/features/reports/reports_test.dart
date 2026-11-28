@@ -7,6 +7,7 @@ import 'package:araguaney_app/core/api/generated/models/report_summary.dart';
 import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/center/center_providers.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/intake/data/intake_providers.dart';
 import 'package:araguaney_app/features/reports/data/reports_repository.dart';
 import 'package:araguaney_app/features/reports/ui/reports_view.dart';
@@ -153,6 +154,7 @@ void main() {
       bool withCampaigns = true,
     }) async {
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
           writeCenterIdProvider.overrideWithValue(null),

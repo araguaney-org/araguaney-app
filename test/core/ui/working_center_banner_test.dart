@@ -3,6 +3,7 @@ import 'package:araguaney_app/core/center/center_providers.dart';
 import 'package:araguaney_app/core/center/working_center.dart';
 import 'package:araguaney_app/core/center/working_center_memory.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/core/ui/working_center_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -19,6 +20,7 @@ void main() {
     if (chosen != null) await memory.write('user-1', chosen);
 
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         isNationalAdminProvider.overrideWithValue(national),
         myCenterIdProvider.overrideWithValue(tokenCenterId),

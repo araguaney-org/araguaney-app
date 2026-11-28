@@ -1,5 +1,6 @@
 import 'package:araguaney_app/core/connectivity/connectivity_controller.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/core/ui/stale_data_banner.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +22,7 @@ void main() {
     String? lastFailureCode,
   }) async {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [connectivityProbeProvider.overrideWithValue(probe)],
     );
     addTearDown(container.dispose);

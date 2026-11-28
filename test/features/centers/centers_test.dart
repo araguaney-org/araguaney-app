@@ -3,6 +3,7 @@ import 'package:araguaney_app/core/api/generated/models/center_out.dart';
 import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/auth/auth_providers.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/centers/data/centers_providers.dart';
 import 'package:araguaney_app/features/centers/ui/center_form_view.dart';
 import 'package:araguaney_app/features/centers/ui/centers_list_view.dart';
@@ -55,6 +56,7 @@ void main() {
     bool canList = true,
   }) async {
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         canListCentersProvider.overrideWithValue(canList),
         restClientProvider.overrideWithValue(
@@ -149,6 +151,7 @@ void main() {
       });
 
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
           myCenterIdProvider.overrideWithValue('c-1'),
@@ -223,6 +226,7 @@ void main() {
       });
 
       final container = ProviderContainer(
+        retry: noRetry,
         overrides: [
           canListCentersProvider.overrideWithValue(true),
           restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),

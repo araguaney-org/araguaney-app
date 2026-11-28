@@ -1,5 +1,6 @@
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/core/i18n/language_preference.dart';
+import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -22,6 +23,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
     final container = ProviderContainer(
+      retry: noRetry,
       overrides: [
         languagePreferenceProvider.overrideWithValue(
           preference ?? InMemoryLanguagePreference(),
@@ -35,7 +37,7 @@ void main() {
         container: container,
         child: Consumer(
           builder: (context, ref, _) => MaterialApp(
-            locale: ref.watch(languageProvider).valueOrNull,
+            locale: ref.watch(languageProvider).value,
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: const [
               AppLocalizations.delegate,
