@@ -42,8 +42,8 @@ divides by.
 
 ```mermaid
 pie title Tasks completed (258 tasks, backlog aside)
-    "Done" : 222
-    "Pending" : 32
+    "Done" : 223
+    "Pending" : 31
     "Partial" : 3
     "Blocked or external" : 1
 ```
@@ -60,7 +60,7 @@ pie title Tasks completed (258 tasks, backlog aside)
 | 7 | [Push notifications](phase-07-push-notifications.md) | 11 | 1 | 🟨 92% (1 partial) |
 | 8 | [Android release and distribution](phase-08-android-release.md) | 9 | 0 | ✅ 100% |
 | 9 | [iOS enablement](phase-09-ios-enablement.md) | 0 | 6 | ⬜ 0% |
-| 10 | [Operational parity backlog](phase-10-operational-parity.md) *(backlog, not counted)* | 10 | 5 | 🟨 67% (3 partial, 1 blocked) |
+| 10 | [Operational parity backlog](phase-10-operational-parity.md) *(backlog, not counted)* | 10 | 5 | 🟨 67% (3 partial) |
 | 11 | [Design system](phase-11-design-system.md) | 14 | 0 | ✅ 100% |
 | 12 | [Measuring a pallet with the camera](phase-12-pallet-height.md) | 0 | 6 | ⬜ 0% |
 | 13 | [Finding a product by its barcode](phase-13-product-barcode.md) | 4 | 1 | 🟨 80% |
@@ -75,7 +75,7 @@ pie title Tasks completed (258 tasks, backlog aside)
 | 22 | [The centre application queue](phase-22-center-applications.md) | 5 | 1 | 🟨 83% |
 | 23 | [Incidents and the audit log](phase-23-incidents-and-audit.md) | 4 | 2 | 🟨 67% (1 blocked) |
 | 24 | [Users beyond one centre](phase-24-users-beyond-a-center.md) | 4 | 2 | 🟨 67% (1 partial) |
-| 25 | [The studio](phase-25-the-studio.md) | 1 | 2 | 🟨 33% |
+| 25 | [The studio](phase-25-the-studio.md) | 2 | 1 | 🟨 67% |
 | 26 | [The shipment, from dispatch to delivery](phase-26-shipment-to-delivery.md) | 5 | 1 | 🟨 83% |
 | 27 | [Creating a transfer](phase-27-create-a-transfer.md) | 4 | 1 | 🟨 80% |
 | 28 | [The requests board](phase-28-the-requests-board.md) | 4 | 1 | 🟨 80% |
@@ -85,7 +85,7 @@ pie title Tasks completed (258 tasks, backlog aside)
 | 32 | [The commentary in English](phase-32-comments-in-english.md) | 6 | 0 | ✅ 100% |
 | 33 | [Moving the client to araguaney.org](phase-33-domain-migration.md) | 7 | 0 | ✅ 100% |
 | 34 | [Catching up with the contract](phase-34-contract-catch-up.md) | 8 | 0 | ✅ 100% |
-| **Total** (Phase 10 aside) | | **222** | **36** | **🟨 86%** |
+| **Total** (Phase 10 aside) | | **223** | **35** | **🟨 86%** |
 
 ## What is missing, and how that is kept honest
 
@@ -117,10 +117,10 @@ the ones that block roadmap tasks.
 - **Phase 03 is complete.** Its last task was recorded as blocked on a missing
   endpoint; the endpoint existed. The screen ships as «Capturado por categoría»,
   which is what the number means. Reading it as stock needs request 1.
-- **Phase 10, block 8 (Riverpod 3.x)** is blocked on the package ecosystem, not
-  on this repository: `riverpod >=3.0.0-dev` cannot resolve alongside
-  `drift_dev` and stable Flutter's `flutter_test` pins. Verified against the
-  solver, not assumed.
+- **Phase 10, block 8 (Riverpod 3.x) is no longer blocked.** It waited on the
+  package ecosystem, and on 2026-11-28 the solver resolved `flutter_riverpod`
+  3.5 with `riverpod_generator` 4.0 on the Flutter version CI pins. The
+  migration is now ordinary pending work.
 
 ## Dependencies worth naming
 
@@ -162,5 +162,6 @@ unblocked. Everything else pending is either a device pass — nineteen rows
 across Phases 13 to 30 that ask somebody to scan a real package, approve a real
 application, follow a real shipment — or waiting on something a repository
 cannot provide: the Apple Developer Program (09), a reader of Portuguese
-(31.7), a backend contract (18.3, 23.5, 24.2), or a package ecosystem that does
-not resolve yet (Phase 10, block 8).
+(31.7) or a backend contract (18.3, 23.5, 24.2). The `foss` flavour (07.4)
+also needs a barcode scanner without Google ML Kit before it can keep its
+promise; see `docs/release/foss.md`.
