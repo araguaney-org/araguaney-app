@@ -22,7 +22,7 @@ The Araguaney backend is API-first: every operation is available through a versi
 | HTTP client | `dio`, with a Dart API client generated from a vendored OpenAPI snapshot of the backend contract |
 | Local database | Drift (typed SQLite) for read caches and the offline capture queue |
 | Authentication | Backend-issued JWT access/refresh tokens; refresh token stored in the platform keystore (Keychain / Android Keystore) |
-| Push notifications | Firebase Cloud Messaging, isolated behind an internal interface; a `foss` build flavor compiles without Firebase |
+| Push notifications | Firebase Cloud Messaging, isolated behind an internal interface; the `foss` variant leaves it out |
 | Error monitoring | Sentry |
 
 The full rationale for each decision, including the offline write boundary and the constraints inherited from the backend's domain rules, is documented in `docs/design/`.
@@ -33,7 +33,7 @@ Reading is fully available offline: catalog, stock, and the center's boxes are c
 
 ## Building your own version
 
-This repository is public and the license permits redistribution under its terms. Forks that want push notifications need their own Firebase project; the `foss` flavor builds without any Firebase dependency. Configuration templates and build documentation will be published alongside the application code.
+This repository is public and the license permits redistribution under its terms. Forks that want push notifications need their own Firebase project; the `foss` variant (`tool/foss/apply.sh`, see `docs/release/foss.md`) builds without Firebase, Google ML Kit or Play services, and CI checks the resulting APK for them. Configuration templates and build documentation will be published alongside the application code.
 
 ## Related repositories
 

@@ -42,6 +42,10 @@ Future<void> main() async {
 void _configure(SentryFlutterOptions options, PackageInfo packageInfo) {
   options
     ..dsn = AppConfig.sentryDsn
+    // The flavor's name is the Sentry environment, and Sentry's alerts filter
+    // on it: the alert for requests blocked at Cloudflare's edge, for one,
+    // matches `prod`. Renaming a flavor silences those alerts unless they are
+    // changed with it.
     ..environment = AppConfig.flavor.name
     // The release has to match the name carried by the symbols uploaded from
     // the release build: a trace from an obfuscated binary without its symbols

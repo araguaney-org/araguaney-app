@@ -39,14 +39,15 @@ jobs:
       - name: Run tests
         run: flutter test
 
-      # El sabor `foss` no puede inicializar Firebase aunque esta rama lo lleve
-      # dentro. Que tampoco esté presente lo demuestra la rama `foss`, que quita
-      # la dependencia; esto comprueba la mitad que sí se puede comprobar desde
-      # aquí. Ver docs/release/foss.md.
+      # The `foss` flavor must not initialise Firebase even on main, where the
+      # dependency is present. That it is absent from the variant is proven by
+      # the `foss` workflow, which applies tool/foss/apply.sh and inspects the
+      # APK; this checks the half that can be checked from here. See
+      # docs/release/foss.md.
       #
-      # Se acota a esa prueba a propósito: el resto de la suite incluye las que
-      # fijan los valores por defecto de `AppConfig`, y correrlas con un define
-      # puesto las haría fallar por decir la verdad.
+      # Scoped to that one test on purpose: the rest of the suite includes the
+      # tests that pin `AppConfig`'s defaults, and running them with a define
+      # set would make them fail for telling the truth.
       - name: Check the foss flavor picks no push service
         run: flutter test --dart-define=APP_FLAVOR=foss test/core/push/push_flavor_test.dart
 

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../core/i18n/l10n_extension.dart';
+import '../domain/camera_read.dart';
 import '../domain/scan_throttle.dart';
 import 'scanner_camera.dart';
+import 'scanner_engine.dart';
 
 /// What happened to a read.
 class ScanFeedback {
@@ -50,7 +51,7 @@ class ContinuousScanView extends StatefulWidget {
 }
 
 class _ContinuousScanViewState extends State<ContinuousScanView> {
-  final _controller = ScannerCamera.buildController();
+  final _controller = ScannerController();
   final _throttle = ScanThrottle();
   final _log = <ScanFeedback>[];
 
@@ -62,13 +63,13 @@ class _ContinuousScanViewState extends State<ContinuousScanView> {
     super.dispose();
   }
 
-  Future<void> _onDetect(BarcodeCapture capture) async {
+  Future<void> _onDetect(List<CameraRead> codes) async {
     if (_busy) return;
+    // A camera under another screen can go on decoding: a label read while
+    // somebody looks at a box's record must not open anything over it.
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
 
-    final payload = capture.barcodes
-        .map((Barcode barcode) => barcode.rawValue)
-        .whereType<String>()
-        .firstOrNull;
+    final payload = codes.firstOrNull?.value;
     if (payload == null || !_throttle.accepts(payload)) return;
 
     _busy = true;

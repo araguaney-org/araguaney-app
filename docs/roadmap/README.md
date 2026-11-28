@@ -42,9 +42,9 @@ divides by.
 
 ```mermaid
 pie title Tasks completed (258 tasks, backlog aside)
-    "Done" : 223
+    "Done" : 224
     "Pending" : 31
-    "Partial" : 3
+    "Partial" : 2
     "Blocked or external" : 1
 ```
 
@@ -57,7 +57,7 @@ pie title Tasks completed (258 tasks, backlog aside)
 | 4 | [QR scanning](phase-04-qr-scanning.md) | 6 | 0 | ✅ 100% |
 | 5 | [Online intake and box operations](phase-05-intake-online.md) | 10 | 0 | ✅ 100% |
 | 6 | [Offline capture queue](phase-06-offline-queue.md) | 10 | 0 | ✅ 100% |
-| 7 | [Push notifications](phase-07-push-notifications.md) | 11 | 1 | 🟨 92% (1 partial) |
+| 7 | [Push notifications](phase-07-push-notifications.md) | 12 | 0 | ✅ 100% |
 | 8 | [Android release and distribution](phase-08-android-release.md) | 9 | 0 | ✅ 100% |
 | 9 | [iOS enablement](phase-09-ios-enablement.md) | 0 | 6 | ⬜ 0% |
 | 10 | [Operational parity backlog](phase-10-operational-parity.md) *(backlog, not counted)* | 11 | 4 | 🟨 73% (3 partial) |
@@ -85,7 +85,7 @@ pie title Tasks completed (258 tasks, backlog aside)
 | 32 | [The commentary in English](phase-32-comments-in-english.md) | 6 | 0 | ✅ 100% |
 | 33 | [Moving the client to araguaney.org](phase-33-domain-migration.md) | 7 | 0 | ✅ 100% |
 | 34 | [Catching up with the contract](phase-34-contract-catch-up.md) | 8 | 0 | ✅ 100% |
-| **Total** (Phase 10 aside) | | **223** | **35** | **🟨 86%** |
+| **Total** (Phase 10 aside) | | **224** | **34** | **🟨 87%** |
 
 ## What is missing, and how that is kept honest
 
@@ -129,9 +129,9 @@ the ones that block roadmap tasks.
   per-user queue, and token registration.
 - **05 → 06.** The offline queue reuses the online capture flow unchanged; it
   is a submission strategy, not a second form.
-- **07 is unblocked and all but done.** The endpoints are live, the application
-  is registered in Firebase, and everything from the token to the tap is wired.
-  What remains is the `foss` packaging, which is a release concern.
+- **07 is done.** The endpoints are live, the application is registered in
+  Firebase, everything from the token to the tap is wired, and the `foss`
+  variant leaves Firebase and ML Kit out, checked by CI on the APK.
   **09 still waits on the Apple Developer Program.**
 - **08 is closed**, account and keystore included, so no phase waits on it any
   more. **12 depends on nothing** — no endpoint, no permission, no contract
@@ -146,8 +146,7 @@ parity blocks (10) follow.
 
 **That target was met.** Phases 01–06 and 08 are done, the account and the
 keystore exist, and an AAB has been installed from the internal track on a real
-phone. Push (07) followed and is all but closed — what is left there is the
-`foss` packaging, a release concern rather than a feature.
+phone. Push (07) followed and is closed, the `foss` variant included.
 
 **The build on the internal track is `1.3.0+7`** (tag `v1.3.0`, 2026-11-28). It
 talks to `api.araguaney.org`, carries the terms acceptance fix, and passed a
@@ -161,6 +160,4 @@ unblocked. Everything else pending is either a device pass — nineteen rows
 across Phases 13 to 30 that ask somebody to scan a real package, approve a real
 application, follow a real shipment — or waiting on something a repository
 cannot provide: the Apple Developer Program (09), a reader of Portuguese
-(31.7) or a backend contract (18.3, 23.5, 24.2). The `foss` flavour (07.4)
-also needs a barcode scanner without Google ML Kit before it can keep its
-promise; see `docs/release/foss.md`.
+(31.7) or a backend contract (18.3, 23.5, 24.2).
