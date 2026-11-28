@@ -102,7 +102,7 @@ cannot be changed offline in any case.
 | 3 | Deliberate password change | The forced screen parameterised rather than duplicated: same form, different reason for being there. | 🟢 Low | ✅ Done |
 | 4 | Second factor | Setup with its QR and its written secret, confirmation, backup codes shown once, and a disable that demands a code. | 🔴 High | ✅ Done |
 | 5 | Profile screen | Identity, role in Spanish, the three security actions and pending terms, reached from the menu. | 🟠 Medium | ✅ Done |
-| 6 | Verify on a real phone | The second factor needs a real authenticator app and a real login round trip. | 🟠 Medium | ⬜ Pending |
+| 6 | Verify on a real phone | The second factor needs a real authenticator app and a real login round trip. On `1.3.0+7`, also accept pending terms from the profile. | 🟠 Medium | ⬜ Pending |
 
 **Task 5 shipped with accepting the terms broken, fixed on 2026-11-28.** The
 tile sent the literal `"current"` as the version, and the backend accepts only
