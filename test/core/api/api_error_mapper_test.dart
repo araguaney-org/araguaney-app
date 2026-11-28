@@ -167,4 +167,50 @@ void main() {
       },
     );
   });
+
+  group('a response from Cloudflare instead of the API', () {
+    DioException fromEdge(int status, {String type = 'text/html'}) =>
+        DioException(
+          requestOptions: RequestOptions(path: '/v1/intakes'),
+          type: DioExceptionType.badResponse,
+          response: Response<Object?>(
+            requestOptions: RequestOptions(path: '/v1/intakes'),
+            statusCode: status,
+            data: '<html>Attention Required! | Cloudflare</html>',
+            headers: Headers.fromMap({
+              Headers.contentTypeHeader: [type],
+            }),
+          ),
+        );
+
+    test('a 403 page from the edge is not a permission refusal', () async {
+      final failure = ApiErrorMapper.fromDioException(fromEdge(403));
+      expect(failure, isA<EdgeBlockedFailure>());
+      expect(failure.code, 'EDGE_BLOCKED');
+      // It is about the road, like a dropped connection.
+      expect(failure.isRetryable, isTrue);
+      final l10n = await spanish();
+      expect(failure.operatorMessage(l10n), isNot(contains('permiso')));
+    });
+
+    test('a 429 page from the edge is told apart from the API limit', () {
+      final failure = ApiErrorMapper.fromDioException(fromEdge(429));
+      expect(failure, isA<EdgeBlockedFailure>());
+      expect(failure.code, 'EDGE_RATE_LIMITED');
+    });
+
+    test('a 403 from the API stays a permission refusal', () {
+      final failure = ApiErrorMapper.fromDioException(
+        _badResponse(403, _envelope('FORBIDDEN', 'No')),
+      );
+      expect(failure, isA<ForbiddenFailure>());
+    });
+
+    test('a 403 without a content type proves nothing about the edge', () {
+      // Only an explicit HTML page is Cloudflare's; a missing header is not.
+      expect(ApiErrorMapper.isEdgeResponse(403, null), isFalse);
+      expect(ApiErrorMapper.isEdgeResponse(403, 'application/json'), isFalse);
+      expect(ApiErrorMapper.isEdgeResponse(500, 'text/html'), isFalse);
+    });
+  });
 }

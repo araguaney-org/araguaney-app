@@ -40,6 +40,7 @@
   "failureForbidden": "You do not have permission for this operation.",
   "failureNotFound": "We could not find what you were looking for.",
   "failureRateLimited": "Too many requests in a row. Wait a moment and try again.",
+  "failureEdgeBlocked": "The server's protection network stopped this request. Try again in a few minutes; if it keeps happening, tell your coordination.",
   "failureServer": "The server had a problem. Try again in a moment.",
   "failureUnexpected": "Something unexpected went wrong.",
   "refusalInvalidCredentials": "That email or password does not match.",

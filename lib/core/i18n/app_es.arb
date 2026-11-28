@@ -160,6 +160,10 @@
   "@failureRateLimited": {
     "description": "A 429 with no named code."
   },
+  "failureEdgeBlocked": "La red de protección del servidor detuvo esta petición. Inténtalo de nuevo en unos minutos; si se repite, avisa a la coordinación.",
+  "@failureEdgeBlocked": {
+    "description": "Cloudflare's firewall or rate limit answered instead of the API. Says nothing about permissions, because none were checked."
+  },
   "failureServer": "El servidor tuvo un problema. Inténtalo de nuevo en un momento.",
   "@failureServer": {
     "description": "Un 5xx."

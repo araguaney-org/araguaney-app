@@ -28,11 +28,14 @@ class FakeHttpAdapter implements HttpClientAdapter {
     if (response.delay case final delay?) {
       await Future<void>.delayed(delay);
     }
+    final html = response.contentType != null;
     return ResponseBody.fromString(
-      jsonEncode(response.body),
+      html ? '${response.body}' : jsonEncode(response.body),
       response.statusCode,
       headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
+        Headers.contentTypeHeader: [
+          response.contentType ?? Headers.jsonContentType,
+        ],
       },
     );
   }
@@ -42,10 +45,25 @@ class FakeHttpAdapter implements HttpClientAdapter {
 }
 
 class FakeResponse {
-  const FakeResponse(this.statusCode, this.body, {this.delay});
+  const FakeResponse(
+    this.statusCode,
+    this.body, {
+    this.delay,
+    this.contentType,
+  });
+
+  /// A page from something in front of the API rather than the API itself.
+  /// Cloudflare's block page is the case that needs it.
+  const FakeResponse.html(this.statusCode, String page)
+    : body = page,
+      delay = null,
+      contentType = 'text/html; charset=UTF-8';
 
   final int statusCode;
   final Object? body;
+
+  /// Overrides the JSON content type, and sends [body] as it is.
+  final String? contentType;
 
   /// Allows concurrent requests to overlap in the single-renewal tests.
   final Duration? delay;

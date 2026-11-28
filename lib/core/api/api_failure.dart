@@ -181,6 +181,31 @@ final class RateLimitFailure extends ApiFailure {
       refusalCopyFor(l10n, code) ?? l10n.failureRateLimited;
 }
 
+/// Cloudflare answered instead of the API: its firewall or its own rate limit
+/// stopped the request before it reached the backend.
+///
+/// It is told apart from [ForbiddenFailure] because the two mean opposite
+/// things. A 403 from the API is a permission the person does not have; a 403
+/// from the edge says nothing about the person or what they sent, only about
+/// the road. Read as a [ForbiddenFailure], an offline capture blocked at the
+/// edge was parked as if the capture were at fault, and the person was told
+/// they lacked a permission they had.
+///
+/// It is retryable for the same reason: what stopped it sits between the phone
+/// and the server, like a dropped connection, and a capture waiting behind it
+/// stays in the queue instead of being set aside. Each block is reported (see
+/// `blocked_request.dart`), so a block that keeps happening is seen by whoever
+/// runs the firewall rather than only by the person retrying.
+final class EdgeBlockedFailure extends ApiFailure {
+  const EdgeBlockedFailure({required super.code, required super.message});
+
+  @override
+  bool get isRetryable => true;
+
+  @override
+  String operatorMessage(AppLocalizations l10n) => l10n.failureEdgeBlocked;
+}
+
 /// The server failed (5xx).
 final class ServerFailure extends ApiFailure {
   const ServerFailure({

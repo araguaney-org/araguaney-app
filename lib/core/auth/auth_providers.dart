@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../api/dio_client.dart';
+import '../observability/blocked_request.dart';
 import 'auth_interceptor.dart';
 import 'auth_repository.dart';
 import 'session.dart';
@@ -40,7 +41,15 @@ final tokenStorageProvider = Provider<TokenStorage>(
 /// travelled through the same client that carries the interceptor, a 401 during
 /// a renewal would fire another renewal.
 final authDioProvider = Provider<Dio>(
-  (ref) => DioClient.create(appVersion: ref.watch(appVersionProvider)),
+  (ref) => DioClient.create(
+    appVersion: ref.watch(appVersionProvider),
+    blockedRequests: ref.watch(blockedRequestReporterProvider),
+  ),
+);
+
+/// One reporter for both clients, so a block seen by either is reported once.
+final blockedRequestReporterProvider = Provider<BlockedRequestReporter>(
+  (ref) => BlockedRequestReporter(),
 );
 
 final authRepositoryProvider = Provider<AuthRepository>(
@@ -100,6 +109,7 @@ final apiDioProvider = Provider<Dio>((ref) {
   final controller = ref.read(sessionControllerProvider.notifier);
   return DioClient.create(
     appVersion: ref.watch(appVersionProvider),
+    blockedRequests: ref.watch(blockedRequestReporterProvider),
     interceptors: [
       AuthInterceptor(
         readAccessToken: () => controller.accessToken,

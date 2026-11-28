@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
 
 import '../config/app_config.dart';
+import '../observability/blocked_request.dart';
 import 'api_error_mapper.dart';
+import 'api_failure.dart';
 
 /// Builds the `Dio` the whole application uses.
 ///
@@ -16,6 +18,7 @@ abstract final class DioClient {
   static Dio create({
     required String appVersion,
     List<Interceptor> interceptors = const [],
+    BlockedRequestReporter? blockedRequests,
   }) {
     final dio = Dio(
       BaseOptions(
@@ -41,14 +44,27 @@ abstract final class DioClient {
       // about dio.
       ..add(
         InterceptorsWrapper(
-          onError: (error, handler) => handler.reject(
-            DioException(
-              requestOptions: error.requestOptions,
-              response: error.response,
-              type: error.type,
-              error: ApiErrorMapper.fromDioException(error),
-            ),
-          ),
+          onError: (error, handler) {
+            final failure = ApiErrorMapper.fromDioException(error);
+            // Reported here, where the request is still at hand: past this
+            // point only the failure travels, and it no longer knows which
+            // operation was stopped.
+            if (failure is EdgeBlockedFailure) {
+              blockedRequests?.report(
+                status: error.response?.statusCode ?? 0,
+                method: error.requestOptions.method,
+                path: error.requestOptions.uri.path,
+              );
+            }
+            handler.reject(
+              DioException(
+                requestOptions: error.requestOptions,
+                response: error.response,
+                type: error.type,
+                error: failure,
+              ),
+            );
+          },
         ),
       );
 

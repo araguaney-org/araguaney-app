@@ -36,9 +36,21 @@ abstract final class ApiErrorMapper {
           error.response?.statusCode,
           error.response?.data,
           fallbackMessage: error.message,
+          contentType: error.response?.headers.value(Headers.contentTypeHeader),
         );
     }
   }
+
+  /// Whether Cloudflare answered instead of the API.
+  ///
+  /// The API always answers JSON and Cloudflare's block page is HTML, so an
+  /// explicit HTML type on a 403 or a 429 is what is required — not the mere
+  /// absence of JSON, which a response without a header would also show. It is
+  /// the same test the web applies in `blocked-request.ts`. Unlike the browser,
+  /// the phone is not held back by CORS and always reads the status.
+  static bool isEdgeResponse(int? statusCode, String? contentType) =>
+      (statusCode == 403 || statusCode == 429) &&
+      (contentType ?? '').toLowerCase().contains('text/html');
 
   /// Translates anything that was caught.
   ///
@@ -61,7 +73,14 @@ abstract final class ApiErrorMapper {
     int? statusCode,
     Object? body, {
     String? fallbackMessage,
+    String? contentType,
   }) {
+    if (isEdgeResponse(statusCode, contentType)) {
+      return EdgeBlockedFailure(
+        code: statusCode == 429 ? 'EDGE_RATE_LIMITED' : 'EDGE_BLOCKED',
+        message: 'Blocked at the edge ($statusCode)',
+      );
+    }
     final envelope = _readEnvelope(body);
     final code = envelope?['code'] as String? ?? _defaultCode(statusCode);
     final message =

@@ -343,6 +343,25 @@ void main() {
       expect(report.stoppedBy?.isRetryable, isTrue);
     });
 
+    test('a block at the edge keeps the capture in the queue', () async {
+      // Cloudflare's 403 says nothing about the capture. Parked as a refusal,
+      // it was set aside as if the person lacked a permission.
+      await queue.enqueue(draft: draftWith(), userId: 'user-1');
+      final adapter = FakeHttpAdapter(
+        (_) => const FakeResponse.html(403, '<html>Cloudflare</html>'),
+      );
+
+      final report = await syncOn(adapter).flush('user-1');
+
+      expect(report.parked, 0);
+      expect(report.remaining, 1);
+      expect(report.stoppedBy?.isRetryable, isTrue);
+      expect(
+        (await db.captureQueueDao.findById('capture-1'))?.status,
+        QueuedCaptureStatus.pending,
+      );
+    });
+
     test('an expired session does not park anything', () async {
       // A 401 says nothing bad about the capture: it says the session expired.
       await queue.enqueue(draft: draftWith(), userId: 'user-1');
