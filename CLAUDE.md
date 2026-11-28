@@ -72,8 +72,8 @@ sobre la API `/v1` del backend:
 | HTTP | `dio` + cliente Dart **generado** del snapshot OpenAPI vendoreado en `api/openapi.json` |
 | DB local | Drift (SQLite tipado): cache de lectura + cola de captura offline |
 | Auth | JWT del backend; refresh token en Keychain/Keystore (`flutter_secure_storage`), access token solo en memoria; interceptor que rota en 401 |
-| Push | Firebase Cloud Messaging detrás de una interfaz propia; el sabor `foss` compila sin Firebase |
-| QR | `mobile_scanner` |
+| Push | Firebase Cloud Messaging detrás de una interfaz propia; la variante `foss` (`tool/foss/apply.sh`) lo quita |
+| QR | `mobile_scanner` (ML Kit) detrás de tipos propios; solo `scanner_engine.dart` lo importa. La variante `foss` lo cambia por `flutter_zxing` (zxing-cpp). Ver `docs/release/foss.md` |
 | Errores | Sentry Flutter |
 | Sabores | `dev` / `prod` (y `foss`) vía `--dart-define` |
 
