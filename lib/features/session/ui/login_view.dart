@@ -202,10 +202,10 @@ class _RegisterCenterLink extends ConsumerWidget {
 
     return TextButton(
       onPressed: () async {
-        // The only link in the application that opens inside. It is a public
-        // page, it asks for no password, and whoever taps it stays on the
-        // sign-in screen: the back button brings them here instead of leaving
-        // the application in the background.
+        // It opens inside, like the legal documents in the terms sheet. It is
+        // a public page, it asks for no password, and whoever taps it stays on
+        // the sign-in screen: the back button brings them here instead of
+        // leaving the application in the background.
         final opened = await ref.read(openLinkProvider)(
           url,
           target: LinkTarget.inAppBrowser,
