@@ -32,7 +32,8 @@ Map<String, Object?> inviteJson({
   'center_id': 'c-1',
   'label': label,
   'requires_approval': requiresApproval,
-  'expires_at': '2027-05-27T00:00:00Z',
+  // Only a link without approval expires; the server refuses the other way.
+  'expires_at': requiresApproval ? null : '2026-12-28T00:00:00Z',
   'max_uses': maxUses,
   'use_count': useCount,
   'revoked_at': status == 'REVOKED' ? '2026-11-28T00:00:00Z' : null,
@@ -84,6 +85,9 @@ void main() {
         }
         if (path.endsWith('/revoke')) {
           return FakeResponse(200, inviteJson(status: 'REVOKED'));
+        }
+        if (path.endsWith('/reactivate')) {
+          return FakeResponse(200, inviteJson());
         }
         return FakeResponse(200, requestJson());
       }
@@ -221,22 +225,69 @@ void main() {
       find.text('Agotado · 10 de 10 usos · Entra directo'),
       findsOneWidget,
     );
-    // Only a working link can be paused.
-    expect(find.text('Pausar'), findsOneWidget);
+    // Only a working link can be deactivated.
+    expect(find.text('Desactivar'), findsOneWidget);
   });
 
-  testWidgets('pausing a link asks first, then stops it', (tester) async {
+  testWidgets('deactivating a link asks first, then stops it', (tester) async {
     await pumpInvites(tester, invites: [inviteJson()]);
 
-    await tester.tap(find.text('Pausar'));
+    await tester.tap(find.text('Desactivar'));
     await tester.pumpAndSettle();
-    expect(find.text('¿Pausar este link?'), findsOneWidget);
+    expect(find.text('¿Desactivar este link?'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'Pausar'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Desactivar'));
     await tester.pumpAndSettle();
 
     expect(posts().single.path, endsWith('/v1/centers/c-1/invites/i-1/revoke'));
-    expect(find.text('Link pausado.'), findsOneWidget);
+    expect(find.text('Link desactivado.'), findsOneWidget);
+  });
+
+  testWidgets('a deactivated link can be turned back on, same code', (
+    tester,
+  ) async {
+    await pumpInvites(tester, invites: [inviteJson(status: 'REVOKED')]);
+
+    expect(find.textContaining('Desactivado'), findsOneWidget);
+    await tester.tap(find.text('Reactivar'));
+    await tester.pumpAndSettle();
+
+    expect(
+      posts().single.path,
+      endsWith('/v1/centers/c-1/invites/i-1/reactivate'),
+    );
+    expect(find.textContaining('el mismo código'), findsOneWidget);
+  });
+
+  testWidgets('reactivating what a higher rank deactivated says why not', (
+    tester,
+  ) async {
+    // The list cannot tell who deactivated a link, so the button is offered
+    // and the refusal is where it is said.
+    await pumpInvites(
+      tester,
+      invites: [inviteJson(status: 'REVOKED')],
+      actionResponse: FakeResponse(403, {
+        'error': {'code': 'DECIDED_BY_HIGHER_ROLE', 'message': 'Forbidden'},
+      }),
+    );
+
+    await tester.tap(find.text('Reactivar'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('rol superior'), findsOneWidget);
+  });
+
+  testWidgets('a link without approval says when it expires', (tester) async {
+    await pumpInvites(
+      tester,
+      invites: [
+        inviteJson(requiresApproval: false),
+        inviteJson(id: 'i-2', label: 'Puerta'),
+      ],
+    );
+
+    expect(find.textContaining('Vence el'), findsOneWidget);
   });
 
   testWidgets('a new link asks no duration and approves by default', (
@@ -246,7 +297,8 @@ void main() {
 
     await tester.tap(find.text('Nuevo link'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('días'), findsNothing);
+    // Two fields, name and use limit: no duration is asked for.
+    expect(find.byType(TextFormField), findsNWidgets(2));
 
     await tester.tap(find.text('Crear link'));
     await tester.pumpAndSettle();
@@ -255,6 +307,25 @@ void main() {
     expect(posts().single.path, endsWith('/v1/centers/c-1/invites'));
     expect(body['requires_approval'], isTrue);
     expect(body['max_uses'], isNull);
+    // Sent as null on purpose: leaving it out means the server's thirty days.
+    expect(body.containsKey('expires_in_days'), isTrue);
+    expect(body['expires_in_days'], isNull);
+  });
+
+  testWidgets('a link without approval is made to expire', (tester) async {
+    // The server refuses an open-ended link that lets people in unseen.
+    await pumpInvites(tester);
+
+    await tester.tap(find.text('Nuevo link'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Crear link'));
+    await tester.pumpAndSettle();
+
+    final body = jsonDecode(jsonEncode(posts().single.data)) as Map;
+    expect(body['requires_approval'], isFalse);
+    expect(body['expires_in_days'], 30);
   });
 
   testWidgets('the new link is shown once, as a QR, and can be shared', (

@@ -26,9 +26,10 @@ final class InvitesRefused<T> extends InvitesOutcome<T> {
 
 /// What a coordinator asks for when making a link.
 ///
-/// There is no duration: a link lasts until somebody pauses it. A printed QR
-/// taped to the centre's door is the case this exists for, and a code that
-/// quietly stops working one morning is a volunteer turned away at the door.
+/// There is no duration to choose: a link lasts until somebody pauses it. A
+/// printed QR taped to the centre's door is the case this exists for, and a
+/// code that quietly stops working one morning is a volunteer turned away at
+/// the door. The one exception is a link without approval, below.
 typedef InviteDraft = ({String? label, int? maxUses, bool requiresApproval});
 
 /// A centre's invitation links and the requests they produce.
@@ -45,10 +46,11 @@ class CenterInvitesRepository {
 
   final CenterInvitesApi _api;
 
-  /// The backend still asks for a duration. Until it accepts none, a link is
-  /// made with the longest one it takes, which is the closest thing to «until
-  /// somebody pauses it».
-  static const longestDurationDays = 180;
+  /// A link that lets people in without anybody approving them cannot be
+  /// open-ended: the server refuses that combination, and the owner agreed.
+  /// So such a link lasts this long, and every other one lasts until somebody
+  /// pauses it.
+  static const directJoinDurationDays = 30;
 
   Future<InvitesOutcome<List<CenterInviteOut>>> invites(String centerId) =>
       _guard(
@@ -65,7 +67,9 @@ class CenterInvitesRepository {
     () => _api.createInviteV1CentersCenterIdInvitesPost(
       centerId: centerId,
       body: CenterInviteCreate(
-        expiresInDays: longestDurationDays,
+        // `null` sent on purpose: omitting it means the server's default of
+        // thirty days, which is what an old client gets.
+        expiresInDays: draft.requiresApproval ? null : directJoinDurationDays,
         label: draft.label,
         maxUses: draft.maxUses,
         requiresApproval: draft.requiresApproval,
@@ -78,6 +82,19 @@ class CenterInvitesRepository {
     String inviteId,
   ) => _guard(
     () => _api.revokeInviteV1CentersCenterIdInvitesInviteIdRevokePost(
+      centerId: centerId,
+      inviteId: inviteId,
+    ),
+  );
+
+  /// Turning a paused link back on. **Same token, same QR**: whatever was
+  /// printed works again. Refused when a higher rank paused it, which the list
+  /// cannot tell.
+  Future<InvitesOutcome<CenterInviteOut>> reactivate(
+    String centerId,
+    String inviteId,
+  ) => _guard(
+    () => _api.reactivateInviteV1CentersCenterIdInvitesInviteIdReactivatePost(
       centerId: centerId,
       inviteId: inviteId,
     ),

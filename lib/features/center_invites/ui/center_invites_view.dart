@@ -95,6 +95,21 @@ class _CenterInvitesViewState extends ConsumerState<CenterInvitesView> {
     }
   }
 
+  Future<void> _reactivate(CenterInviteOut invite) async {
+    final centerId = ref.read(actingCenterIdProvider);
+    if (centerId == null) return;
+    final l10n = context.l10n;
+    final outcome = await _run(
+      invite.id,
+      () => _repository.reactivate(centerId, invite.id),
+    );
+    if (!mounted) return;
+    if (outcome is InvitesRead) {
+      ref.invalidate(centerInvitesProvider);
+      _say(l10n.inviteReactivated);
+    }
+  }
+
   Future<void> _approve(CenterJoinRequestOut request) async {
     final centerId = ref.read(actingCenterIdProvider);
     if (centerId == null) return;
@@ -232,6 +247,11 @@ class _CenterInvitesViewState extends ConsumerState<CenterInvitesView> {
                 onPause: invite.status == 'ACTIVE'
                     ? () => _pause(invite)
                     : null,
+                // Offered on every deactivated link: whether a higher rank
+                // deactivated it is not in the list, and the refusal says so.
+                onReactivate: invite.status == 'REVOKED'
+                    ? () => _reactivate(invite)
+                    : null,
               ),
             ),
           ],
@@ -333,11 +353,17 @@ class _RequestCard extends StatelessWidget {
 }
 
 class _InviteTile extends StatelessWidget {
-  const _InviteTile({required this.invite, required this.busy, this.onPause});
+  const _InviteTile({
+    required this.invite,
+    required this.busy,
+    this.onPause,
+    this.onReactivate,
+  });
 
   final CenterInviteOut invite;
   final bool busy;
   final VoidCallback? onPause;
+  final VoidCallback? onReactivate;
 
   @override
   Widget build(BuildContext context) {
@@ -359,6 +385,14 @@ class _InviteTile extends StatelessWidget {
             l10n.inviteNeedsApproval
           else
             l10n.inviteDirect,
+          // Only links without approval expire; the others last until
+          // somebody deactivates them, so there is nothing to say.
+          if (invite.expiresAt case final expires? when active)
+            l10n.inviteExpiresOn(
+              MaterialLocalizations.of(
+                context,
+              ).formatMediumDate(expires.toLocal()),
+            ),
         ].join(' · '),
       ),
       trailing: busy
@@ -366,9 +400,14 @@ class _InviteTile extends StatelessWidget {
               dimension: 24,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : onPause == null
-          ? null
-          : TextButton(onPressed: onPause, child: Text(l10n.invitePauseAction)),
+          : onPause != null
+          ? TextButton(onPressed: onPause, child: Text(l10n.invitePauseAction))
+          : onReactivate != null
+          ? TextButton(
+              onPressed: onReactivate,
+              child: Text(l10n.inviteReactivateAction),
+            )
+          : null,
     );
   }
 }

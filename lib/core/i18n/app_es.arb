@@ -3575,7 +3575,7 @@
   "@inviteStatusExpired": {
     "description": "Status of a link."
   },
-  "inviteStatusRevoked": "Pausado",
+  "inviteStatusRevoked": "Desactivado",
   "@inviteStatusRevoked": {
     "description": "Status of a link a coordinator stopped."
   },
@@ -3583,19 +3583,19 @@
   "@inviteStatusExhausted": {
     "description": "Status of a link that reached its use limit."
   },
-  "invitePauseAction": "Pausar",
+  "invitePauseAction": "Desactivar",
   "@invitePauseAction": {
     "description": "Stops a link from working."
   },
-  "invitePauseConfirmTitle": "¿Pausar este link?",
+  "invitePauseConfirmTitle": "¿Desactivar este link?",
   "@invitePauseConfirmTitle": {
     "description": "Confirmation dialog title."
   },
-  "invitePauseExplanation": "Quien lo abra verá que ya no sirve. Las solicitudes que ya llegaron siguen aquí.",
+  "invitePauseExplanation": "Quien lo abra verá que ya no sirve. Puedes reactivarlo después y el mismo código vuelve a funcionar.",
   "@invitePauseExplanation": {
     "description": "Confirmation dialog body."
   },
-  "invitePaused": "Link pausado.",
+  "invitePaused": "Link desactivado.",
   "@invitePaused": {
     "description": "Snackbar after pausing."
   },
@@ -3627,7 +3627,7 @@
   "@inviteRequiresApprovalLabel": {
     "description": "Switch label."
   },
-  "inviteRequiresApprovalHelper": "Si lo apagas, quien confirme su correo entra directo como voluntario.",
+  "inviteRequiresApprovalHelper": "Si lo apagas, quien confirme su correo entra directo como voluntario, y el link vence a los 30 días.",
   "@inviteRequiresApprovalHelper": {
     "description": "Switch helper."
   },
@@ -3713,5 +3713,89 @@
   "refusalCenterInactive": "Este centro está desactivado y no puede sumar personas.",
   "@refusalCenterInactive": {
     "description": "Refusal CENTER_INACTIVE."
+  },
+  "inviteReactivateAction": "Reactivar",
+  "@inviteReactivateAction": {
+    "description": "Turns a deactivated link back on."
+  },
+  "inviteReactivated": "Link activo de nuevo: el mismo código vuelve a servir.",
+  "@inviteReactivated": {
+    "description": "Snackbar after reactivating."
+  },
+  "inviteExpiresOn": "Vence el {date}",
+  "@inviteExpiresOn": {
+    "description": "Line on a link that has an expiry date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDeactivateAction": "Desactivar acceso",
+  "@memberDeactivateAction": {
+    "description": "Menu action on a team member."
+  },
+  "memberActivateAction": "Reactivar acceso",
+  "@memberActivateAction": {
+    "description": "Menu action on a deactivated team member."
+  },
+  "memberDeactivateConfirmTitle": "¿Desactivar a {name}?",
+  "@memberDeactivateConfirmTitle": {
+    "description": "Confirmation dialog title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDeactivateExplanation": "Deja de poder entrar y se cierran sus sesiones abiertas. Su historial se conserva y puedes reactivarlo después.",
+  "@memberDeactivateExplanation": {
+    "description": "Confirmation dialog body."
+  },
+  "memberDeactivated": "{name} ya no puede entrar.",
+  "@memberDeactivated": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberActivated": "{name} puede volver a entrar.",
+  "@memberActivated": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberActionsTooltip": "Opciones",
+  "@memberActionsTooltip": {
+    "description": "Tooltip of a team member's menu."
+  },
+  "refusalDecidedByHigherRole": "Lo desactivó alguien con un rol superior, y solo ese nivel puede reactivarlo.",
+  "@refusalDecidedByHigherRole": {
+    "description": "Refusal DECIDED_BY_HIGHER_ROLE."
+  },
+  "refusalCannotChangeSelf": "No puedes cambiar el acceso de tu propia cuenta.",
+  "@refusalCannotChangeSelf": {
+    "description": "Refusal CANNOT_CHANGE_SELF."
+  },
+  "refusalInviteExpired": "Ese link ya venció: crea uno nuevo.",
+  "@refusalInviteExpired": {
+    "description": "Refusal INVITE_EXPIRED."
+  },
+  "refusalInviteExhausted": "Ese link ya llegó a su límite de usos: crea uno nuevo.",
+  "@refusalInviteExhausted": {
+    "description": "Refusal INVITE_EXHAUSTED."
+  },
+  "refusalExpiryRequired": "Un link sin aprobación tiene que vencer.",
+  "@refusalExpiryRequired": {
+    "description": "Refusal EXPIRY_REQUIRED."
+  },
+  "refusalUserNotFound": "Esa persona ya no está en este centro.",
+  "@refusalUserNotFound": {
+    "description": "Refusal USER_NOT_FOUND."
   }
 }

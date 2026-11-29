@@ -8,9 +8,11 @@ import '../data/center_invites_repository.dart';
 /// Making an invitation link.
 ///
 /// Three questions and none of them required. **There is no duration**: the
-/// owner decided a link lasts until somebody pauses it, because the case it is
-/// for is a QR printed and taped up at the centre. The role is not asked
-/// either: whoever joins through a link is a volunteer, always.
+/// owner decided a link lasts until somebody deactivates it, because the case
+/// it is for is a QR printed and taped up at the centre. The exception is a
+/// link without approval, which expires after a fixed time; the switch's
+/// helper says so. The role is not asked either: whoever joins through a link
+/// is a volunteer, always.
 class CreateInviteSheet extends StatefulWidget {
   const CreateInviteSheet({super.key});
 

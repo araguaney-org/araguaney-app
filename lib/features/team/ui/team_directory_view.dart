@@ -62,12 +62,81 @@ class TeamDirectoryView extends ConsumerWidget {
     _report(context, ref, outcome);
   }
 
-  void _report(BuildContext context, WidgetRef ref, TeamOutcome outcome) {
+  Future<void> _deactivate(
+    BuildContext context,
+    WidgetRef ref,
+    UserOut person,
+  ) async {
+    final centerId = ref.read(actingCenterIdProvider);
+    if (centerId == null) return;
+    final name = person.fullName ?? person.username;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(context.l10n.memberDeactivateConfirmTitle(name)),
+        content: Text(context.l10n.memberDeactivateExplanation),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(context.l10n.memberDeactivateAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    final outcome = await ref
+        .read(teamRepositoryProvider)
+        .deactivate(centerId: centerId, userId: person.id);
+    if (!context.mounted) return;
+    _report(context, ref, outcome, name: name);
+  }
+
+  Future<void> _activate(
+    BuildContext context,
+    WidgetRef ref,
+    UserOut person,
+  ) async {
+    final centerId = ref.read(actingCenterIdProvider);
+    if (centerId == null) return;
+    final outcome = await ref
+        .read(teamRepositoryProvider)
+        .activate(centerId: centerId, userId: person.id);
+    if (!context.mounted) return;
+    _report(context, ref, outcome, name: person.fullName ?? person.username);
+  }
+
+  /// Whether this session may turn somebody's access off or on. It copies the
+  /// server's rule only to avoid offering what it would refuse: coordination
+  /// over volunteers, a national administration over coordination too, and
+  /// never over oneself. The server still decides, including the case a list
+  /// cannot see — somebody a higher rank deactivated.
+  static bool _canChangeAccess(
+    UserOut person, {
+    required String? me,
+    required bool national,
+  }) =>
+      person.id != me &&
+      (person.centerRole == 'volunteer' ||
+          (national && person.centerRole == 'coordinator'));
+
+  void _report(
+    BuildContext context,
+    WidgetRef ref,
+    TeamOutcome outcome, {
+    String name = '',
+  }) {
     switch (outcome) {
       case TeamChanged(:final notice):
         final text = switch (notice) {
           TeamNotice.invited => context.l10n.invitationSent,
           TeamNotice.accessResent => context.l10n.accessResent,
+          TeamNotice.deactivated => context.l10n.memberDeactivated(name),
+          TeamNotice.activated => context.l10n.memberActivated(name),
           null => null,
         };
         ref.invalidate(centerUsersProvider);
@@ -88,6 +157,9 @@ class TeamDirectoryView extends ConsumerWidget {
     final people = ref.watch(centerUsersProvider);
     final canManage = ref.watch(isCenterCoordinatorProvider);
     final hasCenter = ref.watch(actingCenterIdProvider) != null;
+    // Read only for whoever manages: the session is not needed to read a team.
+    final me = canManage ? ref.watch(sessionUserIdProvider) : null;
+    final national = canManage && ref.watch(isNationalAdminProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -127,12 +199,24 @@ class TeamDirectoryView extends ConsumerWidget {
           AsyncData(:final value) => ListView.separated(
             itemCount: value.length,
             separatorBuilder: (_, _) => const Divider(height: 1),
-            itemBuilder: (context, index) => _Person(
-              person: value[index],
-              onReinvite: canManage
-                  ? () => _reinvite(context, ref, value[index])
-                  : null,
-            ),
+            itemBuilder: (context, index) {
+              final person = value[index];
+              final changesAccess =
+                  canManage &&
+                  _canChangeAccess(person, me: me, national: national);
+              return _Person(
+                person: person,
+                onReinvite: canManage
+                    ? () => _reinvite(context, ref, person)
+                    : null,
+                onDeactivate: changesAccess && person.isActive
+                    ? () => _deactivate(context, ref, person)
+                    : null,
+                onActivate: changesAccess && !person.isActive
+                    ? () => _activate(context, ref, person)
+                    : null,
+              );
+            },
           ),
           AsyncError(:final error) => _Message(
             ApiErrorMapper.fromAny(error).operatorMessage(context.l10n),
@@ -145,10 +229,17 @@ class TeamDirectoryView extends ConsumerWidget {
 }
 
 class _Person extends StatelessWidget {
-  const _Person({required this.person, this.onReinvite});
+  const _Person({
+    required this.person,
+    this.onReinvite,
+    this.onDeactivate,
+    this.onActivate,
+  });
 
   final UserOut person;
   final VoidCallback? onReinvite;
+  final VoidCallback? onDeactivate;
+  final VoidCallback? onActivate;
 
   @override
   Widget build(BuildContext context) => ListTile(
@@ -163,15 +254,36 @@ class _Person extends StatelessWidget {
         if (!person.isActive) context.l10n.accountDisabledTag,
       ].join(' · '),
     ),
-    // Resending the access is not offered on a deactivated account: the server
-    // refuses it, and activating it is desk work.
-    trailing: onReinvite != null && person.isActive
-        ? IconButton(
+    trailing: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Resending the access is not offered on a deactivated account: the
+        // server refuses it until the account is active again.
+        if (onReinvite != null && person.isActive)
+          IconButton(
             tooltip: context.l10n.resendAccessAction,
             icon: const Icon(Icons.mail_outline),
             onPressed: onReinvite,
-          )
-        : null,
+          ),
+        if (onDeactivate != null || onActivate != null)
+          PopupMenuButton<VoidCallback>(
+            tooltip: context.l10n.memberActionsTooltip,
+            onSelected: (action) => action(),
+            itemBuilder: (context) => [
+              if (onDeactivate case final deactivate?)
+                PopupMenuItem(
+                  value: deactivate,
+                  child: Text(context.l10n.memberDeactivateAction),
+                ),
+              if (onActivate case final activate?)
+                PopupMenuItem(
+                  value: activate,
+                  child: Text(context.l10n.memberActivateAction),
+                ),
+            ],
+          ),
+      ],
+    ),
   );
 }
 

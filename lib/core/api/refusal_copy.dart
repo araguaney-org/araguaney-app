@@ -43,5 +43,13 @@ String? refusalCopyFor(AppLocalizations l10n, String code) => switch (code) {
   'INVITE_NOT_FOUND' => l10n.refusalInviteNotFound,
   'JOIN_REQUEST_NOT_FOUND' => l10n.refusalJoinRequestNotFound,
   'CENTER_INACTIVE' => l10n.refusalCenterInactive,
+  'INVITE_EXPIRED' => l10n.refusalInviteExpired,
+  'INVITE_EXHAUSTED' => l10n.refusalInviteExhausted,
+  'EXPIRY_REQUIRED' => l10n.refusalExpiryRequired,
+  // Turning something back on that a higher rank turned off: from a list there
+  // is no telling who did, so the refusal is the only place it is said.
+  'DECIDED_BY_HIGHER_ROLE' => l10n.refusalDecidedByHigherRole,
+  'CANNOT_CHANGE_SELF' => l10n.refusalCannotChangeSelf,
+  'USER_NOT_FOUND' => l10n.refusalUserNotFound,
   _ => null,
 };
