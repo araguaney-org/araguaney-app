@@ -734,6 +734,7 @@
   "languageFollowsPhone": "The phone's",
   "languageNameEs": "Español",
   "languageNameEn": "English",
+  "languageNamePt": "Português",
   "requestsTitle": "Requests",
   "requestsEmpty": "No centre has asked for anything yet.",
   "requestsOpenCount": "{count, plural, =1{One request waiting} other{{count} requests waiting}}",

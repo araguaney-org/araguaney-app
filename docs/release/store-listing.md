@@ -155,6 +155,71 @@ Old phones, bad signal, hands full. Large text, few taps, and nothing that
 cannot be undone without asking first.
 ```
 
+## The Portuguese listing
+
+Added with the Brazilian Portuguese interface. It is entered in the console as
+**Portuguese (Brazil) – pt-BR**, and like the English one it is a translation
+of the decisions above, not new copy. The vocabulary is the application's own:
+*centro de coleta*, *caixa*, *palete*, *remessa*, *registrar*.
+
+### App name (30 characters)
+
+```
+Araguaney
+```
+
+### Short description (80 characters)
+
+```
+Registre doações, escaneie caixas e acompanhe as remessas do seu centro.
+```
+
+Seventy-one characters. The same three things, in the same order.
+
+### Full description
+
+```
+Araguaney é o aplicativo móvel da plataforma de logística humanitária de mesmo
+nome. Foi feito para quem trabalha em um centro de coleta: registrar o que
+chega, lacrar em caixas, montar paletes e despachar remessas.
+
+PARA QUE SERVE
+
+· Registrar uma doação no balcão, com ou sem conexão.
+· Escanear o código QR de uma caixa, de um palete ou de uma doação anunciada.
+· Encontrar um produto pelo código de barras da embalagem.
+· Acompanhar uma remessa desde que é aberta até o registro do que chegou.
+· Ver como vai a campanha: estoque por categoria, perdas, peso.
+
+SEM CONEXÃO
+
+Registrar uma doação funciona até no subsolo. O que foi registrado fica no
+celular e é enviado sozinho quando o sinal voltar, uma única vez — nunca duas,
+por mais que se tente de novo.
+
+A consulta também funciona: o catálogo e as caixas do centro são baixados para
+serem vistos sem sinal.
+
+Todo o resto precisa de conexão, e o aplicativo avisa em vez de falhar: lacrar
+uma caixa, fechar um palete ou despachar uma remessa são decisões que duas
+pessoas podem estar tomando ao mesmo tempo em dois celulares.
+
+PARA QUEM É
+
+Você precisa de uma conta em um centro de coleta que já usa o Araguaney. Este
+aplicativo não cria contas e não é aberto ao público; se o seu centro ainda não
+está cadastrado, o aplicativo mostra onde solicitar.
+
+FEITO PARA CONDIÇÕES REAIS
+
+Celulares antigos, sinal ruim, mãos ocupadas. Letra grande, poucos toques e
+nada que não possa ser desfeito sem perguntar antes.
+```
+
+The public pages it links to — terms, privacy, the centre application form —
+exist in Spanish and English only, so a Portuguese reader is sent to the
+Spanish ones. That is the web's to change, not this listing's.
+
 ## Graphics
 
 | Asset | Size | Where it comes from |

@@ -117,10 +117,11 @@ log is work that helps nobody and hides the string you are searching for.
 | 4 | The screen strings | 457 keys, including the ones that interpolate and the counts, which are ICU plurals. | 🔴 High | ✅ Done |
 | 5 | Keys and descriptions in English | Named for what the string does rather than derived from the sentence, which stops describing its value the moment the sentence is edited. | 🟠 Medium | ✅ Done |
 | 6 | `app_en.arb` | The 717 strings in English, complete before the locale was declared. | 🔴 High | ✅ Done |
-| 7 | `app_pt.arb` | **Not written.** It needs a reader who speaks it — see below. | 🔴 High | ⬜ Pending |
+| 7 | `app_pt.arb` | Brazilian Portuguese, every key, written on 2026-11-28 against a shared glossary. Native review pending — see below. | 🔴 High | ✅ Done |
 | 8 | Choosing a language | A setting in the profile, defaulting to the phone. | 🟠 Medium | ✅ Done |
 | 9 | The server's half | Answered by two languages existing: codes, not translated messages. | 🟠 Medium | ✅ Done |
-| 10 | The store listing | The English listing, beside the Spanish one it translates. | 🟢 Low | ✅ Done |
+| 10 | The store listing | The English listing, beside the Spanish one it translates; the Portuguese one since 2026-11-28. | 🟢 Low | ✅ Done |
+| 11 | A native reading of the Portuguese | Somebody who speaks Brazilian Portuguese reads the application end to end and corrects what does not sound like a person. | 🟠 Medium | ⬜ Pending |
 
 ## Two languages, and the second one arrived whole
 
@@ -154,22 +155,29 @@ instead — with the same value in both files, on purpose. That is the first
 exception to «every string is translated», and it is a real one rather than a
 convenience.
 
-## Portuguese is still not written, and that is the decision
+## Portuguese, written and not yet read by a native speaker
 
-The Spanish in this application is written with care: «No es tu contraseña» is a
-decision, and so is refusing to name a threshold. A translation that keeps the
+Until 2026-11-28 this section said Portuguese would not be written until
+somebody who speaks it could read it, because a translation that keeps the
 meaning and loses the judgement reads like a product that does not know why it
-says what it says.
+says what it says. The owner decided otherwise: Brazilian Portuguese is
+declared now, and the native reading is a task of its own (task 11).
 
-Writing 717 Portuguese strings is easy. Knowing whether they sound like a person
-is not, and it cannot be checked from here. So the file does not exist yet:
-**declaring a language nobody has read would break the rule this phase is built
-on** — that nothing is offered half-done — in a way that is invisible from
-inside, which is the worst kind.
+What keeps it from being half done is the same thing that kept English whole:
 
-The English is in the same position in one respect and not in another: it can be
-verified against the Spanish by anybody in this repository, and the audience for
-it —donors, partner organisations— is one somebody here can read for.
+- **Every key exists.** `test/core/i18n/language_test.dart` reads each ARB file
+  from disk and fails if one has a key the template lacks, lacks one it has, or
+  changes a placeholder. `gen-l10n` alone would only warn and fall back.
+- **One vocabulary.** The translation was written against a glossary
+  (*centro de coleta*, *caixa*, *palete*, *remessa*, *registrar*, *ocorrência*,
+  *verificação em duas etapas*) and the statuses agree in gender with what they
+  describe: a pallet is *fechado*, a shipment *fechada*.
+- **Brazilian, not European.** *Você*, *celular*, *e-mail*: the people most
+  likely to need it are in Brazil.
+
+The public pages — terms, privacy, the centre application — exist in Spanish
+and English only, so a Portuguese reader is sent to the Spanish ones. Adding
+Portuguese to the web belongs to the other repository.
 
 ## What the sweep missed, and what now catches it
 
