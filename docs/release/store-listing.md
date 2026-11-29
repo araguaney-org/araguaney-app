@@ -217,8 +217,10 @@ nada que não possa ser desfeito sem perguntar antes.
 ```
 
 The public pages it links to — terms, privacy, the centre application form —
-exist in Spanish and English only, so a Portuguese reader is sent to the
-Spanish ones. That is the web's to change, not this listing's.
+exist in Portuguese since 2026-11-28 (`/pt/termos`, `/pt/privacidade`,
+`/pt/cadastrar-centro`), and the application opens those for a Portuguese
+reader. The legal texts there are a courtesy translation in which the Spanish
+prevails.
 
 ## Graphics
 

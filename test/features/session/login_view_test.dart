@@ -191,8 +191,20 @@ void main() {
       expect(opened, ['http://localhost:3000/en/register-center']);
     });
 
-    testWidgets('any other language falls back to Spanish', (tester) async {
+    testWidgets('a phone in Portuguese reaches the Portuguese form', (
+      tester,
+    ) async {
       tester.platformDispatcher.localeTestValue = const Locale('pt', 'BR');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+
+      final opened = <String>[];
+      await tapLink(tester, opened);
+
+      expect(opened, ['http://localhost:3000/pt/cadastrar-centro']);
+    });
+
+    testWidgets('any other language falls back to Spanish', (tester) async {
+      tester.platformDispatcher.localeTestValue = const Locale('fr');
       addTearDown(tester.platformDispatcher.clearLocaleTestValue);
 
       final opened = <String>[];

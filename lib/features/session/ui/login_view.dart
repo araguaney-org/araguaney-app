@@ -188,9 +188,11 @@ class _RegisterCenterLink extends ConsumerWidget {
   /// to this one.
   static String _formUrl(String languageCode) {
     final base = AppConfig.webBaseUrl.replaceAll(RegExp(r'/+$'), '');
-    return languageCode == 'en'
-        ? '$base/en/register-center'
-        : '$base/registrar-centro';
+    return switch (languageCode) {
+      'en' => '$base/en/register-center',
+      'pt' => '$base/pt/cadastrar-centro',
+      _ => '$base/registrar-centro',
+    };
   }
 
   @override

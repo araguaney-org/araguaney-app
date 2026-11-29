@@ -44,15 +44,16 @@ class TermsSheet extends StatelessWidget {
   /// The base is the build's own web, as for a box's QR, so a fork or the
   /// development build sends people to its own pages.
   ///
-  /// **Portuguese gets the Spanish documents.** The web publishes them in two
-  /// languages and a translated legal text is not something this client can
-  /// write; of the two that exist, Spanish is the one a Portuguese reader is
-  /// closer to.
+  /// Portuguese has its own prefix and slugs too. The web marks those texts as
+  /// a courtesy translation in which the Spanish prevails; the version being
+  /// accepted is the same in every language.
   static ({String terms, String privacy}) urlsFor(String languageCode) {
     final base = AppConfig.webBaseUrl.replaceAll(RegExp(r'/+$'), '');
-    return languageCode == 'en'
-        ? (terms: '$base/en/terms', privacy: '$base/en/privacy')
-        : (terms: '$base/terminos', privacy: '$base/aviso-de-privacidad');
+    return switch (languageCode) {
+      'en' => (terms: '$base/en/terms', privacy: '$base/en/privacy'),
+      'pt' => (terms: '$base/pt/termos', privacy: '$base/pt/privacidade'),
+      _ => (terms: '$base/terminos', privacy: '$base/aviso-de-privacidad'),
+    };
   }
 
   @override
