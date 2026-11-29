@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/boxes/data/boxes_providers.dart';
 import '../../features/catalog/data/catalog_providers.dart';
 import '../../features/intake/data/intake_providers.dart';
+import '../center/center_providers.dart';
 import '../connectivity/connectivity_controller.dart';
 import 'sync_outcome.dart';
 
@@ -35,7 +36,9 @@ class SyncCoordinator {
     try {
       final outcomes = await Future.wait([
         _ref.read(catalogRepositoryProvider).refresh(),
-        _ref.read(boxesRepositoryProvider).refresh(),
+        _ref
+            .read(boxesRepositoryProvider)
+            .refresh(centerId: _ref.read(writeCenterIdProvider)),
       ]);
       report(outcomes);
       await _flushQueue();
@@ -93,6 +96,12 @@ final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
         next != ConnectivityStatus.offline) {
       coordinator.refreshAll();
     }
+  });
+
+  // A national administration that changes its working centre needs that
+  // centre's boxes in the offline window, not the previous one's.
+  ref.listen<String?>(writeCenterIdProvider, (previous, next) {
+    if (next != null && next != previous) coordinator.refreshAll();
   });
 
   return coordinator;

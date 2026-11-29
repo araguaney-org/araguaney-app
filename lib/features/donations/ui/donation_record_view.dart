@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/generated/models/donation_center_out.dart';
 import '../../../core/api/generated/models/donation_item_out.dart';
-import '../../../core/api/generated/models/donation_out.dart';
 import '../../../core/center/center_providers.dart';
 import '../../../core/connectivity/connectivity_controller.dart';
 import '../../../core/i18n/l10n_extension.dart';
@@ -50,7 +50,7 @@ class _DonationRecordViewState extends ConsumerState<DonationRecordView> {
     }
   });
 
-  Future<void> _receive(DonationOut donation) async {
+  Future<void> _receive(DonationCenterOut donation) async {
     setState(() => _receiving = true);
 
     final outcome = await ref
@@ -122,7 +122,7 @@ class _Record extends StatelessWidget {
     required this.onReceive,
   });
 
-  final DonationOut donation;
+  final DonationCenterOut donation;
   final Map<String, String> exceptions;
   final bool offline;
   final bool receiving;
@@ -148,6 +148,11 @@ class _Record extends StatelessWidget {
           label: context.l10n.registeredOnLabel,
           value: formatShortDate(donation.createdAt),
         ),
+        // Who announced it, to confirm at the door that the person handing
+        // the boxes over is the one expected. Only the name: the server sends
+        // it to the centres the donation is for, and null to anybody else.
+        if (donation.donorName case final donor? when donor.isNotEmpty)
+          RecordField(label: context.l10n.donationAnnouncedBy, value: donor),
         if (donation.notes case final notes? when notes.isNotEmpty)
           RecordField(label: context.l10n.notesLabel, value: notes),
         if (donation.atypicalVolume) const _AtypicalVolume(),

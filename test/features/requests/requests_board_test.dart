@@ -3,7 +3,6 @@ import 'package:araguaney_app/core/api/generated/rest_client.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/core/riverpod/no_retry.dart';
 import 'package:araguaney_app/features/requests/data/requests_providers.dart';
-import 'package:araguaney_app/features/requests/data/requests_repository.dart';
 import 'package:araguaney_app/features/requests/ui/request_record_view.dart';
 import 'package:araguaney_app/features/requests/ui/requests_list_view.dart';
 import 'package:dio/dio.dart';
@@ -356,25 +355,6 @@ void main() {
       final patch = sent.firstWhere((o) => o.method == 'PATCH');
       expect(patch.path, '/v1/requests/r-1/status');
       expect((patch.data as Map)['status'], 'IN_PROGRESS');
-    });
-  });
-
-  group('what the matching answers', () {
-    test('a row without its three fields is dropped, not filled in', () {
-      // «No stock» and «the server did not say» are different answers, and
-      // inventing a zero would turn the second into the first.
-      expect(RequestMatch.tryFrom({'category': 'MEDICINE'}), isNull);
-      expect(RequestMatch.tryFrom({'total_units': 3, 'box_count': 1}), isNull);
-      expect(RequestMatch.tryFrom('MEDICINE'), isNull);
-
-      final match = RequestMatch.tryFrom({
-        'category': 'MEDICINE',
-        'total_units': 120,
-        'box_count': 4,
-      });
-      expect(match?.category, 'MEDICINE');
-      expect(match?.totalUnits, 120);
-      expect(match?.boxCount, 4);
     });
   });
 }

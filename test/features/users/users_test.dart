@@ -128,40 +128,47 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    testWidgets('the text box says it only narrows what was loaded', (
+    testWidgets('typing searches on the server, once the typing pauses', (
       tester,
     ) async {
-      // The server does not search by text. Calling it «search» would make
-      // people believe an absent name does not exist, when it may be on another
-      // page.
-      await pump(
-        tester,
-        const UsersListView(),
-        adapter: FakeHttpAdapter((_) => FakeResponse(200, [userJson()])),
+      // It used to narrow only the page already loaded, which could hide
+      // somebody on the next one (backend request 12).
+      final adapter = FakeHttpAdapter((_) => FakeResponse(200, [userJson()]));
+      await pump(tester, const UsersListView(), adapter: adapter);
+
+      await tester.enterText(find.byType(TextField), 'ana');
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(
+        adapter.requests.where((r) => r.queryParameters['q'] == 'ana'),
+        isEmpty,
       );
 
-      expect(find.text('Filtrar lo cargado'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
       expect(
-        find.textContaining('el texto recorta lo que ya se trajo'),
-        findsOneWidget,
+        adapter.requests.where((r) => r.queryParameters['q'] == 'ana'),
+        hasLength(1),
       );
     });
 
-    testWidgets('narrowing to nothing says how many it looked at', (
+    testWidgets('a search with no result says what was searched', (
       tester,
     ) async {
       await pump(
         tester,
         const UsersListView(),
         adapter: FakeHttpAdapter(
-          (_) => FakeResponse(200, [userJson(), userJson(id: 'user-2')]),
+          (options) => options.queryParameters.containsKey('q')
+              ? const FakeResponse(200, [])
+              : FakeResponse(200, [userJson()]),
         ),
       );
 
       await tester.enterText(find.byType(TextField), 'zzz');
+      await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Ninguna de las 2 cargadas'), findsOneWidget);
+      expect(find.text('Nadie coincide con «zzz».'), findsOneWidget);
     });
 
     testWidgets('a session that cannot manage people is told', (tester) async {

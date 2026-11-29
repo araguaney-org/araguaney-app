@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_providers.dart';
-import '../../../core/api/generated/models/qr_event_out.dart';
+import '../../../core/api/generated/models/operational_event_out.dart';
 import '../../../core/center/center_providers.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/db/daos/boxes_dao.dart';
@@ -34,9 +34,10 @@ final boxesSyncMarkerProvider = StreamProvider<SyncMarkerRow?>(
 /// A box's journey: who sealed it, when it went onto a pallet, when it left. It
 /// answers «¿qué le pasó a esto?» about the object somebody is holding, which
 /// is the question asked in the bad moments.
-final boxEventsProvider = FutureProvider.family<List<QrEventOut>, String>(
-  (ref, boxId) => ref
-      .watch(restClientProvider)
-      .boxes
-      .listBoxEventsV1BoxesBoxIdEventsGet(boxId: boxId),
-);
+final boxEventsProvider =
+    FutureProvider.family<List<OperationalEventOut>, String>(
+      (ref, boxId) => ref
+          .watch(restClientProvider)
+          .boxes
+          .listBoxEventsV1BoxesBoxIdEventsGet(boxId: boxId),
+    );

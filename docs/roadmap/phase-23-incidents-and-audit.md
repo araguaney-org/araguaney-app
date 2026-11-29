@@ -133,5 +133,5 @@ what somebody came to see is above.
 | 2 | The list | Open first and oldest at the top, quoted, with a way to the shipment it belongs to. | 🟠 Medium | ✅ Done |
 | 3 | Closing one | `national_admin` only, with the note required and what was reported quoted while it is written. | 🟠 Medium | ✅ Done |
 | 4 | The timeline of a box and a pallet | One widget for the three records, with the status vocabulary passed in — which is what turned up the raw keys and the invented fixture. Closes block 13 of Phase 10 in part. | 🟠 Medium | ✅ Done |
-| 5 | Who did this | **Blocked by the contract**, verified on 2026-08-25 — see below. | 🟠 Medium | 🚫 Blocked |
+| 5 | Who did this | Unblocked on 2026-11-28 by backend request 11: box, pallet and shipment events carry `actor_name`, and each step of the journey says who took it — the name, never the email. | 🟠 Medium | ✅ Done |
 | 6 | Verify on a device | With an incident raised from the phone and resolved from the panel. | 🟢 Low | ⬜ Pending |

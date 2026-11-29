@@ -58,7 +58,7 @@ a phone between two pallets is not obviously better than doing it from a desk.
 | # | Task | Description | Complexity | Status |
 |---|------|-------------|------------|--------|
 | 1 | Users repository | `GET /v1/studio/users`, `POST` and the reinvite behind a sealed outcome. `PATCH` deliberately not wired — see below. | 🟠 Medium | ✅ Done |
-| 2 | Search across centres | **The endpoint does not search.** Filters by centre, role and state, plus a text box that narrows what was loaded and says so. | 🟠 Medium | 🟨 Partial |
+| 2 | Search across centres | Server-side since 2026-11-28 (backend request 12): `q` matches name, username and email within the session's scope, sent once the typing pauses. | 🟠 Medium | ✅ Done |
 | 3 | The person's record | Centre, role, whether the second factor is on, whether the terms are still pending. | 🟠 Medium | ✅ Done |
 | 4 | Resend an access | The operation that has a real case away from a desk. | 🟢 Low | ✅ Done |
 | 5 | Invite beyond one centre | `POST /v1/studio/users`, with the centre chosen rather than assumed. | 🟠 Medium | ✅ Done |

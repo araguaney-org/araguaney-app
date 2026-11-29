@@ -51,5 +51,10 @@ String? refusalCopyFor(AppLocalizations l10n, String code) => switch (code) {
   'DECIDED_BY_HIGHER_ROLE' => l10n.refusalDecidedByHigherRole,
   'CANNOT_CHANGE_SELF' => l10n.refusalCannotChangeSelf,
   'USER_NOT_FOUND' => l10n.refusalUserNotFound,
+  // A private thread somebody is not part of (backend request 6).
+  'NOT_THREAD_PARTICIPANT' => l10n.refusalNotThreadParticipant,
+  // An account whose centre was deleted: it reads nothing until somebody
+  // assigns it a centre again.
+  'NO_CENTER_ASSIGNED' => l10n.refusalNoCenterAssigned,
   _ => null,
 };

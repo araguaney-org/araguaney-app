@@ -5,7 +5,7 @@ import '../../../core/api/generated/clients/exports_api.dart';
 import '../../../core/api/generated/clients/shipments_api.dart';
 import '../../../core/api/generated/models/delivered_in.dart';
 import '../../../core/api/generated/models/milestone_in.dart';
-import '../../../core/api/generated/models/qr_event_out.dart';
+import '../../../core/api/generated/models/operational_event_out.dart';
 import '../../../core/api/generated/models/reception_create.dart';
 import '../../../core/api/generated/models/reception_exception_in.dart';
 import '../../../core/api/generated/models/reception_out.dart';
@@ -106,9 +106,13 @@ class ShipmentsRepository {
   final ShipmentsApi _shipmentsApi;
   final ExportsApi _exportsApi;
 
-  /// The centre's shipments. The server narrows them to the asker's own.
-  Future<List<ShipmentOut>> list({String? status}) =>
-      _shipmentsApi.listShipmentsV1ShipmentsGet(status: status);
+  /// The centre's shipments. The server narrows them to the asker's own, or
+  /// to [centerId] for a national administration working in one.
+  Future<List<ShipmentOut>> list({String? status, String? centerId}) =>
+      _shipmentsApi.listShipmentsV1ShipmentsGet(
+        status: status,
+        centerId: centerId,
+      );
 
   Future<ShipmentDetailOut> detail(String shipmentId) =>
       _shipmentsApi.getShipmentV1ShipmentsShipmentIdGet(shipmentId: shipmentId);
@@ -276,7 +280,7 @@ class ShipmentsRepository {
     }
   }
 
-  Future<List<QrEventOut>> events(String shipmentId) => _shipmentsApi
+  Future<List<OperationalEventOut>> events(String shipmentId) => _shipmentsApi
       .listShipmentEventsV1ShipmentsShipmentIdEventsGet(shipmentId: shipmentId);
 
   /// Asks for the manifest and waits for the server to generate it.
@@ -301,14 +305,14 @@ class ShipmentsRepository {
 /// something was delayed.
 ///
 /// **The state is translated with whichever table belongs to the object.** One
-/// same `QrEventOut` describes the journey of a shipment, of a box or of a
+/// same `OperationalEventOut` describes the journey of a shipment, of a box or of a
 /// pallet, and the three have different vocabularies. Before it was asked for
 /// as a parameter this function painted the raw key — «OPEN → CLOSED» — on the
 /// only screen that used it, which is the eighth time this repository has paid
 /// for the same thing.
 ({String title, String? note, DateTime at}) describeEvent(
   AppLocalizations l10n,
-  QrEventOut event, {
+  OperationalEventOut event, {
   required String Function(String) statusLabel,
 }) {
   final milestone = event.milestone;

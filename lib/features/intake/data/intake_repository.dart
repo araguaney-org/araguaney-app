@@ -62,8 +62,15 @@ class IntakeRepository {
     }
   }
 
-  Future<List<IntakeOut>> list({int limit = 50, int offset = 0}) =>
-      _api.listIntakesV1IntakesGet(limit: limit, offset: offset);
+  Future<List<IntakeOut>> list({
+    int limit = 50,
+    int offset = 0,
+    String? centerId,
+  }) => _api.listIntakesV1IntakesGet(
+    limit: limit,
+    offset: offset,
+    centerId: centerId,
+  );
 
   /// One capture with its boxes, which the listing leaves out.
   Future<IntakeOut> get(String intakeId) =>

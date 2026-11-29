@@ -90,6 +90,39 @@ void main() {
       expect(find.textContaining('Marca solo lo que no llegó'), findsOneWidget);
     });
 
+    testWidgets('who announced it is named, so the door can confirm it', (
+      tester,
+    ) async {
+      final adapter = FakeHttpAdapter(
+        (_) => FakeResponse(200, donationJson(donorName: 'Rosa Guerrero')),
+      );
+
+      await pump(
+        tester,
+        const DonationRecordView(code: 'DN-0001'),
+        adapter: adapter,
+      );
+
+      expect(find.text('Anunciada por'), findsOneWidget);
+      expect(find.text('Rosa Guerrero'), findsOneWidget);
+    });
+
+    testWidgets('a centre the donation is not for sees no name', (
+      tester,
+    ) async {
+      // The server sends null there, as the privacy notice promises; the line
+      // is not drawn empty.
+      final adapter = FakeHttpAdapter((_) => FakeResponse(200, donationJson()));
+
+      await pump(
+        tester,
+        const DonationRecordView(code: 'DN-0001'),
+        adapter: adapter,
+      );
+
+      expect(find.text('Anunciada por'), findsNothing);
+    });
+
     testWidgets('receiving sends only what was marked', (tester) async {
       final adapter = FakeHttpAdapter(
         (options) => FakeResponse(

@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_providers.dart';
+import '../../../core/api/generated/models/operational_event_out.dart';
 import '../../../core/api/generated/models/pallet_detail_out.dart';
 import '../../../core/api/generated/models/pallet_out.dart';
-import '../../../core/api/generated/models/qr_event_out.dart';
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/center/center_providers.dart';
 import 'pallets_repository.dart';
@@ -19,8 +19,12 @@ final palletsRepositoryProvider = Provider<PalletsRepository>(
 /// in the country's list would mean deciding about boxes nobody in the room can
 /// see.
 final palletsProvider = FutureProvider<List<PalletOut>>((ref) async {
-  final pallets = await ref.watch(palletsRepositoryProvider).list();
+  // The server narrows to the working centre since request 9; the filter
+  // below stays as a guard for a server that answers more than it was asked.
   final center = ref.watch(writeCenterIdProvider);
+  final pallets = await ref
+      .watch(palletsRepositoryProvider)
+      .list(centerId: center);
   if (center == null) return pallets;
   return pallets
       .where((pallet) => pallet.centerId == center)
@@ -38,9 +42,10 @@ final canOperatePalletsProvider = Provider<bool>(
 );
 
 /// A pallet's journey, for the same reason as a box's.
-final palletEventsProvider = FutureProvider.family<List<QrEventOut>, String>(
-  (ref, palletId) => ref
-      .watch(restClientProvider)
-      .pallets
-      .listPalletEventsV1PalletsPalletIdEventsGet(palletId: palletId),
-);
+final palletEventsProvider =
+    FutureProvider.family<List<OperationalEventOut>, String>(
+      (ref, palletId) => ref
+          .watch(restClientProvider)
+          .pallets
+          .listPalletEventsV1PalletsPalletIdEventsGet(palletId: palletId),
+    );

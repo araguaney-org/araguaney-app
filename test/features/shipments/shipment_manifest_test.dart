@@ -1,7 +1,7 @@
 import 'package:araguaney_app/core/api/export_job.dart';
 import 'package:araguaney_app/core/api/generated/clients/exports_api.dart';
 import 'package:araguaney_app/core/api/generated/clients/shipments_api.dart';
-import 'package:araguaney_app/core/api/generated/models/qr_event_out.dart';
+import 'package:araguaney_app/core/api/generated/models/operational_event_out.dart';
 import 'package:araguaney_app/core/ui/status_labels.dart';
 import 'package:araguaney_app/features/shipments/data/shipments_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -133,12 +133,13 @@ void main() {
       final l10n = await spanish();
       final described = describeEvent(
         l10n,
-        QrEventOut(
+        OperationalEventOut(
           fromStatus: 'SHIPPED',
           toStatus: 'SHIPPED',
           milestone: 'CUSTOMS_CLEARED',
           note: 'Sin inspección',
           ts: testNow,
+          actorName: null,
         ),
         statusLabel: (status) => shipmentStatusLabel(l10n, status),
       );
@@ -156,11 +157,12 @@ void main() {
       // uncovered the invented fixture.
       final described = describeEvent(
         l10n,
-        QrEventOut(
+        OperationalEventOut(
           fromStatus: 'CLOSED',
           toStatus: 'SHIPPED',
           note: null,
           ts: testNow,
+          actorName: null,
         ),
         statusLabel: (status) => shipmentStatusLabel(l10n, status),
       );

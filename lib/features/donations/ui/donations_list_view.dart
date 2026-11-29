@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/api/generated/models/donation_out.dart';
+import '../../../core/api/generated/models/donation_center_out.dart';
 import '../../../core/i18n/l10n_extension.dart';
 import '../../../core/ui/record_field.dart';
 import '../../../core/ui/status_labels.dart';
@@ -90,7 +90,7 @@ class _DonationsListViewState extends ConsumerState<DonationsListView> {
 class _DonationTile extends StatelessWidget {
   const _DonationTile(this.donation);
 
-  final DonationOut donation;
+  final DonationCenterOut donation;
 
   @override
   Widget build(BuildContext context) => ListTile(

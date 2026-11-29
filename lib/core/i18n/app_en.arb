@@ -708,13 +708,11 @@
   "documentDeclarationXlsx": "Declaration (spreadsheet)",
   "receptionRaiseIncident": "Raise an incident",
   "usersTitle": "People",
-  "usersFilterLabel": "Narrow what is loaded",
-  "usersFilterHelper": "The server filters by centre, role and state; the text narrows what already arrived.",
+  "usersFilterLabel": "Search",
+  "usersFilterHelper": "By name, username or email, among everybody you can see.",
   "usersOnlyInactive": "Disabled",
   "usersAnyCenter": "Any centre",
   "usersEmpty": "Nobody matches these filters.",
-  "usersNoneMatchLoaded": "None of the {count} loaded matches that text. They may be on another page.",
-  "usersNarrowedFromLoaded": "Narrowed from {count} loaded.",
   "usersForbidden": "Only whoever administers people can see this list.",
   "usersCenterUnnamed": "A centre this session cannot name",
   "userRecordTitle": "Person",
@@ -841,5 +839,10 @@
   "refusalInviteExpired": "That link has expired: create a new one.",
   "refusalInviteExhausted": "That link has reached its use limit: create a new one.",
   "refusalExpiryRequired": "A link without approval has to expire.",
-  "refusalUserNotFound": "That person is no longer at this centre."
+  "refusalUserNotFound": "That person is no longer at this centre.",
+  "timelineBy": "by {name}",
+  "donationAnnouncedBy": "Announced by",
+  "usersNoneMatch": "Nobody matches “{text}”.",
+  "refusalNotThreadParticipant": "This conversation is private and you are not part of it.",
+  "refusalNoCenterAssigned": "Your account has no centre assigned. Ask the coordination to assign you one."
 }

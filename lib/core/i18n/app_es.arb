@@ -3261,11 +3261,11 @@
   "@usersTitle": {
     "description": "Everybody on the platform, beyond one centre. A menu entry and a screen title."
   },
-  "usersFilterLabel": "Filtrar lo cargado",
+  "usersFilterLabel": "Buscar",
   "@usersFilterLabel": {
     "description": "Narrows the page already fetched. Deliberately not «search»."
   },
-  "usersFilterHelper": "El servidor filtra por centro, rol y estado; el texto recorta lo que ya se trajo.",
+  "usersFilterHelper": "Por nombre, usuario o correo, entre todas las personas que puedes ver.",
   "@usersFilterHelper": {
     "description": "Says plainly what the text box does and does not do, so «not here» is not read as «does not exist»."
   },
@@ -3280,24 +3280,6 @@
   "usersEmpty": "No hay personas que coincidan con estos filtros.",
   "@usersEmpty": {
     "description": "The server returned nothing for the filters in use."
-  },
-  "usersNoneMatchLoaded": "Ninguna de las {count} cargadas coincide con ese texto. Puede estar en otra página.",
-  "@usersNoneMatchLoaded": {
-    "description": "The local filter matched nothing, and says how many rows it looked at.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "usersNarrowedFromLoaded": "Recortado sobre {count} cargadas.",
-  "@usersNarrowedFromLoaded": {
-    "description": "Foot of a narrowed list, so the count on screen is not read as the total.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
   },
   "usersForbidden": "Solo quien administra personas puede ver esta lista.",
   "@usersForbidden": {
@@ -3797,5 +3779,35 @@
   "refusalUserNotFound": "Esa persona ya no está en este centro.",
   "@refusalUserNotFound": {
     "description": "Refusal USER_NOT_FOUND."
+  },
+  "timelineBy": "por {name}",
+  "@timelineBy": {
+    "description": "Who did a step of an object's journey: their visible name, never the email.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "donationAnnouncedBy": "Anunciada por",
+  "@donationAnnouncedBy": {
+    "description": "Label on a donation's record: the name of whoever announced it (feminine: la donación)."
+  },
+  "usersNoneMatch": "Nadie coincide con «{text}».",
+  "@usersNoneMatch": {
+    "description": "Empty result of a server-side people search.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalNotThreadParticipant": "Esta conversación es privada y no formas parte de ella.",
+  "@refusalNotThreadParticipant": {
+    "description": "Refusal NOT_THREAD_PARTICIPANT."
+  },
+  "refusalNoCenterAssigned": "Tu cuenta no tiene un centro asignado. Pide a la coordinación que te asigne uno.",
+  "@refusalNoCenterAssigned": {
+    "description": "Refusal NO_CENTER_ASSIGNED: the account's centre was deleted."
   }
 }

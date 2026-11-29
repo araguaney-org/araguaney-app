@@ -1,6 +1,7 @@
 import 'package:araguaney_app/core/api/generated/clients/boxes_api.dart';
 import 'package:araguaney_app/core/api/generated/clients/intakes_api.dart';
 import 'package:araguaney_app/core/api/generated/clients/product_types_api.dart';
+import 'package:araguaney_app/core/center/center_providers.dart';
 import 'package:araguaney_app/core/connectivity/connectivity_controller.dart';
 import 'package:araguaney_app/core/db/app_database.dart';
 import 'package:araguaney_app/core/riverpod/no_retry.dart';
@@ -37,7 +38,11 @@ void main() {
     await probe.dispose();
   });
 
-  ProviderContainer containerWith(FakeHttpAdapter adapter, {String? userId}) {
+  ProviderContainer containerWith(
+    FakeHttpAdapter adapter, {
+    String? userId,
+    String? workingCenter,
+  }) {
     final container = ProviderContainer(
       retry: noRetry,
       overrides: [
@@ -45,6 +50,8 @@ void main() {
         // With no session there is no queue to flush, which is the case in most
         // of these tests: what is being measured is the refresh.
         currentUserIdProvider.overrideWithValue(userId),
+        // Null for a session that belongs to a centre: the server scopes it.
+        writeCenterIdProvider.overrideWithValue(workingCenter),
         captureQueueSyncProvider.overrideWithValue(
           CaptureQueueSync(
             api: IntakesApi(fakeDio(adapter)),
@@ -84,6 +91,28 @@ void main() {
 
     expect(await db.catalogDao.all(), hasLength(1));
     expect(await db.boxesDao.count(), 1);
+  });
+
+  test('a national working centre fills the window with that centre', () async {
+    // Without it the server answers every centre's boxes, and the offline
+    // window holds a fraction of the ones in the room (backend request 9).
+    final adapter = FakeHttpAdapter((_) => FakeResponse(200, const []));
+    final container = containerWith(adapter, workingCenter: 'center-7');
+
+    await container.read(syncCoordinatorProvider).refreshAll();
+
+    final boxes = adapter.requests.where((r) => r.path == '/v1/boxes');
+    expect(boxes.single.queryParameters['center_id'], 'center-7');
+  });
+
+  test('a session with its own centre sends no centre', () async {
+    final adapter = FakeHttpAdapter((_) => FakeResponse(200, const []));
+    final container = containerWith(adapter);
+
+    await container.read(syncCoordinatorProvider).refreshAll();
+
+    final boxes = adapter.requests.where((r) => r.path == '/v1/boxes');
+    expect(boxes.single.queryParameters.containsKey('center_id'), isFalse);
   });
 
   test('a successful refresh proves the server is reachable', () async {

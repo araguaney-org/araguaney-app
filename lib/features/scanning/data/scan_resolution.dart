@@ -1,6 +1,6 @@
 import '../../../core/api/api_failure.dart';
 import '../../../core/api/generated/models/box_public_out.dart';
-import '../../../core/api/generated/models/donation_out.dart';
+import '../../../core/api/generated/models/donation_center_out.dart';
 import '../../../core/api/generated/models/pallet_public_out.dart';
 import '../../../core/db/app_database.dart';
 
@@ -37,7 +37,7 @@ final class PublicPalletFound extends ScanResolution {
 final class DonationFound extends ScanResolution {
   const DonationFound(this.donation);
 
-  final DonationOut donation;
+  final DonationCenterOut donation;
 }
 
 /// The text that was read is not a platform code.

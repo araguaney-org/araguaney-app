@@ -1,5 +1,5 @@
 import 'package:araguaney_app/core/api/generated/clients/donations_api.dart';
-import 'package:araguaney_app/core/api/generated/models/donation_out.dart';
+import 'package:araguaney_app/core/api/generated/models/donation_center_out.dart';
 import 'package:araguaney_app/features/donations/data/donations_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -66,9 +66,9 @@ void main() {
 
       final outcome = await repositoryFor(adapter).receive(code: 'DN-0001');
 
-      expect(outcome, isA<DonationsRefused<DonationOut>>());
+      expect(outcome, isA<DonationsRefused<DonationCenterOut>>());
       expect(
-        (outcome as DonationsRefused<DonationOut>).failure.message,
+        (outcome as DonationsRefused<DonationCenterOut>).failure.message,
         'Esta donación ya fue recibida',
       );
     });

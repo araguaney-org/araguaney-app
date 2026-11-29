@@ -145,10 +145,12 @@ Map<String, Object?> donationJson({
   String? notes,
   List<Map<String, Object?>>? items,
   List<Map<String, Object?>>? photos,
+  String? donorName,
 }) => {
   'id': id,
   'code': code,
   'status': status,
+  'donor_name': donorName,
   'created_at': testNow.toIso8601String(),
   'registered_at': testNow.toIso8601String(),
   'atypical_volume': atypicalVolume,
@@ -387,12 +389,14 @@ Map<String, Object?> qrEventJson({
   String? milestone,
   String? note,
   DateTime? ts,
+  String? actorName,
 }) => {
   'from_status': fromStatus,
   'to_status': toStatus,
   'milestone': milestone,
   'note': note,
   'ts': (ts ?? testNow).toIso8601String(),
+  'actor_name': actorName,
 };
 
 CampaignOut campaign({
