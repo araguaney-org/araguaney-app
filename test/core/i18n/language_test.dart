@@ -1,6 +1,10 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/core/i18n/language_preference.dart';
 import 'package:araguaney_app/core/riverpod/no_retry.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -67,6 +71,12 @@ void main() {
     expect(find.text('Inicio'), findsOneWidget);
   });
 
+  testWidgets('a phone in Portuguese gets Portuguese', (tester) async {
+    await pumpApp(tester, phone: const Locale('pt', 'BR'));
+
+    expect(find.text('Início'), findsOneWidget);
+  });
+
   testWidgets('a language the application does not have falls back', (
     tester,
   ) async {
@@ -101,6 +111,55 @@ void main() {
     await pumpApp(tester, phone: const Locale('en'), preference: preference);
 
     expect(find.text('Home'), findsOneWidget);
+  });
+
+  group('every language file says the same things', () {
+    // `gen-l10n` does not fail on a missing key: it falls back to the template
+    // and only lists the gap in a warning nobody reads. A key missing from one
+    // file is a screen that comes out half in each language, so it is checked
+    // here, against the files themselves.
+    Map<String, dynamic> read(String path) =>
+        jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
+    Set<String> keysOf(Map<String, dynamic> arb) =>
+        arb.keys.where((key) => !key.startsWith('@')).toSet();
+    // A branch of a plural (`=1{caja}`, `other{cajas}`) is text, not a
+    // placeholder: what opens it is preceded by a word or a selector.
+    Set<String> placeholdersOf(String text) => RegExp(
+      r'(?<![\w=])\{(\w+)[,}]',
+    ).allMatches(text).map((match) => match.group(1)!).toSet();
+
+    final template = read('lib/core/i18n/app_es.arb');
+    final translations = Directory('lib/core/i18n')
+        .listSync()
+        .whereType<File>()
+        .where((file) => file.path.endsWith('.arb'))
+        .where((file) => !file.path.endsWith('app_es.arb'))
+        .toList();
+
+    test('there is more than the template', () {
+      expect(translations.length, greaterThanOrEqualTo(2));
+    });
+
+    for (final file in translations) {
+      test('${file.uri.pathSegments.last} has every key and no other', () {
+        final arb = read(file.path);
+        expect(keysOf(arb), keysOf(template));
+      });
+
+      test('${file.uri.pathSegments.last} keeps every placeholder', () {
+        final arb = read(file.path);
+        final broken = [
+          for (final key in keysOf(template))
+            if (arb[key] is String &&
+                !setEquals(
+                  placeholdersOf(arb[key] as String),
+                  placeholdersOf(template[key] as String),
+                ))
+              key,
+        ];
+        expect(broken, isEmpty);
+      });
+    }
   });
 
   group('the two files say the same things', () {

@@ -43,6 +43,11 @@ class TermsSheet extends StatelessWidget {
   /// reads this sheet in one language should read the documents in it too.
   /// The base is the build's own web, as for a box's QR, so a fork or the
   /// development build sends people to its own pages.
+  ///
+  /// **Portuguese gets the Spanish documents.** The web publishes them in two
+  /// languages and a translated legal text is not something this client can
+  /// write; of the two that exist, Spanish is the one a Portuguese reader is
+  /// closer to.
   static ({String terms, String privacy}) urlsFor(String languageCode) {
     final base = AppConfig.webBaseUrl.replaceAll(RegExp(r'/+$'), '');
     return languageCode == 'en'

@@ -3375,6 +3375,10 @@
   "@languageNameEn": {
     "description": "The name of a language, written in that language. It is deliberately the same in every translation: a picker exists so somebody who reads only one of them can find theirs."
   },
+  "languageNamePt": "Português",
+  "@languageNamePt": {
+    "description": "The name of a language, written in that language. It is deliberately the same in every translation: a picker exists so somebody who reads only one of them can find theirs."
+  },
   "requestsTitle": "Solicitudes",
   "requestsEmpty": "Ningún centro ha pedido nada todavía.",
   "requestsOpenCount": "{count, plural, =1{Una solicitud esperando} other{{count} solicitudes esperando}}",

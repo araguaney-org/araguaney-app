@@ -167,6 +167,7 @@ class _LanguageTile extends ConsumerWidget {
   static String _name(AppLocalizations l10n, String code) => switch (code) {
     'es' => l10n.languageNameEs,
     'en' => l10n.languageNameEn,
+    'pt' => l10n.languageNamePt,
     _ => code,
   };
 
