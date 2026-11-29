@@ -11,6 +11,7 @@ import 'clients/campaigns_api.dart';
 import 'clients/catalog_api.dart';
 import 'clients/center_applications_api.dart';
 import 'clients/centers_api.dart';
+import 'clients/center_invites_api.dart';
 import 'clients/users_api.dart';
 import 'clients/client_api.dart';
 import 'clients/donations_api.dart';
@@ -45,6 +46,7 @@ class RestClient {
   CatalogApi? _catalog;
   CenterApplicationsApi? _centerApplications;
   CentersApi? _centers;
+  CenterInvitesApi? _centerInvites;
   UsersApi? _users;
   ClientApi? _client;
   DonationsApi? _donations;
@@ -78,6 +80,9 @@ class RestClient {
       _centerApplications ??= CenterApplicationsApi(_dio, baseUrl: _baseUrl);
 
   CentersApi get centers => _centers ??= CentersApi(_dio, baseUrl: _baseUrl);
+
+  CenterInvitesApi get centerInvites =>
+      _centerInvites ??= CenterInvitesApi(_dio, baseUrl: _baseUrl);
 
   UsersApi get users => _users ??= UsersApi(_dio, baseUrl: _baseUrl);
 
