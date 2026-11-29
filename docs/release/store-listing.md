@@ -97,7 +97,9 @@ the right app and what will it do», short enough that somebody reads it.
 ## The English listing
 
 Same three fields, same claims, same restraint. It is a translation of the
-decisions above and not a second piece of copy: if one changes, both change.
+Spanish above and not a second piece of copy: if one changes, both change. On
+2026-11-28 it had drifted into separate copy, which nobody had entered in the
+console either; it was rewritten from the Spanish and entered as en-US.
 
 ### App name (30 characters)
 
@@ -108,58 +110,61 @@ Araguaney
 ### Short description (80 characters)
 
 ```
-Capture donations, scan boxes and follow your centre's shipments.
+Capture donations, scan boxes and follow your collection centre's shipments.
 ```
 
-Sixty-four characters. The same three things, in the same order.
+Seventy-six characters. The same three things, in the same order.
 
 ### Full description
 
 ```
-Araguaney is the mobile application of the humanitarian logistics platform of
-the same name. It is built for the people working at a collection centre:
-registering what arrives, sealing it into boxes, building pallets and
-dispatching shipments.
+Araguaney is the mobile app of the humanitarian logistics platform of the same
+name. It is made for the people working at a collection centre: recording what
+arrives, sealing it into boxes, building pallets and dispatching shipments.
 
-WHAT IT IS FOR
+WHAT IT DOES
 
-· Registering a donation at the counter, with or without a connection.
-· Scanning the QR code of a box, a pallet or an announced donation.
-· Finding a product by the barcode on its package.
-· Following a shipment from the moment it is opened until what arrived is
-  registered.
-· Reading how the campaign is going: stock by category, shrinkage, weight.
+• Donation capture. Record what arrived (product, quantity, batch and expiry)
+  and generate the boxes with their labels.
+• Camera scanning. Read the QR label of a box or a pallet to open its record,
+  and read the barcode on a product's package to find it in the catalogue
+  without typing its name.
+• Boxes and pallets. Check the centre's inventory, seal boxes and build pallets.
+• Shipments. Open a shipment, add pallets, close it and dispatch it.
+• Notifications. Get notified of what happens at your centre.
 
-WITHOUT A CONNECTION
+WITHOUT SIGNAL
 
-Capturing a donation works in a basement. What is captured waits on the phone
-and is sent on its own when there is signal again, once — never twice, however
-many times it is retried.
+A collection centre is often in a basement, a warehouse or a tent. That is why
+the catalogue, the stock and the boxes are downloaded and can be checked
+offline.
 
-Reading works too: the catalogue and the centre's boxes are downloaded so they
-can be consulted without signal.
-
-Everything else needs a connection, and the application says so rather than
-failing: sealing a box, closing a pallet or dispatching a shipment are decisions
-that two people can be making at the same time from two phones.
+And donation capture works without signal: it is saved on the phone and sent on
+its own when the connection returns, without duplicates. It is the only
+operation that works this way, on purpose: sealing a box or closing a shipment
+depends on what other people are doing at that very moment, and deciding blind
+would produce two truths about the same box.
 
 WHO IT IS FOR
 
-You need an account at a collection centre that already uses Araguaney. This
-application does not create accounts and is not open to the public; if your
-centre is not registered yet, the application shows you where to apply.
+For the volunteers and coordinators of a collection centre with an account on
+the platform. It is not an app for donating: if you want to donate, go to
+araguaney.org.
 
-MADE FOR REAL CONDITIONS
+Each person sees what their role allows, and whoever coordinates a centre also
+sees what needs their decision.
 
-Old phones, bad signal, hands full. Large text, few taps, and nothing that
-cannot be undone without asking first.
+OPEN SOURCE
+
+The code of this app is public and can be audited. Anyone can build it from its
+repository without asking us for permission or keys.
 ```
 
 ## The Portuguese listing
 
-Added with the Brazilian Portuguese interface. It is entered in the console as
-**Portuguese (Brazil) – pt-BR**, and like the English one it is a translation
-of the decisions above, not new copy. The vocabulary is the application's own:
+Added with the Brazilian Portuguese interface and entered in the console as
+**Portuguese (Brazil) – pt-BR** on 2026-11-28. Like the English one, it is a
+translation of the Spanish, not new copy. The vocabulary is the application's own:
 *centro de coleta*, *caixa*, *palete*, *remessa*, *registrar*.
 
 ### App name (30 characters)
@@ -174,7 +179,7 @@ Araguaney
 Registre doações, escaneie caixas e acompanhe as remessas do seu centro.
 ```
 
-Seventy-one characters. The same three things, in the same order.
+Seventy-two characters. The same three things, in the same order.
 
 ### Full description
 
@@ -183,37 +188,41 @@ Araguaney é o aplicativo móvel da plataforma de logística humanitária de mes
 nome. Foi feito para quem trabalha em um centro de coleta: registrar o que
 chega, lacrar em caixas, montar paletes e despachar remessas.
 
-PARA QUE SERVE
+O QUE FAZ
 
-· Registrar uma doação no balcão, com ou sem conexão.
-· Escanear o código QR de uma caixa, de um palete ou de uma doação anunciada.
-· Encontrar um produto pelo código de barras da embalagem.
-· Acompanhar uma remessa desde que é aberta até o registro do que chegou.
-· Ver como vai a campanha: estoque por categoria, perdas, peso.
+• Registro de doações. Registre o que chegou (produto, quantidade, lote e
+  validade) e gere as caixas com sua etiqueta.
+• Leitura com a câmera. Leia a etiqueta QR de uma caixa ou de um palete para
+  abrir sua ficha, e leia o código de barras da embalagem de um produto para
+  encontrá-lo no catálogo sem digitar o nome.
+• Caixas e paletes. Consulte o estoque do centro, lacre caixas e monte paletes.
+• Remessas. Abra uma remessa, adicione paletes, feche e despache.
+• Avisos. Receba notificações do que acontece no seu centro.
 
-SEM CONEXÃO
+SEM SINAL
 
-Registrar uma doação funciona até no subsolo. O que foi registrado fica no
-celular e é enviado sozinho quando o sinal voltar, uma única vez — nunca duas,
-por mais que se tente de novo.
+Um centro de coleta costuma ficar em um subsolo, um galpão ou uma tenda. Por
+isso o catálogo, o estoque e as caixas são baixados e podem ser consultados sem
+conexão.
 
-A consulta também funciona: o catálogo e as caixas do centro são baixados para
-serem vistos sem sinal.
-
-Todo o resto precisa de conexão, e o aplicativo avisa em vez de falhar: lacrar
-uma caixa, fechar um palete ou despachar uma remessa são decisões que duas
-pessoas podem estar tomando ao mesmo tempo em dois celulares.
+E o registro de doações funciona sem sinal: fica salvo no celular e é enviado
+sozinho quando a conexão volta, sem duplicar. É a única operação que funciona
+assim, de propósito: lacrar uma caixa ou fechar uma remessa depende do que
+outras pessoas estão fazendo naquele mesmo momento, e decidir às cegas
+produziria duas verdades sobre a mesma caixa.
 
 PARA QUEM É
 
-Você precisa de uma conta em um centro de coleta que já usa o Araguaney. Este
-aplicativo não cria contas e não é aberto ao público; se o seu centro ainda não
-está cadastrado, o aplicativo mostra onde solicitar.
+Para voluntários e coordenação de um centro de coleta com conta na plataforma.
+Não é um aplicativo para doar: se você quer doar, acesse araguaney.org.
 
-FEITO PARA CONDIÇÕES REAIS
+Cada pessoa vê o que o seu papel permite, e quem coordena um centro vê também o
+que precisa da sua decisão.
 
-Celulares antigos, sinal ruim, mãos ocupadas. Letra grande, poucos toques e
-nada que não possa ser desfeito sem perguntar antes.
+CÓDIGO ABERTO
+
+O código deste aplicativo é público e pode ser auditado. Qualquer pessoa pode
+compilá-lo a partir do repositório sem pedir permissão nem chaves.
 ```
 
 The public pages it links to — terms, privacy, the centre application form —
