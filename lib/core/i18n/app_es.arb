@@ -3505,5 +3505,297 @@
   "refusalNotResendable": "Este tipo de correo no se puede reenviar desde aquí.",
   "@refusalNotResendable": {
     "description": "The server refuses to resend an email type it does not resend (NOT_RESENDABLE)."
+  },
+  "invitesTitle": "Links de invitación",
+  "@invitesTitle": {
+    "description": "Screen: center_invites_view. Links a coordinator makes so people can ask to join the centre."
+  },
+  "invitesExplanation": "Quien abre un link pide unirse a este centro como voluntario. Se registra en la web y confirma su correo.",
+  "@invitesExplanation": {
+    "description": "Shown above the list of links."
+  },
+  "invitesNewAction": "Nuevo link",
+  "@invitesNewAction": {
+    "description": "Floating button that creates a link."
+  },
+  "invitesLinksHeading": "Links",
+  "@invitesLinksHeading": {
+    "description": "Section heading."
+  },
+  "invitesEmpty": "Este centro todavía no tiene links.",
+  "@invitesEmpty": {
+    "description": "Empty state of the links section."
+  },
+  "invitesRequestsHeading": "Piden unirse",
+  "@invitesRequestsHeading": {
+    "description": "Section heading: people who confirmed their email and wait for a coordinator."
+  },
+  "invitesNoRequests": "Nadie espera respuesta.",
+  "@invitesNoRequests": {
+    "description": "Empty state of the requests section."
+  },
+  "inviteUnnamed": "Link sin nombre",
+  "@inviteUnnamed": {
+    "description": "A link created without a label."
+  },
+  "inviteUses": "{count, plural, =0{Sin usar} =1{Usado 1 vez} other{Usado {count} veces}}",
+  "@inviteUses": {
+    "description": "How many people have used a link.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteUsesOfMax": "{count} de {max} usos",
+  "@inviteUsesOfMax": {
+    "description": "Uses of a link that has a limit.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "inviteNeedsApproval": "Se aprueba a cada persona",
+  "@inviteNeedsApproval": {
+    "description": "Tag on a link whose requests wait for a coordinator."
+  },
+  "inviteDirect": "Entra directo",
+  "@inviteDirect": {
+    "description": "Tag on a link whose requests become accounts as soon as the email is confirmed."
+  },
+  "inviteStatusActive": "Activo",
+  "@inviteStatusActive": {
+    "description": "Status of a link (masculine: el link)."
+  },
+  "inviteStatusExpired": "Vencido",
+  "@inviteStatusExpired": {
+    "description": "Status of a link."
+  },
+  "inviteStatusRevoked": "Desactivado",
+  "@inviteStatusRevoked": {
+    "description": "Status of a link a coordinator stopped."
+  },
+  "inviteStatusExhausted": "Agotado",
+  "@inviteStatusExhausted": {
+    "description": "Status of a link that reached its use limit."
+  },
+  "invitePauseAction": "Desactivar",
+  "@invitePauseAction": {
+    "description": "Stops a link from working."
+  },
+  "invitePauseConfirmTitle": "¿Desactivar este link?",
+  "@invitePauseConfirmTitle": {
+    "description": "Confirmation dialog title."
+  },
+  "invitePauseExplanation": "Quien lo abra verá que ya no sirve. Puedes reactivarlo después y el mismo código vuelve a funcionar.",
+  "@invitePauseExplanation": {
+    "description": "Confirmation dialog body."
+  },
+  "invitePaused": "Link desactivado.",
+  "@invitePaused": {
+    "description": "Snackbar after pausing."
+  },
+  "inviteCreateTitle": "Nuevo link de invitación",
+  "@inviteCreateTitle": {
+    "description": "Sheet title."
+  },
+  "inviteLabelLabel": "Nombre (opcional)",
+  "@inviteLabelLabel": {
+    "description": "Field label."
+  },
+  "inviteLabelHelper": "Para reconocerlo después, por ejemplo «Cartel de la entrada».",
+  "@inviteLabelHelper": {
+    "description": "Field helper."
+  },
+  "inviteMaxUsesLabel": "Límite de usos (opcional)",
+  "@inviteMaxUsesLabel": {
+    "description": "Field label."
+  },
+  "inviteMaxUsesHelper": "Vacío: sin límite.",
+  "@inviteMaxUsesHelper": {
+    "description": "Field helper."
+  },
+  "inviteMaxUsesInvalid": "Escribe un número entre 1 y 10000.",
+  "@inviteMaxUsesInvalid": {
+    "description": "Validation message."
+  },
+  "inviteRequiresApprovalLabel": "Aprobar a cada persona",
+  "@inviteRequiresApprovalLabel": {
+    "description": "Switch label."
+  },
+  "inviteRequiresApprovalHelper": "Si lo apagas, quien confirme su correo entra directo como voluntario, y el link vence a los 30 días.",
+  "@inviteRequiresApprovalHelper": {
+    "description": "Switch helper."
+  },
+  "inviteCreateAction": "Crear link",
+  "@inviteCreateAction": {
+    "description": "Button that creates the link."
+  },
+  "inviteCreatedTitle": "Link listo",
+  "@inviteCreatedTitle": {
+    "description": "Screen title after creating a link."
+  },
+  "inviteCreatedOnce": "Compártelo o imprime el código ahora: por seguridad, después no se puede volver a mostrar.",
+  "@inviteCreatedOnce": {
+    "description": "Warning: the server returns the token only once."
+  },
+  "inviteShareAction": "Compartir",
+  "@inviteShareAction": {
+    "description": "Button that opens the system share sheet."
+  },
+  "inviteCopyAction": "Copiar link",
+  "@inviteCopyAction": {
+    "description": "Button."
+  },
+  "inviteCopied": "Link copiado.",
+  "@inviteCopied": {
+    "description": "Snackbar."
+  },
+  "inviteShareMessage": "Únete a {center} en Araguaney: {url}",
+  "@inviteShareMessage": {
+    "description": "Text sent through the share sheet.",
+    "placeholders": {
+      "center": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestEmail": "Correo confirmado: {email}",
+  "@joinRequestEmail": {
+    "description": "Line on a join request.",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestApproved": "{name} ya es parte del centro.",
+  "@joinRequestApproved": {
+    "description": "Snackbar after approving.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestRejectConfirmTitle": "¿Rechazar a {name}?",
+  "@joinRequestRejectConfirmTitle": {
+    "description": "Confirmation dialog title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "joinRequestRejectExplanation": "No se crea su cuenta. Si fue un error, puede volver a pedirlo con el link.",
+  "@joinRequestRejectExplanation": {
+    "description": "Confirmation dialog body."
+  },
+  "joinRequestRejected": "Solicitud rechazada.",
+  "@joinRequestRejected": {
+    "description": "Snackbar after rejecting."
+  },
+  "refusalInviteNotFound": "Ese link ya no existe o dejó de servir.",
+  "@refusalInviteNotFound": {
+    "description": "Refusal INVITE_NOT_FOUND."
+  },
+  "refusalJoinRequestNotFound": "Esa solicitud ya no existe: alguien más pudo responderla.",
+  "@refusalJoinRequestNotFound": {
+    "description": "Refusal JOIN_REQUEST_NOT_FOUND."
+  },
+  "refusalCenterInactive": "Este centro está desactivado y no puede sumar personas.",
+  "@refusalCenterInactive": {
+    "description": "Refusal CENTER_INACTIVE."
+  },
+  "inviteReactivateAction": "Reactivar",
+  "@inviteReactivateAction": {
+    "description": "Turns a deactivated link back on."
+  },
+  "inviteReactivated": "Link activo de nuevo: el mismo código vuelve a servir.",
+  "@inviteReactivated": {
+    "description": "Snackbar after reactivating."
+  },
+  "inviteExpiresOn": "Vence el {date}",
+  "@inviteExpiresOn": {
+    "description": "Line on a link that has an expiry date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDeactivateAction": "Desactivar acceso",
+  "@memberDeactivateAction": {
+    "description": "Menu action on a team member."
+  },
+  "memberActivateAction": "Reactivar acceso",
+  "@memberActivateAction": {
+    "description": "Menu action on a deactivated team member."
+  },
+  "memberDeactivateConfirmTitle": "¿Desactivar a {name}?",
+  "@memberDeactivateConfirmTitle": {
+    "description": "Confirmation dialog title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberDeactivateExplanation": "Deja de poder entrar y se cierran sus sesiones abiertas. Su historial se conserva y puedes reactivarlo después.",
+  "@memberDeactivateExplanation": {
+    "description": "Confirmation dialog body."
+  },
+  "memberDeactivated": "{name} ya no puede entrar.",
+  "@memberDeactivated": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberActivated": "{name} puede volver a entrar.",
+  "@memberActivated": {
+    "description": "Snackbar.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberActionsTooltip": "Opciones",
+  "@memberActionsTooltip": {
+    "description": "Tooltip of a team member's menu."
+  },
+  "refusalDecidedByHigherRole": "Lo desactivó alguien con un rol superior, y solo ese nivel puede reactivarlo.",
+  "@refusalDecidedByHigherRole": {
+    "description": "Refusal DECIDED_BY_HIGHER_ROLE."
+  },
+  "refusalCannotChangeSelf": "No puedes cambiar el acceso de tu propia cuenta.",
+  "@refusalCannotChangeSelf": {
+    "description": "Refusal CANNOT_CHANGE_SELF."
+  },
+  "refusalInviteExpired": "Ese link ya venció: crea uno nuevo.",
+  "@refusalInviteExpired": {
+    "description": "Refusal INVITE_EXPIRED."
+  },
+  "refusalInviteExhausted": "Ese link ya llegó a su límite de usos: crea uno nuevo.",
+  "@refusalInviteExhausted": {
+    "description": "Refusal INVITE_EXHAUSTED."
+  },
+  "refusalExpiryRequired": "Un link sin aprobación tiene que vencer.",
+  "@refusalExpiryRequired": {
+    "description": "Refusal EXPIRY_REQUIRED."
+  },
+  "refusalUserNotFound": "Esa persona ya no está en este centro.",
+  "@refusalUserNotFound": {
+    "description": "Refusal USER_NOT_FOUND."
   }
 }

@@ -28,6 +28,21 @@ abstract class UsersApi {
     @Body() required UserInvite body,
   });
 
+  /// Activate Center User
+  @POST('/v1/centers/{center_id}/users/{user_id}/activate')
+  Future<UserOut> activateCenterUserV1CentersCenterIdUsersUserIdActivatePost({
+    @Path('center_id') required String centerId,
+    @Path('user_id') required String userId,
+  });
+
+  /// Deactivate Center User
+  @POST('/v1/centers/{center_id}/users/{user_id}/deactivate')
+  Future<UserOut>
+  deactivateCenterUserV1CentersCenterIdUsersUserIdDeactivatePost({
+    @Path('center_id') required String centerId,
+    @Path('user_id') required String userId,
+  });
+
   /// Reinvite Center User
   @POST('/v1/centers/{center_id}/users/{user_id}/reinvite')
   Future<MessageOut>

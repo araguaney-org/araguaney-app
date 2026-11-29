@@ -19,7 +19,7 @@ String centerRoleLabel(AppLocalizations l10n, String? role) => switch (role) {
 
 /// How an operation on the team ended.
 /// What can be said to somebody who has just changed something about the team.
-enum TeamNotice { invited, accessResent }
+enum TeamNotice { invited, accessResent, deactivated, activated }
 
 sealed class TeamOutcome {
   const TeamOutcome();
@@ -121,6 +121,35 @@ class TeamRepository {
       userId: userId,
     ),
     notice: TeamNotice.accessResent,
+  );
+
+  /// Takes somebody's access away without deleting them: they keep their
+  /// history, and the server closes every session they had open in the same
+  /// step. Coordination can do it only to volunteers of its centre; the server
+  /// checks the rank, and also refuses it on oneself.
+  Future<TeamOutcome> deactivate({
+    required String centerId,
+    required String userId,
+  }) => _attempt(
+    () => _usersApi
+        .deactivateCenterUserV1CentersCenterIdUsersUserIdDeactivatePost(
+          centerId: centerId,
+          userId: userId,
+        ),
+    notice: TeamNotice.deactivated,
+  );
+
+  /// Gives the access back. Refused when a higher rank was the one who took it
+  /// away: from the list there is no telling who did.
+  Future<TeamOutcome> activate({
+    required String centerId,
+    required String userId,
+  }) => _attempt(
+    () => _usersApi.activateCenterUserV1CentersCenterIdUsersUserIdActivatePost(
+      centerId: centerId,
+      userId: userId,
+    ),
+    notice: TeamNotice.activated,
   );
 
   Future<TeamOutcome> _attempt(

@@ -19,10 +19,16 @@ void main() {
     String? centerId = 'center-1',
     List<Map<String, Object?>>? people,
     FakeResponse? inviteRefusal,
+    bool national = false,
+    String me = 'me-1',
   }) async {
     final adapter = FakeHttpAdapter((options) {
       if (options.path.endsWith('/reinvite')) {
         return FakeResponse(200, {'message': 'ok'});
+      }
+      if (options.path.endsWith('/deactivate') ||
+          options.path.endsWith('/activate')) {
+        return inviteRefusal ?? FakeResponse(200, userJson());
       }
       if (options.method == 'POST') {
         return inviteRefusal ?? FakeResponse(201, userJson());
@@ -36,6 +42,8 @@ void main() {
         restClientProvider.overrideWithValue(RestClient(fakeDio(adapter))),
         isCenterCoordinatorProvider.overrideWithValue(coordinator),
         myCenterIdProvider.overrideWithValue(centerId),
+        sessionUserIdProvider.overrideWithValue(me),
+        isNationalAdminProvider.overrideWithValue(national),
       ],
     );
     addTearDown(container.dispose);
@@ -97,8 +105,8 @@ void main() {
   testWidgets('a disabled account is marked and cannot be resent', (
     tester,
   ) async {
-    // The server refuses reinviting a deactivated account, and reactivating it
-    // is desk work.
+    // The server refuses reinviting a deactivated account until it is active
+    // again.
     await pumpDirectory(
       tester,
       coordinator: true,
@@ -196,5 +204,107 @@ void main() {
 
     expect(find.text('Escribe el correo'), findsOneWidget);
     expect(adapter.requests.any((r) => r.method == 'POST'), isFalse);
+  });
+
+  group('turning access off and on', () {
+    testWidgets('a volunteer is not offered it', (tester) async {
+      await pumpDirectory(tester, coordinator: false);
+
+      expect(find.byTooltip('Opciones'), findsNothing);
+    });
+
+    testWidgets('coordination deactivates a volunteer after saying what '
+        'it does', (tester) async {
+      final adapter = await pumpDirectory(tester, coordinator: true);
+
+      await tester.tap(find.byTooltip('Opciones'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Desactivar acceso'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('¿Desactivar a Ana Pérez?'), findsOneWidget);
+      expect(find.textContaining('se cierran sus sesiones'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Desactivar acceso'));
+      await tester.pumpAndSettle();
+
+      expect(
+        adapter.requests.any(
+          (request) => request.path.endsWith(
+            '/centers/center-1/users/user-1/deactivate',
+          ),
+        ),
+        isTrue,
+      );
+      expect(find.text('Ana Pérez ya no puede entrar.'), findsOneWidget);
+    });
+
+    testWidgets('a deactivated volunteer can be let back in', (tester) async {
+      final adapter = await pumpDirectory(
+        tester,
+        coordinator: true,
+        people: [userJson(isActive: false)],
+      );
+
+      await tester.tap(find.byTooltip('Opciones'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reactivar acceso'));
+      await tester.pumpAndSettle();
+
+      expect(
+        adapter.requests.any((request) => request.path.endsWith('/activate')),
+        isTrue,
+      );
+      expect(find.text('Ana Pérez puede volver a entrar.'), findsOneWidget);
+    });
+
+    testWidgets('coordination cannot change another coordinator, nor itself', (
+      tester,
+    ) async {
+      await pumpDirectory(
+        tester,
+        coordinator: true,
+        me: 'user-1',
+        people: [
+          userJson(),
+          userJson(id: 'user-2', username: 'beto', centerRole: 'coordinator'),
+        ],
+      );
+
+      expect(find.byTooltip('Opciones'), findsNothing);
+    });
+
+    testWidgets('a national administration can change a coordinator', (
+      tester,
+    ) async {
+      await pumpDirectory(
+        tester,
+        coordinator: true,
+        national: true,
+        people: [userJson(centerRole: 'coordinator')],
+      );
+
+      expect(find.byTooltip('Opciones'), findsOneWidget);
+    });
+
+    testWidgets('a refusal from a higher rank is said in words', (
+      tester,
+    ) async {
+      await pumpDirectory(
+        tester,
+        coordinator: true,
+        people: [userJson(isActive: false)],
+        inviteRefusal: FakeResponse(403, {
+          'error': {'code': 'DECIDED_BY_HIGHER_ROLE', 'message': 'Forbidden'},
+        }),
+      );
+
+      await tester.tap(find.byTooltip('Opciones'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reactivar acceso'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('rol superior'), findsOneWidget);
+    });
   });
 }
