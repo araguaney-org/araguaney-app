@@ -105,6 +105,23 @@ void main() {
     expect(boxes.single.queryParameters['center_id'], 'center-7');
   });
 
+  test('a centre chosen during a refresh is refreshed once it ends', () async {
+    // The running refresh read the previous centre; without a second one the
+    // offline window would keep the wrong centre's boxes.
+    final adapter = FakeHttpAdapter(
+      (_) => const FakeResponse(200, [], delay: Duration(milliseconds: 20)),
+    );
+    final container = containerWith(adapter, workingCenter: 'center-7');
+    final coordinator = container.read(syncCoordinatorProvider);
+
+    final first = coordinator.refreshAll();
+    coordinator.workingCenterChanged();
+    await first;
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+
+    expect(adapter.requests.where((r) => r.path == '/v1/boxes'), hasLength(2));
+  });
+
   test('a session with its own centre sends no centre', () async {
     final adapter = FakeHttpAdapter((_) => FakeResponse(200, const []));
     final container = containerWith(adapter);

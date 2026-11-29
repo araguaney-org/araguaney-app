@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/boxes/data/boxes_providers.dart';
@@ -20,6 +22,10 @@ class SyncCoordinator {
 
   final Ref _ref;
   bool _running = false;
+
+  /// The working centre changed while a refresh was running. That refresh
+  /// read the previous centre at its start, so one more runs when it ends.
+  bool _centerChangedWhileRunning = false;
 
   /// A sync outlives the screen that asked for it: signing out tears the
   /// providers down while the requests are still in flight. Without this flag
@@ -44,6 +50,23 @@ class SyncCoordinator {
       await _flushQueue();
     } finally {
       _running = false;
+      if (_centerChangedWhileRunning && !_disposed) {
+        _centerChangedWhileRunning = false;
+        unawaited(refreshAll());
+      }
+    }
+  }
+
+  /// A national administration chose another working centre: its boxes are
+  /// the ones the offline window has to hold. Unlike a returning signal, this
+  /// is not dropped when a refresh is already running — that refresh is
+  /// filling the window with the previous centre.
+  void workingCenterChanged() {
+    if (_disposed) return;
+    if (_running) {
+      _centerChangedWhileRunning = true;
+    } else {
+      unawaited(refreshAll());
     }
   }
 
@@ -101,7 +124,7 @@ final syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
   // A national administration that changes its working centre needs that
   // centre's boxes in the offline window, not the previous one's.
   ref.listen<String?>(writeCenterIdProvider, (previous, next) {
-    if (next != null && next != previous) coordinator.refreshAll();
+    if (next != null && next != previous) coordinator.workingCenterChanged();
   });
 
   return coordinator;
