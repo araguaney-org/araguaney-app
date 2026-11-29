@@ -16,7 +16,13 @@ void main() {
     expect(urls.privacy, endsWith('/en/privacy'));
   });
 
+  test('Portuguese carries its prefix and its own slugs', () {
+    final urls = TermsSheet.urlsFor('pt');
+    expect(urls.terms, endsWith('/pt/termos'));
+    expect(urls.privacy, endsWith('/pt/privacidade'));
+  });
+
   test('any other language falls back to the web default', () {
-    expect(TermsSheet.urlsFor('pt').terms, endsWith('/terminos'));
+    expect(TermsSheet.urlsFor('fr').terms, endsWith('/terminos'));
   });
 }

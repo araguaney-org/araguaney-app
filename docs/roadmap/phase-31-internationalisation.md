@@ -175,9 +175,11 @@ What keeps it from being half done is the same thing that kept English whole:
 - **Brazilian, not European.** *Você*, *celular*, *e-mail*: the people most
   likely to need it are in Brazil.
 
-The public pages — terms, privacy, the centre application — exist in Spanish
-and English only, so a Portuguese reader is sent to the Spanish ones. Adding
-Portuguese to the web belongs to the other repository.
+The public pages — terms, privacy, the centre application — got Portuguese
+on the web the same day (araguaney-org/araguaney#409), and the application
+sends a Portuguese reader to `/pt/termos`, `/pt/privacidade` and
+`/pt/cadastrar-centro`. The emails and the invitation address the API returns
+are still Spanish; the web's language selector covers them.
 
 ## What the sweep missed, and what now catches it
 
