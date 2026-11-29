@@ -10,7 +10,7 @@ import '../models/export_job_out.dart';
 import '../models/incident_create.dart';
 import '../models/incident_out.dart';
 import '../models/milestone_in.dart';
-import '../models/qr_event_out.dart';
+import '../models/operational_event_out.dart';
 import '../models/reception_create.dart';
 import '../models/reception_out.dart';
 import '../models/shipment_create.dart';
@@ -23,12 +23,15 @@ part 'shipments_api.g.dart';
 abstract class ShipmentsApi {
   factory ShipmentsApi(Dio dio, {String? baseUrl}) = _ShipmentsApi;
 
-  /// List Shipments
+  /// List Shipments.
+  ///
+  /// [centerId] - Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.
   @GET('/v1/shipments')
   Future<List<ShipmentOut>> listShipmentsV1ShipmentsGet({
     @Query('limit') int? limit = 200,
     @Query('offset') int? offset = 0,
     @Query('status') String? status,
+    @Query('center_id') String? centerId,
   });
 
   /// Create Shipment
@@ -90,7 +93,8 @@ abstract class ShipmentsApi {
 
   /// List Shipment Events
   @GET('/v1/shipments/{shipment_id}/events')
-  Future<List<QrEventOut>> listShipmentEventsV1ShipmentsShipmentIdEventsGet({
+  Future<List<OperationalEventOut>>
+  listShipmentEventsV1ShipmentsShipmentIdEventsGet({
     @Path('shipment_id') required String shipmentId,
   });
 

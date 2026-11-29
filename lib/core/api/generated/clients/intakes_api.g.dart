@@ -21,11 +21,13 @@ class _IntakesApi implements IntakesApi {
 
   @override
   Future<List<IntakeOut>> listIntakesV1IntakesGet({
+    String? centerId,
     int? limit = 200,
     int? offset = 0,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
+      r'center_id': centerId,
       r'limit': limit,
       r'offset': offset,
     };

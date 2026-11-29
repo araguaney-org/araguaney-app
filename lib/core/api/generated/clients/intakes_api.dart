@@ -16,9 +16,12 @@ part 'intakes_api.g.dart';
 abstract class IntakesApi {
   factory IntakesApi(Dio dio, {String? baseUrl}) = _IntakesApi;
 
-  /// List Intakes
+  /// List Intakes.
+  ///
+  /// [centerId] - Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.
   @GET('/v1/intakes')
   Future<List<IntakeOut>> listIntakesV1IntakesGet({
+    @Query('center_id') String? centerId,
     @Query('limit') int? limit = 200,
     @Query('offset') int? offset = 0,
   });

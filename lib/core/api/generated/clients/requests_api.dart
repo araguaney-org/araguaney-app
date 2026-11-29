@@ -6,6 +6,7 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../models/request_create.dart';
+import '../models/request_match_out.dart';
 import '../models/request_message_create.dart';
 import '../models/request_message_out.dart';
 import '../models/request_out.dart';
@@ -44,7 +45,8 @@ abstract class RequestsApi {
   /// El stock sale de la base y viene acotado por centro: un coordinador no.
   /// descubre por aquí el inventario de otro. Lista vacía si la IA no está.
   @GET('/v1/requests/{request_id}/matches')
-  Future<dynamic> matchRequestWithStockV1RequestsRequestIdMatchesGet({
+  Future<List<RequestMatchOut>>
+  matchRequestWithStockV1RequestsRequestIdMatchesGet({
     @Path('request_id') required String requestId,
   });
 

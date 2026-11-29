@@ -2668,6 +2668,134 @@
         "title": "DeviceTokenUnregister",
         "type": "object"
       },
+      "DonationCenterOut": {
+        "additionalProperties": false,
+        "description": "La donación vista por el centro: agrega quién la anunció.\n\nSolo el nombre, para confirmar en la puerta que quien entrega es quien\nanunció. Nada de correo, teléfono ni documento: esos datos siguen viviendo\nen el donante y no viajan en cada listado. Va en un esquema aparte, y no en\n`DonationOut`, porque `DonationOut` también responde al enlace de gestión que\nrecibe quien dona, y ese enlace se puede reenviar.",
+        "properties": {
+          "atypical_volume": {
+            "default": false,
+            "title": "Atypical Volume",
+            "type": "boolean"
+          },
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "donor_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Donor Name"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "intended_campaign_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intended Campaign Id"
+          },
+          "intended_center_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Intended Center Id"
+          },
+          "items": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/DonationItemOut"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "photos": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/DonationPhotoOut"
+            },
+            "title": "Photos",
+            "type": "array"
+          },
+          "received_center_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received Center Id"
+          },
+          "registered_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Registered At"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "status",
+          "intended_center_id",
+          "intended_campaign_id",
+          "received_center_id",
+          "notes",
+          "created_at",
+          "registered_at"
+        ],
+        "title": "DonationCenterOut",
+        "type": "object"
+      },
       "DonationCreate": {
         "additionalProperties": false,
         "properties": {
@@ -4023,6 +4151,73 @@
           "ok"
         ],
         "title": "OkOut",
+        "type": "object"
+      },
+      "OperationalEventOut": {
+        "additionalProperties": false,
+        "description": "Un evento de caja, tarima o envío visto desde el panel: dice quién lo hizo.\n\nSolo el nombre visible, nunca el correo. Es un esquema aparte de\n`QrEventOut` a propósito: ese también responde en la ficha pública del QR,\ny el nombre de quien selló una caja no es algo que un desconocido con el\ncódigo deba ver. `None` si la cuenta ya no existe o se anonimizó.",
+        "properties": {
+          "actor_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actor Name"
+          },
+          "from_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Status"
+          },
+          "milestone": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Milestone"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          },
+          "to_status": {
+            "title": "To Status",
+            "type": "string"
+          },
+          "ts": {
+            "format": "date-time",
+            "title": "Ts",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_status",
+          "to_status",
+          "note",
+          "ts"
+        ],
+        "title": "OperationalEventOut",
         "type": "object"
       },
       "PalletAddBoxIn": {
@@ -5940,6 +6135,31 @@
           "description"
         ],
         "title": "RequestCreate",
+        "type": "object"
+      },
+      "RequestMatchOut": {
+        "additionalProperties": false,
+        "description": "Una categoría que pide la solicitud y el stock que hay de ella.\n\nLas cifras salen de un `GROUP BY` sobre las cajas, nunca del modelo de IA:\nla IA solo interpreta qué categorías pide el texto.",
+        "properties": {
+          "box_count": {
+            "title": "Box Count",
+            "type": "integer"
+          },
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "total_units": {
+            "title": "Total Units",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "total_units",
+          "box_count"
+        ],
+        "title": "RequestMatchOut",
         "type": "object"
       },
       "RequestMessageCreate": {
@@ -9449,6 +9669,25 @@
               "title": "Offset",
               "type": "integer"
             }
+          },
+          {
+            "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+            "in": "query",
+            "name": "center_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+              "title": "Center Id"
+            }
           }
         ],
         "responses": {
@@ -9680,7 +9919,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/QrEventOut"
+                    "$ref": "#/components/schemas/OperationalEventOut"
                   },
                   "title": "Response List Box Events V1 Boxes  Box Id  Events Get",
                   "type": "array"
@@ -11870,7 +12109,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/DonationOut"
+                    "$ref": "#/components/schemas/DonationCenterOut"
                   },
                   "title": "Response List Donations V1 Donations Get",
                   "type": "array"
@@ -11921,7 +12160,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DonationOut"
+                  "$ref": "#/components/schemas/DonationCenterOut"
                 }
               }
             },
@@ -12096,7 +12335,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DonationOut"
+                  "$ref": "#/components/schemas/DonationCenterOut"
                 }
               }
             },
@@ -12507,6 +12746,25 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            }
+          },
+          {
+            "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+            "in": "query",
+            "name": "center_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+              "title": "Center Id"
             }
           }
         ],
@@ -13214,6 +13472,25 @@
               "title": "Offset",
               "type": "integer"
             }
+          },
+          {
+            "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+            "in": "query",
+            "name": "center_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+              "title": "Center Id"
+            }
           }
         ],
         "responses": {
@@ -13547,7 +13824,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/QrEventOut"
+                    "$ref": "#/components/schemas/OperationalEventOut"
                   },
                   "title": "Response List Pallet Events V1 Pallets  Pallet Id  Events Get",
                   "type": "array"
@@ -15870,8 +16147,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "additionalProperties": true,
-                    "type": "object"
+                    "$ref": "#/components/schemas/RequestMatchOut"
                   },
                   "title": "Response Match Request With Stock V1 Requests  Request Id  Matches Get",
                   "type": "array"
@@ -16147,6 +16423,25 @@
               "minimum": 0,
               "title": "Offset",
               "type": "integer"
+            }
+          },
+          {
+            "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+            "in": "query",
+            "name": "center_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.",
+              "title": "Center Id"
             }
           }
         ],
@@ -16564,7 +16859,7 @@
               "application/json": {
                 "schema": {
                   "items": {
-                    "$ref": "#/components/schemas/QrEventOut"
+                    "$ref": "#/components/schemas/OperationalEventOut"
                   },
                   "title": "Response List Shipment Events V1 Shipments  Shipment Id  Events Get",
                   "type": "array"
@@ -17121,6 +17416,23 @@
           },
           {
             "in": "query",
+            "name": "entity_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 64,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Entity Id"
+            }
+          },
+          {
+            "in": "query",
             "name": "user_id",
             "required": false,
             "schema": {
@@ -17327,6 +17639,25 @@
                 }
               ],
               "title": "Is Active"
+            }
+          },
+          {
+            "description": "Busca en nombre, usuario y correo",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Busca en nombre, usuario y correo",
+              "title": "Q"
             }
           },
           {
