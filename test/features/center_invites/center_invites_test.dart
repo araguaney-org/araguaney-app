@@ -382,4 +382,28 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('a refused link says why and shows no QR', (tester) async {
+    await pumpInvites(
+      tester,
+      actionResponse: FakeResponse(400, {
+        'error': {
+          'code': 'EXPIRY_REQUIRED',
+          'message': 'Expiry required',
+          'field': 'expires_in_days',
+        },
+      }),
+    );
+
+    await tester.tap(find.text('Nuevo link'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Crear link'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(QrImageView), findsNothing);
+    expect(
+      find.text('Un link sin aprobación tiene que vencer.'),
+      findsOneWidget,
+    );
+  });
 }

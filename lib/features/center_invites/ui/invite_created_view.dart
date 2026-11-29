@@ -81,13 +81,20 @@ class InviteCreatedView extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           FilledButton.icon(
-            onPressed: () => ref.read(shareTextProvider)(
-              context.l10n.inviteShareMessage(
-                invite.centerName,
-                invite.joinUrl,
-              ),
-              subject: invite.centerName,
-            ),
+            onPressed: () async {
+              try {
+                await ref.read(shareTextProvider)(
+                  context.l10n.inviteShareMessage(
+                    invite.centerName,
+                    invite.joinUrl,
+                  ),
+                  subject: invite.centerName,
+                );
+              } on Object {
+                // A share sheet that fails to open loses nothing: the link and
+                // its copy button are still on this screen.
+              }
+            },
             icon: const Icon(Icons.share_outlined),
             label: Text(context.l10n.inviteShareAction),
           ),

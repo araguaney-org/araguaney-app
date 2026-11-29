@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/generated/models/center_invite_out.dart';
 import '../../../core/api/generated/models/center_join_request_out.dart';
 import '../../../core/api/refusal_copy.dart';
@@ -260,22 +261,23 @@ class _CenterInvitesViewState extends ConsumerState<CenterInvitesView> {
     );
   }
 
+  /// One section's rows. A reload keeps showing what was there — Riverpod
+  /// keeps the previous value while an invalidated provider loads — instead of
+  /// collapsing the list into a spinner after every decision.
   List<Widget> _section<T>(
     AsyncValue<InvitesOutcome<List<T>>> value, {
     required String empty,
     required Widget Function(T) row,
-  }) => switch (value) {
-    AsyncData(value: InvitesRead(:final value)) when value.isEmpty => [
-      _Note(empty),
-    ],
-    AsyncData(value: InvitesRead(:final value)) => [
-      for (final item in value) row(item),
-    ],
-    AsyncData(value: InvitesRefused(:final failure)) => [
+  }) => switch (value.value) {
+    InvitesRead(:final value) when value.isEmpty => [_Note(empty)],
+    InvitesRead(:final value) => [for (final item in value) row(item)],
+    InvitesRefused(:final failure) => [
       _Note(failure.operatorMessage(context.l10n)),
     ],
-    AsyncError(:final error) => [_Note('$error')],
-    _ => [
+    null when value.hasError => [
+      _Note(ApiErrorMapper.fromAny(value.error!).operatorMessage(context.l10n)),
+    ],
+    null => [
       const Padding(
         padding: EdgeInsets.all(24),
         child: Center(child: CircularProgressIndicator()),
