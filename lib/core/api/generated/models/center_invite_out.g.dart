@@ -10,7 +10,9 @@ CenterInviteOut _$CenterInviteOutFromJson(Map<String, dynamic> json) =>
     CenterInviteOut(
       centerId: json['center_id'] as String,
       createdAt: DateTime.parse(json['created_at'] as String),
-      expiresAt: DateTime.parse(json['expires_at'] as String),
+      expiresAt: json['expires_at'] == null
+          ? null
+          : DateTime.parse(json['expires_at'] as String),
       id: json['id'] as String,
       label: json['label'] as String?,
       maxUses: (json['max_uses'] as num?)?.toInt(),
@@ -26,7 +28,7 @@ Map<String, dynamic> _$CenterInviteOutToJson(CenterInviteOut instance) =>
     <String, dynamic>{
       'center_id': instance.centerId,
       'created_at': instance.createdAt.toIso8601String(),
-      'expires_at': instance.expiresAt.toIso8601String(),
+      'expires_at': instance.expiresAt?.toIso8601String(),
       'id': instance.id,
       'label': instance.label,
       'max_uses': instance.maxUses,

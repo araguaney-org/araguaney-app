@@ -12,7 +12,9 @@ CenterInviteCreatedOut _$CenterInviteCreatedOutFromJson(
   centerId: json['center_id'] as String,
   centerName: json['center_name'] as String,
   createdAt: DateTime.parse(json['created_at'] as String),
-  expiresAt: DateTime.parse(json['expires_at'] as String),
+  expiresAt: json['expires_at'] == null
+      ? null
+      : DateTime.parse(json['expires_at'] as String),
   id: json['id'] as String,
   joinUrl: json['join_url'] as String,
   label: json['label'] as String?,
@@ -32,7 +34,7 @@ Map<String, dynamic> _$CenterInviteCreatedOutToJson(
   'center_id': instance.centerId,
   'center_name': instance.centerName,
   'created_at': instance.createdAt.toIso8601String(),
-  'expires_at': instance.expiresAt.toIso8601String(),
+  'expires_at': instance.expiresAt?.toIso8601String(),
   'id': instance.id,
   'join_url': instance.joinUrl,
   'label': instance.label,

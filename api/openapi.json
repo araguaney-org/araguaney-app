@@ -1801,11 +1801,18 @@
         "additionalProperties": false,
         "properties": {
           "expires_in_days": {
+            "anyOf": [
+              {
+                "maximum": 180.0,
+                "minimum": 1.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "default": 30,
-            "maximum": 180.0,
-            "minimum": 1.0,
-            "title": "Expires In Days",
-            "type": "integer"
+            "title": "Expires In Days"
           },
           "label": {
             "anyOf": [
@@ -1860,9 +1867,16 @@
             "type": "string"
           },
           "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
           },
           "id": {
             "format": "uuid",
@@ -1956,9 +1970,16 @@
             "type": "string"
           },
           "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
           },
           "id": {
             "format": "uuid",
@@ -3733,9 +3754,16 @@
             "type": "string"
           },
           "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
           },
           "requires_approval": {
             "title": "Requires Approval",
@@ -10914,6 +10942,64 @@
         ]
       }
     },
+    "/v1/centers/{center_id}/invites/{invite_id}/reactivate": {
+      "post": {
+        "operationId": "reactivate_invite_v1_centers__center_id__invites__invite_id__reactivate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "center_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Center Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "invite_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Invite Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CenterInviteOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Reactivate Invite",
+        "tags": [
+          "center-invites"
+        ]
+      }
+    },
     "/v1/centers/{center_id}/invites/{invite_id}/revoke": {
       "post": {
         "operationId": "revoke_invite_v1_centers__center_id__invites__invite_id__revoke_post",
@@ -11253,6 +11339,122 @@
           }
         ],
         "summary": "Invite User",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/v1/centers/{center_id}/users/{user_id}/activate": {
+      "post": {
+        "operationId": "activate_center_user_v1_centers__center_id__users__user_id__activate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "center_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Center Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Activate Center User",
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/v1/centers/{center_id}/users/{user_id}/deactivate": {
+      "post": {
+        "operationId": "deactivate_center_user_v1_centers__center_id__users__user_id__deactivate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "center_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Center Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "user_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "User Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Deactivate Center User",
         "tags": [
           "users"
         ]

@@ -29,7 +29,7 @@ class CenterInviteOut {
   @JsonKey(name: 'created_at')
   final DateTime createdAt;
   @JsonKey(name: 'expires_at')
-  final DateTime expiresAt;
+  final DateTime? expiresAt;
   final String id;
   final String? label;
   @JsonKey(name: 'max_uses')

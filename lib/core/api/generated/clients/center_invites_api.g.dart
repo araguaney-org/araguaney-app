@@ -85,6 +85,37 @@ class _CenterInvitesApi implements CenterInvitesApi {
 
   @override
   Future<CenterInviteOut>
+  reactivateInviteV1CentersCenterIdInvitesInviteIdReactivatePost({
+    required String centerId,
+    required String inviteId,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options = _setStreamType<CenterInviteOut>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/v1/centers/${centerId}/invites/${inviteId}/reactivate',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, Object?>>(_options);
+    late CenterInviteOut _value;
+    try {
+      _value = CenterInviteOut.fromJson(_result.data!);
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<CenterInviteOut>
   revokeInviteV1CentersCenterIdInvitesInviteIdRevokePost({
     required String centerId,
     required String inviteId,

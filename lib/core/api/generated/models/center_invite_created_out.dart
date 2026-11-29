@@ -35,7 +35,7 @@ class CenterInviteCreatedOut {
   @JsonKey(name: 'created_at')
   final DateTime createdAt;
   @JsonKey(name: 'expires_at')
-  final DateTime expiresAt;
+  final DateTime? expiresAt;
   final String id;
   @JsonKey(name: 'join_url')
   final String joinUrl;

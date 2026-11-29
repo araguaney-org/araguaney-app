@@ -36,6 +36,14 @@ abstract class CenterInvitesApi {
     @Body() required CenterInviteCreate body,
   });
 
+  /// Reactivate Invite
+  @POST('/v1/centers/{center_id}/invites/{invite_id}/reactivate')
+  Future<CenterInviteOut>
+  reactivateInviteV1CentersCenterIdInvitesInviteIdReactivatePost({
+    @Path('center_id') required String centerId,
+    @Path('invite_id') required String inviteId,
+  });
+
   /// Revoke Invite
   @POST('/v1/centers/{center_id}/invites/{invite_id}/revoke')
   Future<CenterInviteOut>

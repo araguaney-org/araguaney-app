@@ -21,7 +21,7 @@ class InvitePublicOut {
   @JsonKey(name: 'center_name')
   final String centerName;
   @JsonKey(name: 'expires_at')
-  final DateTime expiresAt;
+  final DateTime? expiresAt;
   @JsonKey(name: 'requires_approval')
   final bool requiresApproval;
 

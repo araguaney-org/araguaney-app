@@ -19,7 +19,7 @@ class CenterInviteCreate {
       _$CenterInviteCreateFromJson(json);
 
   @JsonKey(name: 'expires_in_days')
-  final int expiresInDays;
+  final int? expiresInDays;
   final String? label;
   @JsonKey(name: 'max_uses')
   final int? maxUses;
