@@ -48,9 +48,14 @@ class BoxesRepository {
       _db.syncMarkersDao.watch(SyncResource.boxes);
 
   /// Refreshes the cached window of boxes.
-  Future<SyncOutcome> refresh() async {
+  ///
+  /// [centerId] is the working centre of a national administration, which the
+  /// server would otherwise answer with every centre's boxes: asking for one
+  /// centre fills the whole offline window with the boxes that are in the room.
+  /// For everybody else it is null and the server scopes by the token.
+  Future<SyncOutcome> refresh({String? centerId}) async {
     try {
-      final rows = await _fetchWindow();
+      final rows = await _fetchWindow(centerId);
       await _db.boxesDao.replaceAll(rows);
 
       final at = _now();
@@ -88,7 +93,7 @@ class BoxesRepository {
     }
   }
 
-  Future<List<BoxRow>> _fetchWindow() async {
+  Future<List<BoxRow>> _fetchWindow(String? centerId) async {
     final collected = <BoxRow>[];
     var offset = 0;
 
@@ -96,6 +101,7 @@ class BoxesRepository {
       final page = await _boxesApi.listBoxesV1BoxesGet(
         limit: pageSize,
         offset: offset,
+        centerId: centerId,
       );
       collected.addAll(page.map(toBoxRow));
 

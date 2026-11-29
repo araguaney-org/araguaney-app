@@ -12,7 +12,7 @@ import '../models/box_code_block_out.dart';
 import '../models/box_code_reserve_in.dart';
 import '../models/box_public_out.dart';
 import '../models/export_job_out.dart';
-import '../models/qr_event_out.dart';
+import '../models/operational_event_out.dart';
 
 part 'boxes_api.g.dart';
 
@@ -28,12 +28,15 @@ abstract class BoxesApi {
     @Path('code') required String code,
   });
 
-  /// List Boxes
+  /// List Boxes.
+  ///
+  /// [centerId] - Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.
   @GET('/v1/boxes')
   Future<List<AppSchemasBoxBoxOut>> listBoxesV1BoxesGet({
     @Query('limit') int? limit = 200,
     @Query('offset') int? offset = 0,
     @Query('status') String? status,
+    @Query('center_id') String? centerId,
   });
 
   /// Available Box Codes.
@@ -70,7 +73,7 @@ abstract class BoxesApi {
 
   /// List Box Events
   @GET('/v1/boxes/{box_id}/events')
-  Future<List<QrEventOut>> listBoxEventsV1BoxesBoxIdEventsGet({
+  Future<List<OperationalEventOut>> listBoxEventsV1BoxesBoxIdEventsGet({
     @Path('box_id') required String boxId,
   });
 

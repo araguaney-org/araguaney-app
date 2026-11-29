@@ -6,13 +6,13 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../models/export_job_out.dart';
+import '../models/operational_event_out.dart';
 import '../models/pallet_add_box_in.dart';
 import '../models/pallet_close_in.dart';
 import '../models/pallet_create.dart';
 import '../models/pallet_detail_out.dart';
 import '../models/pallet_out.dart';
 import '../models/pallet_public_out.dart';
-import '../models/qr_event_out.dart';
 
 part 'pallets_api.g.dart';
 
@@ -26,12 +26,15 @@ abstract class PalletsApi {
     @Path('code') required String code,
   });
 
-  /// List Pallets
+  /// List Pallets.
+  ///
+  /// [centerId] - Filtra por un centro. Solo cuenta para quien ve todos los centros (administración nacional, superadmin); para el resto se ignora y se usa su propio centro.
   @GET('/v1/pallets')
   Future<List<PalletOut>> listPalletsV1PalletsGet({
     @Query('limit') int? limit = 200,
     @Query('offset') int? offset = 0,
     @Query('status') String? status,
+    @Query('center_id') String? centerId,
   });
 
   /// Create Pallet
@@ -73,7 +76,7 @@ abstract class PalletsApi {
 
   /// List Pallet Events
   @GET('/v1/pallets/{pallet_id}/events')
-  Future<List<QrEventOut>> listPalletEventsV1PalletsPalletIdEventsGet({
+  Future<List<OperationalEventOut>> listPalletEventsV1PalletsPalletIdEventsGet({
     @Path('pallet_id') required String palletId,
   });
 

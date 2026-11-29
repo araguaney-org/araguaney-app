@@ -144,7 +144,9 @@ This repository now excludes `qr` instead, and `DashboardApi` is generated with
 /v1/dashboard/national/summary` still generates as `dynamic`, which is harmless:
 it requires national administration and this application does not call it.
 
-## 6. Named codes and Spanish messages for refusals an operator reads — **partly resolved**
+## 6. Named codes and Spanish messages for refusals an operator reads — **resolved**
+
+**Closed on 2026-11-28** (araguaney-org/araguaney#411): private threads answer `NOT_THREAD_PARTICIPANT`, worded in `refusal_copy.dart`.
 
 **On 2026-09-03** the thread service started answering `NOT_CAMPAIGN_MEMBER`
 instead of `FORBIDDEN`, and `refusal_copy.dart` already names that code, so a
@@ -272,7 +274,9 @@ routes that Phase 10 listed as unused for months.
 
 ---
 
-## 9. A `center_id` filter on the list endpoints
+## 9. A `center_id` filter on the list endpoints — **resolved**
+
+**Closed on 2026-11-28** (#411): the four list endpoints take `center_id` for sessions that see every centre. The working centre travels with the box window, pallets, shipments and captures; the client-side filter stays as a guard.
 
 **What we need.** `GET /v1/boxes`, `/v1/pallets`, `/v1/shipments` and
 `/v1/intakes` accept an optional `center_id` query parameter, scoped the way
@@ -299,7 +303,9 @@ already carries its centre, so nothing is guessed; it is only wasteful.
 
 ---
 
-## 10. A question, not a request: the donor on `DonationOut`
+## 10. A question, not a request: the donor on `DonationOut` — **resolved**
+
+**Closed on 2026-11-28** (#411), after the owner asked for it: the centre routes answer `DonationCenterOut` with `donor_name`, filled only for the centres the donation is for. The record shows it as «Anunciada por».
 
 **What we noticed.** `DonationOut` publishes the code, the status, the declared
 items, the photos and the centres. It publishes **nothing about who donated**,
@@ -322,7 +328,9 @@ be the wrong move; asking whether it was a choice is not.
 
 ---
 
-## 11. `entity_id` on the audit log, and who may read it
+## 11. `entity_id` on the audit log, and who may read it — **resolved**
+
+**Closed on 2026-11-28** (#411) in its narrow form, approved by the owner: `entity_id` on the studio audit, and `actor_name` — the visible name, never the email — on box, pallet and shipment events, which any centre role reads.
 
 **What we need.** Two changes to `GET /v1/studio/audit`, and the second one is a
 decision rather than a line of code:
@@ -352,7 +360,9 @@ one role and an empty space for the others would be worse than not offering it.
 
 ---
 
-## 12. A `q` on `GET /v1/studio/users`
+## 12. A `q` on `GET /v1/studio/users` — **resolved**
+
+**Closed on 2026-11-28** (#411): `q` searches name, username and email within the session's scope; the people list searches on the server.
 
 **What we need.** An optional `q` that matches full name, username and email,
 the way `/v1/product-types/search` already does for the catalogue.
@@ -372,7 +382,9 @@ hidden and nothing is claimed that is not true.
 
 ---
 
-## 13. A response schema for `GET /v1/requests/{id}/matches`
+## 13. A response schema for `GET /v1/requests/{id}/matches` — **resolved**
+
+**Closed on 2026-11-28** (#411): `RequestMatchOut` is declared, and the hand-written reader and its test are gone.
 
 **Blocks:** nothing. Same family as request 4, on the way out instead of in.
 

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_providers.dart';
-import '../../../core/api/generated/models/donation_out.dart';
+import '../../../core/api/generated/models/donation_center_out.dart';
 import '../../../core/api/generated/models/product_type_out.dart';
 import 'donations_repository.dart';
 
@@ -16,18 +16,18 @@ final donationsRepositoryProvider = Provider<DonationsRepository>(
 /// for the received ones to throw half away would bring months of history for
 /// the sake of a tab.
 final incomingDonationsProvider =
-    FutureProvider<DonationsOutcome<List<DonationOut>>>(
+    FutureProvider<DonationsOutcome<List<DonationCenterOut>>>(
       (ref) => ref.watch(donationsRepositoryProvider).list(incoming: true),
     );
 
 final receivedDonationsProvider =
-    FutureProvider<DonationsOutcome<List<DonationOut>>>(
+    FutureProvider<DonationsOutcome<List<DonationCenterOut>>>(
       (ref) => ref.watch(donationsRepositoryProvider).list(incoming: false),
     );
 
 /// A donation's record by its code.
 final donationRecordProvider =
-    FutureProvider.family<DonationsOutcome<DonationOut>, String>(
+    FutureProvider.family<DonationsOutcome<DonationCenterOut>, String>(
       (ref, code) => ref.watch(donationsRepositoryProvider).byCode(code),
     );
 

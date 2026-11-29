@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_providers.dart';
-import '../../../core/api/generated/models/qr_event_out.dart';
+import '../../../core/api/generated/models/operational_event_out.dart';
 import '../../../core/api/generated/models/shipment_out.dart';
 import '../../../core/center/center_providers.dart';
 import 'shipments_repository.dart';
@@ -20,8 +20,12 @@ final shipmentsRepositoryProvider = Provider<ShipmentsRepository>((ref) {
 /// Narrowed to the working centre, by the same rule as the pallets: what leaves
 /// this warehouse is what somebody standing in it can act on.
 final shipmentsProvider = FutureProvider<List<ShipmentOut>>((ref) async {
-  final shipments = await ref.watch(shipmentsRepositoryProvider).list();
+  // The server narrows to the working centre since request 9; the filter
+  // below stays as a guard for a server that answers more than it was asked.
   final center = ref.watch(writeCenterIdProvider);
+  final shipments = await ref
+      .watch(shipmentsRepositoryProvider)
+      .list(centerId: center);
   if (center == null) return shipments;
   return shipments
       .where((shipment) => shipment.centerId == center)
@@ -29,7 +33,8 @@ final shipmentsProvider = FutureProvider<List<ShipmentOut>>((ref) async {
 });
 
 /// The shipment's journey: state changes and logistical milestones.
-final shipmentEventsProvider = FutureProvider.family<List<QrEventOut>, String>(
-  (ref, shipmentId) =>
-      ref.watch(shipmentsRepositoryProvider).events(shipmentId),
-);
+final shipmentEventsProvider =
+    FutureProvider.family<List<OperationalEventOut>, String>(
+      (ref, shipmentId) =>
+          ref.watch(shipmentsRepositoryProvider).events(shipmentId),
+    );

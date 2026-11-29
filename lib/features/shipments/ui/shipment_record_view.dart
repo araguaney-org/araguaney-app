@@ -5,8 +5,8 @@ import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/api_providers.dart';
 import '../../../core/api/export_job.dart';
 import '../../../core/api/generated/models/incident_out.dart';
+import '../../../core/api/generated/models/operational_event_out.dart';
 import '../../../core/api/generated/models/pallet_detail_out.dart';
-import '../../../core/api/generated/models/qr_event_out.dart';
 import '../../../core/api/generated/models/reception_out.dart';
 import '../../../core/api/generated/models/shipment_detail_out.dart';
 import '../../../core/auth/auth_providers.dart';
@@ -715,7 +715,7 @@ class _Incident extends StatelessWidget {
 class _Event extends StatelessWidget {
   const _Event({required this.event});
 
-  final QrEventOut event;
+  final OperationalEventOut event;
 
   @override
   Widget build(BuildContext context) {
@@ -732,7 +732,13 @@ class _Event extends StatelessWidget {
       ),
       title: Text(described.title),
       subtitle: Text(
-        [formatShortDate(described.at), ?described.note].join(' · '),
+        [
+          formatShortDate(described.at),
+          // Who did it, when the server can still say: the question asked by
+          // whoever is holding the object, at a bad moment.
+          if (event.actorName case final who?) context.l10n.timelineBy(who),
+          ?described.note,
+        ].join(' · '),
       ),
     );
   }

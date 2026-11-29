@@ -70,7 +70,7 @@ produce two truths about the same pallet of boxes.
 |---|------|-------------|------------|--------|
 | 1 | Donations repository | `GET /v1/donations` and `GET /v1/donations/{code}` behind a sealed outcome. | 🟠 Medium | ✅ Done |
 | 2 | The list | What is expected at this centre and what was received, as the two questions the server itself separates. | 🟠 Medium | ✅ Done |
-| 3 | The record | The declared contents, the photos, and the state it is in. **Not the donor** — see below. | 🟠 Medium | 🟨 Partial |
+| 3 | The record | The declared contents, the photos, the state it is in, and since 2026-11-28 who announced it — the name only, sent by the server to the centres the donation is for (backend request 10). | 🟠 Medium | ✅ Done |
 | 4 | Receiving | `POST /v1/donations/{code}/receive`, online only, with the reason said on screen. | 🔴 High | ✅ Done |
 | 5 | What the donor declared | `GET /v1/donations/{code}/suggestions` for each free-text line, so the contents are not typed twice. | 🟠 Medium | ✅ Done |
 | 6 | The photos | Reading a photo through its signed link, and asking the server to read a label out of one. | 🟠 Medium | ✅ Done |

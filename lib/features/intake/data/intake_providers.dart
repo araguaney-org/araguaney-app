@@ -95,8 +95,12 @@ final myCampaignsProvider = FutureProvider<List<CampaignOut>>(
 /// was registered today answers «how is this centre doing», and the country's
 /// total is a different question with its own screen.
 final intakesProvider = FutureProvider<List<IntakeOut>>((ref) async {
-  final intakes = await ref.watch(intakeRepositoryProvider).list();
+  // The server narrows to the working centre since request 9; the filter
+  // below stays as a guard for a server that answers more than it was asked.
   final center = ref.watch(writeCenterIdProvider);
+  final intakes = await ref
+      .watch(intakeRepositoryProvider)
+      .list(centerId: center);
   if (center == null) return intakes;
   return intakes
       .where((intake) => intake.centerId == center)

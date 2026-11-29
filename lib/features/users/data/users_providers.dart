@@ -19,7 +19,12 @@ final canManageUsersProvider = Provider<bool>((ref) {
 });
 
 /// What is asked of the server: what it knows how to filter by.
-typedef UserFilter = ({String? centerId, String? centerRole, bool? isActive});
+typedef UserFilter = ({
+  String? centerId,
+  String? centerRole,
+  bool? isActive,
+  String? query,
+});
 
 /// One page of people.
 ///
@@ -33,5 +38,6 @@ final usersPageProvider =
             centerId: filter.centerId,
             centerRole: filter.centerRole,
             isActive: filter.isActive,
+            query: filter.query,
           ),
     );

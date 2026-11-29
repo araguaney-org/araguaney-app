@@ -42,10 +42,8 @@ divides by.
 
 ```mermaid
 pie title Tasks completed (267 tasks, backlog aside)
-    "Done" : 232
+    "Done" : 235
     "Pending" : 32
-    "Partial" : 2
-    "Blocked or external" : 1
 ```
 
 | Phase | Name | Done | Pending | Progress |
@@ -68,13 +66,13 @@ pie title Tasks completed (267 tasks, backlog aside)
 | 15 | [The shipment, from opening to dispatch](phase-15-shipment-workflow.md) | 5 | 1 | 🟨 83% |
 | 16 | [The screens phase 11 never reached](phase-16-session-screens.md) | 11 | 1 | 🟨 92% |
 | 17 | [The product catalogue](phase-17-product-catalogue.md) | 7 | 1 | 🟨 88% |
-| 18 | [Pre-registered donations](phase-18-preregistered-donations.md) | 6 | 2 | 🟨 75% |
+| 18 | [Pre-registered donations](phase-18-preregistered-donations.md) | 7 | 1 | 🟨 88% |
 | 19 | [Reports for the centre](phase-19-center-reports.md) | 7 | 1 | 🟨 88% |
 | 20 | [Campaigns](phase-20-campaigns.md) | 4 | 1 | 🟨 80% |
 | 21 | [Centres](phase-21-centers.md) | 4 | 1 | 🟨 80% |
 | 22 | [The centre application queue](phase-22-center-applications.md) | 5 | 1 | 🟨 83% |
-| 23 | [Incidents and the audit log](phase-23-incidents-and-audit.md) | 4 | 2 | 🟨 67% (1 blocked) |
-| 24 | [Users beyond one centre](phase-24-users-beyond-a-center.md) | 4 | 2 | 🟨 67% (1 partial) |
+| 23 | [Incidents and the audit log](phase-23-incidents-and-audit.md) | 5 | 1 | 🟨 83% |
+| 24 | [Users beyond one centre](phase-24-users-beyond-a-center.md) | 5 | 1 | 🟨 83% |
 | 25 | [The studio](phase-25-the-studio.md) | 2 | 1 | 🟨 67% |
 | 26 | [The shipment, from dispatch to delivery](phase-26-shipment-to-delivery.md) | 5 | 1 | 🟨 83% |
 | 27 | [Creating a transfer](phase-27-create-a-transfer.md) | 4 | 1 | 🟨 80% |
@@ -86,7 +84,7 @@ pie title Tasks completed (267 tasks, backlog aside)
 | 33 | [Moving the client to araguaney.org](phase-33-domain-migration.md) | 7 | 0 | ✅ 100% |
 | 34 | [Catching up with the contract](phase-34-contract-catch-up.md) | 8 | 0 | ✅ 100% |
 | 35 | [Joining a centre through a link](phase-35-center-invites.md) | 7 | 1 | 🟨 88% |
-| **Total** (Phase 10 aside) | | **232** | **35** | **🟨 87%** |
+| **Total** (Phase 10 aside) | | **235** | **32** | **🟨 88%** |
 
 ## What is missing, and how that is kept honest
 

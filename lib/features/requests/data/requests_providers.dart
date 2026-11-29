@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_providers.dart';
+import '../../../core/api/generated/models/request_match_out.dart';
 import '../../../core/api/generated/models/request_out.dart';
 import '../../../core/auth/auth_providers.dart';
 import 'requests_repository.dart';
@@ -28,7 +29,7 @@ final requestRecordProvider =
 /// What the platform has of what a request asks for. An empty list is the
 /// normal answer, so this never fails.
 final requestMatchesProvider =
-    FutureProvider.family<List<RequestMatch>, String>(
+    FutureProvider.family<List<RequestMatchOut>, String>(
       (ref, id) => ref.watch(requestsRepositoryProvider).matches(id),
     );
 

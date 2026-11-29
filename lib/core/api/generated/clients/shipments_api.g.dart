@@ -24,12 +24,14 @@ class _ShipmentsApi implements ShipmentsApi {
     int? limit = 200,
     int? offset = 0,
     String? status,
+    String? centerId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
       r'limit': limit,
       r'offset': offset,
       r'status': status,
+      r'center_id': centerId,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
@@ -268,14 +270,15 @@ class _ShipmentsApi implements ShipmentsApi {
   }
 
   @override
-  Future<List<QrEventOut>> listShipmentEventsV1ShipmentsShipmentIdEventsGet({
+  Future<List<OperationalEventOut>>
+  listShipmentEventsV1ShipmentsShipmentIdEventsGet({
     required String shipmentId,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<List<QrEventOut>>(
+    final _options = _setStreamType<List<OperationalEventOut>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -286,10 +289,13 @@ class _ShipmentsApi implements ShipmentsApi {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<List<dynamic>>(_options);
-    late List<QrEventOut> _value;
+    late List<OperationalEventOut> _value;
     try {
       _value = _result.data!
-          .map((dynamic i) => QrEventOut.fromJson(i as Map<String, dynamic>))
+          .map(
+            (dynamic i) =>
+                OperationalEventOut.fromJson(i as Map<String, dynamic>),
+          )
           .toList();
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);

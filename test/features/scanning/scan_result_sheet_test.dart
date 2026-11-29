@@ -1,6 +1,6 @@
 import 'package:araguaney_app/core/api/api_failure.dart';
 import 'package:araguaney_app/core/api/generated/models/box_public_out.dart';
-import 'package:araguaney_app/core/api/generated/models/donation_out.dart';
+import 'package:araguaney_app/core/api/generated/models/donation_center_out.dart';
 import 'package:araguaney_app/core/api/generated/models/pallet_public_out.dart';
 import 'package:araguaney_app/core/i18n/generated/app_localizations.dart';
 import 'package:araguaney_app/features/scanning/data/scan_resolution.dart';
@@ -102,7 +102,7 @@ void main() {
   testWidgets('a donation status is read in Spanish too', (tester) async {
     await pumpResult(
       tester,
-      DonationFound(DonationOut.fromJson(donationJson())),
+      DonationFound(DonationCenterOut.fromJson(donationJson())),
     );
 
     expect(find.text('Registrada'), findsOneWidget);
@@ -114,7 +114,7 @@ void main() {
   ) async {
     await pumpResult(
       tester,
-      DonationFound(DonationOut.fromJson(donationJson())),
+      DonationFound(DonationCenterOut.fromJson(donationJson())),
     );
 
     expect(find.text('DN-0001'), findsOneWidget);

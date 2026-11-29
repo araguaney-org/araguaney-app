@@ -40,8 +40,15 @@ class PalletsRepository {
 
   final PalletsApi _pallets;
 
-  Future<List<PalletOut>> list({int limit = 100, int offset = 0}) =>
-      _pallets.listPalletsV1PalletsGet(limit: limit, offset: offset);
+  Future<List<PalletOut>> list({
+    int limit = 100,
+    int offset = 0,
+    String? centerId,
+  }) => _pallets.listPalletsV1PalletsGet(
+    limit: limit,
+    offset: offset,
+    centerId: centerId,
+  );
 
   Future<PalletDetailOut> detail(String palletId) =>
       _pallets.getPalletV1PalletsPalletIdGet(palletId: palletId);

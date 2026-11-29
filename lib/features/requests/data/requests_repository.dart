@@ -2,6 +2,7 @@ import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/api_failure.dart';
 import '../../../core/api/generated/clients/requests_api.dart';
 import '../../../core/api/generated/models/request_create.dart';
+import '../../../core/api/generated/models/request_match_out.dart';
 import '../../../core/api/generated/models/request_message_create.dart';
 import '../../../core/api/generated/models/request_message_out.dart';
 import '../../../core/api/generated/models/request_out.dart';
@@ -16,40 +17,6 @@ abstract final class RequestStatus {
   static const closed = 'CLOSED';
 
   static const all = [open, inProgress, resolved, closed];
-}
-
-/// What a category of the request matched against, and how much of it exists.
-///
-/// The endpoint answers an untyped list, so the shape is read by hand and in
-/// one place only — it is request 4's family of problems, and this is the
-/// second body in the contract that arrives without a schema.
-///
-/// A row that does not have the three fields is dropped rather than filled in
-/// with zeros: «no stock» and «the server did not say» are different answers,
-/// and only one of them is worth putting in front of somebody.
-class RequestMatch {
-  const RequestMatch({
-    required this.category,
-    required this.totalUnits,
-    required this.boxCount,
-  });
-
-  static RequestMatch? tryFrom(Object? row) {
-    if (row is! Map) return null;
-    final category = row['category'];
-    final units = row['total_units'];
-    final boxes = row['box_count'];
-    if (category is! String || units is! num || boxes is! num) return null;
-    return RequestMatch(
-      category: category,
-      totalUnits: units.toInt(),
-      boxCount: boxes.toInt(),
-    );
-  }
-
-  final String category;
-  final int totalUnits;
-  final int boxCount;
 }
 
 sealed class RequestsOutcome<T> {
@@ -151,12 +118,14 @@ class RequestsRepository {
   /// not answer, and the board goes on working without the shortcut — so a
   /// failure of the call is treated the same way. Whoever wrote the request
   /// asked for something, not for a suggestion.
-  Future<List<RequestMatch>> matches(String id) async {
+  ///
+  /// The rows are typed since the backend declared their schema (request 13);
+  /// they used to be read by hand.
+  Future<List<RequestMatchOut>> matches(String id) async {
     try {
-      final rows = await _requests
-          .matchRequestWithStockV1RequestsRequestIdMatchesGet(requestId: id);
-      if (rows is! List) return const [];
-      return [for (final row in rows) ?RequestMatch.tryFrom(row)];
+      return await _requests.matchRequestWithStockV1RequestsRequestIdMatchesGet(
+        requestId: id,
+      );
     } on Object {
       return const [];
     }

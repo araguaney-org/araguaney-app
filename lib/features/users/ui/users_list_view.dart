@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/generated/models/center_out.dart';
 import '../../../core/api/generated/models/user_out.dart';
 import '../../../core/i18n/l10n_extension.dart';
@@ -35,22 +38,24 @@ class _UsersListViewState extends ConsumerState<UsersListView> {
   String? _centerId;
   String? _centerRole;
   bool? _isActive;
-  String _typed = '';
+  String _query = '';
+
+  /// The search waits for the typing to pause, so a name is one request and
+  /// not one per letter.
+  Timer? _debounce;
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _filter.dispose();
     super.dispose();
   }
 
-  bool _matches(UserOut user) {
-    if (_typed.isEmpty) return true;
-    final needle = _typed.toLowerCase();
-    return [
-      user.fullName ?? '',
-      user.username,
-      user.email,
-    ].any((field) => field.toLowerCase().contains(needle));
+  void _onTyped(String value) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 350), () {
+      if (mounted) setState(() => _query = value.trim());
+    });
   }
 
   @override
@@ -59,6 +64,7 @@ class _UsersListViewState extends ConsumerState<UsersListView> {
       centerId: _centerId,
       centerRole: _centerRole,
       isActive: _isActive,
+      query: _query.isEmpty ? null : _query,
     );
     final users = ref.watch(usersPageProvider(filter));
     final centers = switch (ref.watch(centersProvider).value) {
@@ -83,11 +89,11 @@ class _UsersListViewState extends ConsumerState<UsersListView> {
             child: TextField(
               controller: _filter,
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.filter_alt_outlined),
+                prefixIcon: const Icon(Icons.search),
                 labelText: context.l10n.usersFilterLabel,
                 helperText: context.l10n.usersFilterHelper,
               ),
-              onChanged: (value) => setState(() => _typed = value.trim()),
+              onChanged: _onTyped,
             ),
           ),
           SizedBox(
@@ -143,12 +149,11 @@ class _UsersListViewState extends ConsumerState<UsersListView> {
               onRefresh: () async => ref.invalidate(usersPageProvider(filter)),
               child: switch (users) {
                 AsyncData(value: UsersRead(:final value)) => _List(
-                  users: value.where(_matches).toList(),
+                  users: value,
                   centers: {
                     for (final center in centers) center.id: center.name,
                   },
-                  narrowed: _typed.isNotEmpty,
-                  loaded: value.length,
+                  query: _query,
                 ),
                 AsyncData(
                   value: UsersRefused(:final isForbidden, :final failure),
@@ -158,7 +163,9 @@ class _UsersListViewState extends ConsumerState<UsersListView> {
                         ? context.l10n.usersForbidden
                         : failure.operatorMessage(context.l10n),
                   ),
-                AsyncError(:final error) => _Message('$error'),
+                AsyncError(:final error) => _Message(
+                  ApiErrorMapper.fromAny(error).operatorMessage(context.l10n),
+                ),
                 _ => const Center(child: CircularProgressIndicator()),
               },
             ),
@@ -173,24 +180,21 @@ class _List extends StatelessWidget {
   const _List({
     required this.users,
     required this.centers,
-    required this.narrowed,
-    required this.loaded,
+    required this.query,
   });
 
   final List<UserOut> users;
   final Map<String, String> centers;
-  final bool narrowed;
 
-  /// How many the page brought, before trimming. It is said because «does not
-  /// show up» and «does not exist» are different things.
-  final int loaded;
+  /// What was searched, to say it when nothing matched.
+  final String query;
 
   @override
   Widget build(BuildContext context) {
     if (users.isEmpty) {
       return _Message(
-        narrowed
-            ? context.l10n.usersNoneMatchLoaded(loaded)
+        query.isNotEmpty
+            ? context.l10n.usersNoneMatch(query)
             : context.l10n.usersEmpty,
       );
     }
@@ -212,15 +216,6 @@ class _List extends StatelessWidget {
               ].join(' · '),
             ),
             onTap: () => Navigator.of(context).push(UserRecordView.route(user)),
-          ),
-        if (narrowed)
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              context.l10n.usersNarrowedFromLoaded(loaded),
-              style: Theme.of(context).textTheme.bodySmall,
-              textAlign: TextAlign.center,
-            ),
           ),
       ],
     );

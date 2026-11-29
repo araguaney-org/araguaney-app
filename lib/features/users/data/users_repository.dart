@@ -44,14 +44,14 @@ class UsersRepository {
 
   /// One page of people, with the filters the server understands.
   ///
-  /// **There is no text search**: the endpoint filters by centre, role and
-  /// activity, and paginates. Looking for «Ana» is the screen's business over
-  /// what it already brought, and that is why the screen says that is what it
-  /// does.
+  /// [query] searches name, username and email on the server, within what
+  /// this session may see (backend request 12). It used to narrow only the
+  /// page already loaded, which could hide somebody who was on the next one.
   Future<UsersOutcome<List<UserOut>>> list({
     String? centerId,
     String? centerRole,
     bool? isActive,
+    String? query,
     int limit = 50,
     int offset = 0,
   }) => _guard(
@@ -59,6 +59,7 @@ class UsersRepository {
       centerId: centerId,
       centerRole: centerRole,
       isActive: isActive,
+      q: query,
       limit: limit,
       offset: offset,
     ),

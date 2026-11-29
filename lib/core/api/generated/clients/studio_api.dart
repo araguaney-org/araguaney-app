@@ -37,6 +37,7 @@ abstract class StudioApi {
     @Query('limit') int? limit = 50,
     @Query('offset') int? offset = 0,
     @Query('entity_type') String? entityType,
+    @Query('entity_id') String? entityId,
     @Query('user_id') String? userId,
     @Query('from_date') DateTime? fromDate,
     @Query('to_date') DateTime? toDate,
@@ -50,7 +51,9 @@ abstract class StudioApi {
     @Path('pt_id') required String ptId,
   });
 
-  /// List Users
+  /// List Users.
+  ///
+  /// [q] - Busca en nombre, usuario y correo.
   @GET('/v1/studio/users')
   Future<List<UserOut>> listUsersV1StudioUsersGet({
     @Query('limit') int? limit = 50,
@@ -58,6 +61,7 @@ abstract class StudioApi {
     @Query('center_id') String? centerId,
     @Query('center_role') String? centerRole,
     @Query('is_active') bool? isActive,
+    @Query('q') String? q,
   });
 
   /// Create User

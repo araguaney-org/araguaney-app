@@ -51,6 +51,7 @@ class _StudioApi implements StudioApi {
     int? limit = 50,
     int? offset = 0,
     String? entityType,
+    String? entityId,
     String? userId,
     DateTime? fromDate,
     DateTime? toDate,
@@ -60,6 +61,7 @@ class _StudioApi implements StudioApi {
       r'limit': limit,
       r'offset': offset,
       r'entity_type': entityType,
+      r'entity_id': entityId,
       r'user_id': userId,
       r'from_date': fromDate?.toIso8601String(),
       r'to_date': toDate?.toIso8601String(),
@@ -124,6 +126,7 @@ class _StudioApi implements StudioApi {
     String? centerId,
     String? centerRole,
     bool? isActive,
+    String? q,
   }) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{
@@ -132,6 +135,7 @@ class _StudioApi implements StudioApi {
       r'center_id': centerId,
       r'center_role': centerRole,
       r'is_active': isActive,
+      r'q': q,
     };
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};

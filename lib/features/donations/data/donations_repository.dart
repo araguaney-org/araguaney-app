@@ -1,8 +1,8 @@
 import '../../../core/api/api_error_mapper.dart';
 import '../../../core/api/api_failure.dart';
 import '../../../core/api/generated/clients/donations_api.dart';
+import '../../../core/api/generated/models/donation_center_out.dart';
 import '../../../core/api/generated/models/donation_item_input.dart';
-import '../../../core/api/generated/models/donation_out.dart';
 import '../../../core/api/generated/models/product_type_out.dart';
 import '../../../core/api/generated/models/receive_in.dart';
 
@@ -56,11 +56,13 @@ class DonationsRepository {
 
   /// [incoming] separates the two questions somebody asks in a centre: what is
   /// on its way, and what has already been received.
-  Future<DonationsOutcome<List<DonationOut>>> list({required bool incoming}) =>
+  Future<DonationsOutcome<List<DonationCenterOut>>> list({
+    required bool incoming,
+  }) =>
       _guard(() => _donations.listDonationsV1DonationsGet(incoming: incoming));
 
   /// The record by its printed code, which is what arrives from a scan.
-  Future<DonationsOutcome<DonationOut>> byCode(String code) =>
+  Future<DonationsOutcome<DonationCenterOut>> byCode(String code) =>
       _guard(() => _donations.getDonationV1DonationsCodeGet(code: code));
 
   /// Records the reception.
@@ -69,7 +71,7 @@ class DonationsRepository {
   /// [extras], what came unannounced. [centerId] is set only by a national
   /// administration, which has no centre of its own: for everybody else the
   /// server takes it from the token and ignores whatever is sent.
-  Future<DonationsOutcome<DonationOut>> receive({
+  Future<DonationsOutcome<DonationCenterOut>> receive({
     required String code,
     Map<String, String> results = const {},
     List<DonationItemInput> extras = const [],

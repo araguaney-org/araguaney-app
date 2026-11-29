@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../models/donation_center_out.dart';
 import '../models/donation_create.dart';
 import '../models/donation_out.dart';
 import '../models/donation_photo_out.dart';
@@ -48,7 +49,7 @@ abstract class DonationsApi {
   ///
   /// `incoming=true` da las que vienen en camino a mi centro; si no, las recibidas.
   @GET('/v1/donations')
-  Future<List<DonationOut>> listDonationsV1DonationsGet({
+  Future<List<DonationCenterOut>> listDonationsV1DonationsGet({
     @Query('incoming') bool? incoming = false,
   });
 
@@ -57,7 +58,7 @@ abstract class DonationsApi {
   /// Detalle para el doble check. Cualquier centro puede abrir un código:.
   /// el QR no está atado al centro que el donante eligió.
   @GET('/v1/donations/{code}')
-  Future<DonationOut> getDonationV1DonationsCodeGet({
+  Future<DonationCenterOut> getDonationV1DonationsCodeGet({
     @Path('code') required String code,
   });
 
@@ -89,7 +90,7 @@ abstract class DonationsApi {
 
   /// Receive Donation
   @POST('/v1/donations/{code}/receive')
-  Future<DonationOut> receiveDonationV1DonationsCodeReceivePost({
+  Future<DonationCenterOut> receiveDonationV1DonationsCodeReceivePost({
     @Path('code') required String code,
     @Body() required ReceiveIn body,
   });

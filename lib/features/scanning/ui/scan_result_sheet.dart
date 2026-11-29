@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/api/generated/models/box_public_out.dart';
-import '../../../core/api/generated/models/donation_out.dart';
+import '../../../core/api/generated/models/donation_center_out.dart';
 import '../../../core/api/generated/models/pallet_public_out.dart';
 import '../../../core/db/app_database.dart';
 import '../../../core/i18n/l10n_extension.dart';
@@ -233,7 +233,7 @@ class _Pallet extends StatelessWidget {
 class _Donation extends StatelessWidget {
   const _Donation({required this.donation, required this.onOpen});
 
-  final DonationOut donation;
+  final DonationCenterOut donation;
   final VoidCallback? onOpen;
 
   @override

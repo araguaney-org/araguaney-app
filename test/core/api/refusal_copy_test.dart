@@ -80,6 +80,22 @@ void main() {
       );
     });
 
+    test('a private thread says it is private', () async {
+      final l10n = await spanish();
+      expect(
+        messageFor(l10n, 403, 'NOT_THREAD_PARTICIPANT', 'Forbidden'),
+        contains('conversación es privada'),
+      );
+    });
+
+    test('an account without a centre says who can fix it', () async {
+      final l10n = await spanish();
+      expect(
+        messageFor(l10n, 403, 'NO_CENTER_ASSIGNED', 'No center'),
+        contains('Pide a la coordinación'),
+      );
+    });
+
     test('capturing outside your campaigns says how to fix it', () async {
       final l10n = await spanish();
       expect(

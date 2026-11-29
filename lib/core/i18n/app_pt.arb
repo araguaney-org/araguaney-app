@@ -708,13 +708,11 @@
   "documentDeclarationXlsx": "Declaração (planilha)",
   "receptionRaiseIncident": "Relatar uma ocorrência",
   "usersTitle": "Pessoas",
-  "usersFilterLabel": "Filtrar o carregado",
-  "usersFilterHelper": "O servidor filtra por centro, papel e status; o texto apenas recorta o que já foi trazido.",
+  "usersFilterLabel": "Buscar",
+  "usersFilterHelper": "Por nome, usuário ou e-mail, entre todas as pessoas que você pode ver.",
   "usersOnlyInactive": "Desativadas",
   "usersAnyCenter": "Qualquer centro",
   "usersEmpty": "Não há pessoas que correspondam a estes filtros.",
-  "usersNoneMatchLoaded": "Nenhuma das {count} carregadas corresponde a esse texto. Pode estar em outra página.",
-  "usersNarrowedFromLoaded": "Recortado sobre {count} carregadas.",
   "usersForbidden": "Só quem administra pessoas pode ver esta lista.",
   "usersCenterUnnamed": "Um centro que esta sessão não consegue nomear",
   "userRecordTitle": "Pessoa",
@@ -841,5 +839,10 @@
   "refusalInviteExpired": "Esse link já venceu: crie um novo.",
   "refusalInviteExhausted": "Esse link já chegou ao limite de usos: crie um novo.",
   "refusalExpiryRequired": "Um link sem aprovação precisa ter vencimento.",
-  "refusalUserNotFound": "Essa pessoa não está mais neste centro."
+  "refusalUserNotFound": "Essa pessoa não está mais neste centro.",
+  "timelineBy": "por {name}",
+  "donationAnnouncedBy": "Anunciada por",
+  "usersNoneMatch": "Ninguém corresponde a “{text}”.",
+  "refusalNotThreadParticipant": "Esta conversa é privada e você não faz parte dela.",
+  "refusalNoCenterAssigned": "Sua conta não tem um centro atribuído. Peça à coordenação que atribua um."
 }
