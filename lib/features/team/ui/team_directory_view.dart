@@ -6,6 +6,8 @@ import '../../../core/api/generated/models/user_out.dart';
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/center/center_providers.dart';
 import '../../../core/i18n/l10n_extension.dart';
+import '../../center_invites/data/center_invites_providers.dart';
+import '../../center_invites/ui/center_invites_view.dart';
 import '../data/team_providers.dart';
 import '../data/team_repository.dart';
 import 'campaign_members_view.dart';
@@ -91,6 +93,15 @@ class TeamDirectoryView extends ConsumerWidget {
       appBar: AppBar(
         title: Text(context.l10n.navTeam),
         actions: [
+          // Links and the people they bring belong with the team: it is where
+          // a coordinator already goes to add somebody.
+          if (ref.watch(canManageInvitesProvider))
+            IconButton(
+              tooltip: context.l10n.invitesTitle,
+              icon: const Icon(Icons.qr_code_2),
+              onPressed: () =>
+                  Navigator.of(context).push(CenterInvitesView.route()),
+            ),
           IconButton(
             tooltip: context.l10n.campaignsLabel,
             icon: const Icon(Icons.groups_outlined),

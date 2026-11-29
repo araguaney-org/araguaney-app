@@ -38,5 +38,10 @@ String? refusalCopyFor(AppLocalizations l10n, String code) => switch (code) {
   // nothing on a phone.
   'TERMS_VERSION_MISMATCH' => l10n.refusalTermsVersionMismatch,
   'NOT_RESENDABLE' => l10n.refusalNotResendable,
+  // A link or a request that disappeared between reading and acting: paused,
+  // used up, or answered from another phone.
+  'INVITE_NOT_FOUND' => l10n.refusalInviteNotFound,
+  'JOIN_REQUEST_NOT_FOUND' => l10n.refusalJoinRequestNotFound,
+  'CENTER_INACTIVE' => l10n.refusalCenterInactive,
   _ => null,
 };
