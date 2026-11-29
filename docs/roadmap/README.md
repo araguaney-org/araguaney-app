@@ -41,9 +41,9 @@ written down and being paid off. A percentage is only as honest as the list it
 divides by.
 
 ```mermaid
-pie title Tasks completed (259 tasks, backlog aside)
-    "Done" : 225
-    "Pending" : 31
+pie title Tasks completed (267 tasks, backlog aside)
+    "Done" : 232
+    "Pending" : 32
     "Partial" : 2
     "Blocked or external" : 1
 ```
@@ -85,7 +85,8 @@ pie title Tasks completed (259 tasks, backlog aside)
 | 32 | [The commentary in English](phase-32-comments-in-english.md) | 6 | 0 | ✅ 100% |
 | 33 | [Moving the client to araguaney.org](phase-33-domain-migration.md) | 7 | 0 | ✅ 100% |
 | 34 | [Catching up with the contract](phase-34-contract-catch-up.md) | 8 | 0 | ✅ 100% |
-| **Total** (Phase 10 aside) | | **225** | **34** | **🟨 87%** |
+| 35 | [Joining a centre through a link](phase-35-center-invites.md) | 7 | 1 | 🟨 88% |
+| **Total** (Phase 10 aside) | | **232** | **35** | **🟨 87%** |
 
 ## What is missing, and how that is kept honest
 
